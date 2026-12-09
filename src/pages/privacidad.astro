@@ -1,0 +1,35 @@
+---
+// src/pages/privacidad.astro — Política de privacidad (BORRADOR: requiere revisión legal antes de producción)
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../data/sitio';
+---
+<Base titulo="Política de privacidad | Clave de Soft" descripcion="Cómo tratamos los datos personales que recibimos por este sitio.">
+  <section class="contenedor seccion" style="padding-top: 140px">
+    <div class="texto-largo">
+      <h1 class="titulo-seccion" style="font-size: clamp(34px, 5vw, 48px)">Política de privacidad</h1>
+      <p>Última actualización: diciembre de 2026.</p>
+
+      <h2>Responsable</h2>
+      <p>{SITIO.empresa}, con domicilio en {SITIO.direccion}, {SITIO.localidad}, es responsable de los datos personales que se recaben por este sitio. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+
+      <h2>Qué datos recabamos</h2>
+      <p>Solo los que nos enviás por el formulario de contacto: nombre, empresa, CUIT de la empresa, email, teléfono, cantidad de empleados, sistema de gestión que usan e interés y mensaje.</p>
+
+      <h2>Para qué los usamos</h2>
+      <p>Para verificar que la consulta proviene de una empresa (con el CUIT), responder tu consulta, coordinar una demo y enviarte información comercial relacionada con lo que pediste. No los vendemos ni los cedemos a terceros con fines comerciales.</p>
+
+      <h2>Quién los procesa</h2>
+      <p>El sitio está alojado en Netlify, Inc., que recibe los envíos del formulario y nos los reenvía por email. Esto puede implicar transferencia internacional de datos.</p>
+
+      <h2>Cookies y medición</h2>
+      <p>Este sitio no usa cookies propias ni de terceros para publicidad o seguimiento. Si medimos visitas, lo hacemos de forma agregada y sin cookies.</p>
+
+      <h2>Cuánto tiempo los guardamos</h2>
+      <p>Mientras dure la relación comercial o hasta que nos pidas eliminarlos.</p>
+
+      <h2>Tus derechos</h2>
+      <p>Podés pedir acceso, rectificación, actualización o supresión de tus datos escribiendo a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>, conforme a la Ley 25.326 de Protección de Datos Personales. El derecho de acceso puede ejercerse en forma gratuita a intervalos no inferiores a seis meses, salvo interés legítimo acreditado.</p>
+      <p>La Agencia de Acceso a la Información Pública (AAIP), órgano de control de la Ley 25.326, atiende las denuncias y reclamos por incumplimiento de las normas sobre protección de datos personales.</p>
+    </div>
+  </section>
+</Base>

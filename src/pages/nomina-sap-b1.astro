@@ -1,0 +1,49 @@
+---
+// src/pages/nomina-sap-b1.astro — Nómina para SAP Business One
+import Base from '../layouts/Base.astro';
+import HeroCircuito from '../components/HeroCircuito.astro';
+
+const funciones = [
+  ['Liquidación de haberes', 'Mensuales y jornales por quincena, SAC, vacaciones, bajas, adelantos y liquidaciones especiales. Ganancias de 4.ª categoría.'],
+  ['Legajos', 'Datos del empleado, familiares y conceptos fijos por básico, antigüedad y adicionales.'],
+  ['Conceptos parametrizables', 'Fórmulas por convenio o por empresa, con vigencias.'],
+  ['Informes legales', 'Libro de sueldos (Ley 20.744), resúmenes por centro de costo y planillas de obras sociales, sindicatos y bancos.'],
+  ['Recibos', 'Sin formulario preimpreso, con logo y firma opcionales, salida a PDF y firma digital.'],
+  ['Organismos', 'Interfaces con ARCA (SICORE y SICOSS) y declaraciones juradas de Ganancias (F.649, F.1357 y F.572).'],
+];
+---
+<Base titulo="Nómina para SAP Business One | Clave de Soft" descripcion="Liquidación de sueldos y jornales según la ley argentina, integrada a SAP Business One: asientos por centro de costo, SICOSS, Ganancias y libro de sueldos. Primera liquidación en 2 a 3 semanas." actual="nomina">
+  <section class="hero">
+    <HeroCircuito />
+    <div class="contenedor hero-cuerpo" style="padding-bottom: 88px">
+      <div class="hero-texto">
+        <span class="migas"><a href="/">Inicio</a> / Nómina para SAP B1</span>
+        <h1>Nómina argentina, <span>integrada a SAP Business One</span></h1>
+        <p class="hero-bajada">Liquidá sueldos y jornales según la legislación local y llevá los asientos de sueldos, provisiones, aportes y contribuciones a SAP B1 por centro de costo.</p>
+        <div class="acciones"><a class="btn btn-amarillo" href="/contacto">Consultar</a></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="contenedor cifras" style="margin-top: -56px">
+    <div class="cifras-caja">
+      <div><div class="cifra-valor">2 a 3</div><div class="cifra-texto">semanas hasta la primera liquidación</div></div>
+      <div><div class="cifra-valor">2</div><div class="cifra-texto">modalidades: licencia on premise o renta anual</div></div>
+    </div>
+  </div>
+
+  <section class="contenedor seccion">
+    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 32px">Funcionalidades</h2>
+    <div class="grilla" style="--min: 300px">
+      {funciones.map(([t, d]) => <div class="tarjeta eleva" style="border-radius: 28px"><h3 style="font-size: 20px">{t}</h3><p>{d}</p></div>)}
+    </div>
+    <p class="bajada" style="margin-top: 28px; max-width: 760px">Se suman módulos de RRHH para control de vestimenta, licencias de conducir, cursos habilitantes, fichas médicas y sumarios.</p>
+  </section>
+
+  <section class="contenedor" style="padding-bottom: 96px">
+    <div class="cta-final">
+      <div style="max-width: 640px"><h2>¿Usás SAP Business One?</h2><p>Contanos cómo liquidás hoy y te mostramos cómo sería con Nómina para SAP B1.</p></div>
+      <a class="btn btn-noche" href="/contacto">Consultar</a>
+    </div>
+  </section>
+</Base>

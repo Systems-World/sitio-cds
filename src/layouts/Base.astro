@@ -1,0 +1,122 @@
+---
+// src/layouts/Base.astro — estructura común: <head>, encabezado, pie y botón de WhatsApp
+import '@fontsource-variable/inter';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { SITIO } from '../data/sitio';
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  actual?: 'inicio' | 'cds-web' | 'cds-erp' | 'nomina' | 'contacto' | '';
+}
+const { titulo, descripcion, actual = '' } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const menu = [
+  { href: '/#soluciones', texto: 'Soluciones', id: '' },
+  { href: '/cds-web', texto: 'CDS Web', id: 'cds-web' },
+  { href: '/#a-medida', texto: 'A medida', id: '' },
+  { href: '/#servicios', texto: 'Servicios', id: '' },
+  { href: '/#clientes', texto: 'Clientes', id: '' },
+  { href: '/#novedades', texto: 'Novedades', id: '' },
+];
+const orgJsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: SITIO.empresa,
+  brand: SITIO.marca,
+  url: Astro.site?.href,
+  logo: new URL('/img/marca/cds-icono.png', Astro.site).href,
+  email: SITIO.email,
+  telephone: '+54 11 4804-0606',
+  address: { '@type': 'PostalAddress', streetAddress: SITIO.direccion, postalCode: 'C1425DEL', addressLocality: 'Ciudad Autónoma de Buenos Aires', addressCountry: 'AR' },
+  sameAs: [SITIO.instagram, SITIO.x, SITIO.facebook, SITIO.youtube],
+});
+---
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{titulo}</title>
+  <meta name="description" content={descripcion} />
+  <link rel="canonical" href={canonical} />
+  <link rel="icon" type="image/png" href="/favicon.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <meta name="theme-color" content="#2A0B10" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_AR" />
+  <meta property="og:site_name" content="Clave de Soft" />
+  <meta property="og:title" content={titulo} />
+  <meta property="og:description" content={descripcion} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={new URL('/img/marca/cds-icono.png', Astro.site).href} />
+  <script type="application/ld+json" set:html={orgJsonLd} />
+</head>
+<body>
+  <a class="sr-only" href="#contenido">Saltar al contenido</a>
+  <header class="cabecera">
+    <div class="contenedor">
+      <div class="barra">
+        <a class="logo" href="/" aria-label="Clave de Soft, inicio">
+          <img src="/img/marca/cds-icono.png" alt="" width="44" height="44" />
+          <img src="/img/marca/clave-de-soft.jpg" alt="Clave de Soft" width="137" height="36" />
+        </a>
+        <nav class="menu" aria-label="Principal">
+          {menu.map((m) => <a href={m.href} aria-current={m.id && m.id === actual ? 'page' : undefined}>{m.texto}</a>)}
+        </nav>
+        <a class="btn btn-bordo" href="/contacto">Coordinar una demo</a>
+        <details class="menu-movil">
+          <summary aria-label="Abrir menú">Menú</summary>
+          <nav aria-label="Principal en celular">
+            {menu.map((m) => <a href={m.href}>{m.texto}</a>)}
+            <a href="/contacto">Coordinar una demo</a>
+          </nav>
+        </details>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <slot />
+  </main>
+
+  <a class="wa" href={SITIO.whatsappHref} aria-label="Escribinos por WhatsApp" rel="noopener" target="_blank">
+    <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"></path><path d="M9 9.5c.3 2 1.8 3.8 4 4.5l1.2-1.2 1.8.8-.4 1.6c-3.5.2-7-3-7.2-6.4l1.6-.4.8 1.8z"></path></svg>
+  </a>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <div class="pie-grilla">
+        <div>
+          <div class="pie-marca"><img src="/img/marca/systems-world.png" alt="Systems World S.A." width="113" height="48" /></div>
+          <p>Clave de Soft es un producto de {SITIO.empresa}</p>
+        </div>
+        <div class="pie-col">
+          <div class="pie-titulo">Contacto</div>
+          <span>{SITIO.direccion}</span>
+          <span>{SITIO.localidad}</span>
+          <a href={SITIO.telefonoHref}>{SITIO.telefono}</a>
+          <a href={SITIO.whatsappHref} rel="noopener" target="_blank">WhatsApp {SITIO.whatsapp}</a>
+          <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>
+        </div>
+        <div class="pie-col">
+          <div class="pie-titulo">Sitio</div>
+          <a href="/cds-web">CDS Web</a>
+          <a href="/cds-erp">CDS ERP</a>
+          <a href="/nomina-sap-b1">Nómina para SAP B1</a>
+          <a href="/privacidad">Política de privacidad</a>
+        </div>
+        <div class="pie-col">
+          <div class="pie-titulo">Seguinos</div>
+          <a href={SITIO.instagram} rel="noopener" target="_blank">Instagram @cds_erp</a>
+          <a href={SITIO.x} rel="noopener" target="_blank">X @cds_erp</a>
+          <a href={SITIO.facebook} rel="noopener" target="_blank">Facebook</a>
+          <a href={SITIO.youtube} rel="noopener" target="_blank">YouTube</a>
+        </div>
+      </div>
+      <p class="pie-legal">© {new Date().getFullYear()} {SITIO.empresa}. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+</body>
+</html>

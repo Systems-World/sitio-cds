@@ -1,0 +1,73 @@
+---
+// src/pages/cds-web.astro — página de producto de la plataforma web CDS Web
+import Base from '../layouts/Base.astro';
+import HeroCircuito from '../components/HeroCircuito.astro';
+import { SITIO } from '../data/sitio';
+
+const tableros = [
+  { t: 'Sueldos', q: '¿Cuánto cuesta la nómina y cómo cambió?', d: 'Evolución del costo laboral a 12 meses, composición de la masa salarial, costo por centro de costo, altas y bajas.' },
+  { t: 'Ventas y Cobranzas', q: '¿Cuánto vendimos, cuánto cobramos y quién nos debe?', d: 'Ventas contra el año anterior, venta real separada de fletes y anticipos, clientes nuevos y perdidos, días de pago.' },
+  { t: 'Proveedores', q: '¿Cuánto debemos, a quién y qué vence?', d: 'Posición de deuda, pagos de los próximos 7 y 30 días, ranking de proveedores.' },
+  { t: 'Tesorería', q: '¿Cuánta plata líquida hay y qué entra o sale?', d: 'Saldo consolidado por cuenta, cheques en cartera, flujo de fondos proyectado a 45 días.' },
+  { t: 'Stock', q: '¿Qué hay, dónde y qué se mueve?', d: 'Stock por depósito, quiebres y los productos que explican el 80 % de las salidas.' },
+];
+const bloques = [
+  { t: 'Cuenta corriente con detalle de auditor', items: [
+    ['Cuentas a cobrar y a pagar', 'a la fecha de corte que elijas, con cuotas y cada cancelación real: recibos, notas de crédito, pagos y retenciones.'],
+    ['Filtros y descarga:', 'por vendedor, cobrador, zona o rubro; búsqueda por código, nombre o CUIT; PDF o Excel.'] ] },
+  { t: 'Una sola puerta para todas tus empresas', items: [
+    ['Un ingreso, varias empresas:', 'cambiás de empresa sin cerrar sesión y los permisos se ajustan solos.'],
+    ['Un menú a tu medida:', 'cada perfil ve solo los módulos contratados, con favoritos a un clic.'] ] },
+  { t: 'Seguridad que no depende de la buena voluntad', items: [
+    ['Contraseñas robustas', 'con renovación obligatoria.'],
+    ['Protección automática', 'contra intentos de intrusión.'],
+    ['Roles separados:', 'ningún rol concentra todo el poder.'],
+    ['Credenciales fuera de la plataforma:', 'las claves de las bases SQL no se guardan en la configuración.'] ] },
+  { t: 'Administración delegada y auditoría completa', items: [
+    ['Un administrador por empresa', 'da de alta usuarios y asigna perfiles como Socio, Administrativo o Gerencia.'],
+    ['Cada ingreso y cada consulta', 'quedan registrados con usuario, empresa, IP, estado y duración, exportables a Excel.'] ] },
+];
+---
+<Base titulo="CDS Web | Tu ERP Clave de Soft, ahora en la web" descripcion="CDS Web: acceso web seguro a Clave de Soft SQL. Tableros de sueldos, ventas, proveedores, tesorería y stock, cuenta corriente en PDF y Excel, seguridad por roles y auditoría. Solo lectura." actual="cds-web">
+  <section class="hero">
+    <HeroCircuito />
+    <div class="contenedor hero-cuerpo" style="padding-bottom: 88px">
+      <div class="hero-texto">
+        <span class="migas"><a href="/">Inicio</a> / CDS Web</span>
+        <span class="insignia">Nuevo · para CDS SQL</span>
+        <h1>Tu ERP de siempre,<br /><span>ahora en la web.</span></h1>
+        <p class="hero-bajada">CDS Web es el acceso web seguro y unificado a Clave de Soft SQL. Tus datos siguen en tus bases de SQL Server y la plataforma los convierte en tableros e informes listos para decidir. No reemplaza tu sistema: lo potencia.</p>
+        <div class="acciones">
+          <a class="btn btn-amarillo" href="/contacto">Coordinar una demo</a>
+          <a class="btn btn-borde-claro" href={SITIO.whatsappHref} rel="noopener" target="_blank">Hablemos por WhatsApp</a>
+        </div>
+      </div>
+      <div class="lateral">
+        <div class="pregunta"><strong>Decisiones con datos reales</strong><span>Tableros alimentados por tu propio ERP.</span></div>
+        <div class="pregunta"><strong>Seguridad desde el diseño</strong><span>Cada usuario ve solo lo que le corresponde.</span></div>
+        <div class="pregunta"><strong>Cero riesgo para tus datos</strong><span>Solo lectura: nada modifica el ERP.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contenedor seccion" style="padding-bottom: 48px">
+    <h2 class="titulo-seccion" style="font-size: 44px; margin-bottom: 12px">Tableros gerenciales</h2>
+    <p class="bajada" style="max-width: 720px; margin-bottom: 32px">Cinco tableros responden en segundos lo que antes requería pedir un listado, esperarlo y armarlo en Excel. Con períodos listos (mes, año, últimos 12 meses) y exportación a Excel con acentos y coma decimal.</p>
+    <div class="grilla" style="--min: 220px">
+      {tableros.map((x) => <div class="tarjeta eleva" style="border-radius: 28px; padding: 28px"><span style="font-family: var(--font-titulo); font-weight: 800; font-size: 14px; color: var(--bordo); letter-spacing: .06em; text-transform: uppercase">{x.t}</span><h3 style="font-size: 21px">{x.q}</h3><p style="font-size: 15px">{x.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="contenedor" style="padding: 48px 24px">
+    <div class="grilla" style="--min: 340px">
+      {bloques.map((b) => <div class="tarjeta"><h3 style="font-size: 24px">{b.t}</h3>{b.items.map(([a, c]) => <p><strong style="color: var(--tinta)">{a}</strong> {c}</p>)}</div>)}
+    </div>
+  </section>
+
+  <section class="contenedor" style="padding: 48px 24px 96px">
+    <div class="cta-final">
+      <div style="max-width: 680px"><span style="font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--bordo-osc)">VALOR AGREGADO</span><h2 style="margin-top: 8px">Tus desarrollos a medida, en el mismo menú</h2><p>Con el mismo ingreso, los mismos permisos y la misma auditoría. Desarrollamos con IA como herramienta: llegan antes y con más controles de calidad.</p></div>
+      <a class="btn btn-noche" href="/#a-medida">Ver cómo se integran</a>
+    </div>
+  </section>
+</Base>
