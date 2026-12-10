@@ -26,20 +26,38 @@
     });
   });
 
-  // Resaltar en el menú la sección que se está viendo
-  if (!('IntersectionObserver' in window)) return;
+  // Resaltar en el menú UNA sola opción: la de la sección que se está leyendo.
+  // Se toma la última sección (en orden de la página) cuyo comienzo ya pasó por
+  // debajo del menú fijo. Así nunca quedan dos opciones subrayadas a la vez.
   var enlaces = {};
+  var todos = [];
   document.querySelectorAll('.menu a[href*="#"]').forEach(function (a) {
     var id = (a.getAttribute('href') || '').split('#')[1];
-    if (id) (enlaces[id] = enlaces[id] || []).push(a);
+    if (id) { (enlaces[id] = enlaces[id] || []).push(a); todos.push(a); }
   });
-  var observador = new IntersectionObserver(function (entradas) {
-    entradas.forEach(function (e) {
-      (enlaces[e.target.id] || []).forEach(function (a) { a.classList.toggle('activo', e.isIntersecting); });
+  var secciones = Object.keys(enlaces)
+    .map(function (id) { return document.getElementById(id); })
+    .filter(function (el) { return el; });
+  if (!secciones.length) return;
+
+  var pendiente = false;
+  function marcarActiva() {
+    pendiente = false;
+    var limite = 140; // alto del menú fijo + margen
+    var actual = null, mejorTop = -Infinity;
+    secciones.forEach(function (el) {
+      var r = el.getBoundingClientRect();
+      if (r.height === 0) return; // sección oculta
+      if (r.top <= limite && r.top > mejorTop) { actual = el.id; mejorTop = r.top; }
     });
-  }, { rootMargin: '-45% 0px -50% 0px' });
-  Object.keys(enlaces).forEach(function (id) {
-    var el = document.getElementById(id);
-    if (el) observador.observe(el);
-  });
+    todos.forEach(function (a) { a.classList.remove('activo'); });
+    if (actual) enlaces[actual].forEach(function (a) { a.classList.add('activo'); });
+  }
+  function programar() {
+    if (!pendiente) { pendiente = true; window.requestAnimationFrame(marcarActiva); }
+  }
+  window.addEventListener('scroll', programar, { passive: true });
+  window.addEventListener('resize', programar);
+  window.addEventListener('hashchange', programar);
+  marcarActiva();
 })();
