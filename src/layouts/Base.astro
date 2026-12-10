@@ -28,7 +28,7 @@ const orgJsonLd = JSON.stringify({
   url: Astro.site?.href,
   logo: new URL('/img/marca/cds-icono.png', Astro.site).href,
   email: SITIO.email,
-  telephone: '+54 11 4804-0606',
+  telephone: '+54 11 4804-4747',
   address: { '@type': 'PostalAddress', streetAddress: SITIO.direccion, postalCode: 'C1425DEL', addressLocality: 'Ciudad Autónoma de Buenos Aires', addressCountry: 'AR' },
   sameAs: [SITIO.instagram, SITIO.x, SITIO.facebook, SITIO.youtube],
 });
@@ -96,8 +96,9 @@ const orgJsonLd = JSON.stringify({
           <div class="pie-titulo">Contacto</div>
           <span>{SITIO.direccion}</span>
           <span>{SITIO.localidad}</span>
+          <span>{SITIO.pais}</span>
           <a href={SITIO.telefonoHref}>{SITIO.telefono}</a>
-          <a href={SITIO.whatsappHref} rel="noopener" target="_blank">WhatsApp {SITIO.whatsapp}</a>
+          <a class="pie-wa" href={SITIO.whatsappHref} rel="noopener" target="_blank" aria-label={`WhatsApp ${SITIO.whatsapp}`}><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#1F8A4C" stroke-width="2" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"></path><path d="M9 9.5c.3 2 1.8 3.8 4 4.5l1.2-1.2 1.8.8-.4 1.6c-3.5.2-7-3-7.2-6.4l1.6-.4.8 1.8z"></path></svg>{SITIO.whatsapp}</a>
           <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>
         </div>
         <div class="pie-col">
@@ -115,7 +116,7 @@ const orgJsonLd = JSON.stringify({
           <a href={SITIO.youtube} rel="noopener" target="_blank">YouTube</a>
         </div>
       </div>
-      <p class="pie-legal">© {new Date().getFullYear()} {SITIO.empresa}. Todos los derechos reservados.</p>
+      <p class="pie-legal">© {new Date().getFullYear()} {SITIO.empresa} Todos los derechos reservados.</p>
     </div>
   </footer>
 </body>
