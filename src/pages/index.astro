@@ -50,7 +50,7 @@ const industrias = [
       <p class="bajada" style="max-width: 420px">El acceso web seguro y unificado a CDS SQL. Los datos siguen en tus bases de SQL Server y la plataforma los convierte en tableros e informes listos para decidir.</p>
     </div>
     <div class="grilla" style="--min: 260px">
-      <div class="tarjeta tarjeta-oscura completa">
+      <div class="tarjeta tarjeta-oscura tarjeta-web-osc completa">
         <span class="etiqueta">Tableros gerenciales</span>
         <h3 style="font-size: 28px">Las preguntas de todos los días, respondidas en segundos.</h3>
         <div class="preguntas">{tableros.map((x) => <div class="pregunta"><strong>{x.t}</strong><span>{x.q}</span></div>)}</div>
@@ -61,7 +61,7 @@ const industrias = [
       <div class="tarjeta eleva"><h3>Seguridad desde el diseño</h3><p>Cada usuario ve solo lo que le corresponde y cada acceso queda registrado: quién, cuándo y desde dónde.</p></div>
       <div class="tarjeta eleva"><h3>Cero riesgo para tus datos</h3><p>Las consultas son de solo lectura: nada de lo que se haga en la web modifica el ERP.</p></div>
     </div>
-    <p style="margin-top: 24px"><a class="btn btn-bordo" href="/cds-web">Ver todo sobre CDS Web</a></p>
+    <p style="margin-top: 24px"><a class="btn btn-web" href="/cds-web">Ver todo sobre CDS Web</a></p>
   </section>
 
   <section id="a-medida" class="contenedor" style="padding-top: 56px">
@@ -77,13 +77,52 @@ const industrias = [
           <li><strong>Entregas más rápidas</strong><span>Desarrollamos con IA como herramienta de ingeniería.</span></li>
         </ul>
       </div>
-      <div class="hub" role="img" aria-label="Esquema: CDS Web en el centro, conectado al ERP CDS, a tu desarrollo a medida, a aplicaciones de terceros y a sitios externos, con un solo ingreso">
-        <svg viewBox="0 0 440 380" preserveAspectRatio="none" aria-hidden="true"><g fill="none" stroke-width="2"><path d="M220 190 L90 70" stroke="#A3212D"></path><path d="M220 190 L350 70" stroke="#2F6FB0"></path><path d="M220 190 L90 310" stroke="#2F6FB0"></path><path d="M220 190 L350 310" stroke="#A3212D"></path></g></svg>
-        <div class="hub-centro" aria-hidden="true"><strong>CDS Web</strong><span>un solo ingreso</span></div>
-        <span class="nodo nodo-1" aria-hidden="true">ERP CDS</span>
-        <span class="nodo nodo-2" aria-hidden="true">Tu desarrollo a medida</span>
-        <span class="nodo nodo-3" aria-hidden="true">Apps de terceros</span>
-        <span class="nodo nodo-4" aria-hidden="true">Sitios externos</span>
+      <div class="hub" role="img" aria-label="Esquema: CDS ERP y CDS Web comparten la base de datos del negocio de cada empresa. El ERP la lee y la escribe; CDS Web la consulta en modo solo lectura, tiene su propia base de usuarios, permisos y auditoría, y reúne tus desarrollos a medida, aplicaciones de terceros y sitios externos con un solo ingreso.">
+        <svg viewBox="0 0 440 470" aria-hidden="true">
+          <g class="lin">
+            <path id="f-erp" class="lin l-erp" d="M110 236 C110 272 130 270 130 304"></path>
+            <path id="f-web" class="lin l-web flujo" d="M262 306 C262 272 300 272 300 238"></path>
+            <path id="f-wdb" class="lin l-web flujo" d="M400 238 L392 298"></path>
+            <path id="f-a1" class="lin l-web flujo" d="M300 150 C300 104 76 112 76 64"></path>
+            <path id="f-a2" class="lin l-web flujo" d="M330 150 C330 104 220 112 220 64"></path>
+            <path id="f-a3" class="lin l-web flujo" d="M360 150 C360 104 364 112 364 64"></path>
+          </g>
+          <g>
+            <rect class="app" x="6" y="22" width="140" height="42" rx="21"></rect><text class="t-app" x="76" y="48" text-anchor="middle">Tus desarrollos</text>
+            <rect class="app" x="150" y="22" width="140" height="42" rx="21"></rect><text class="t-app" x="220" y="48" text-anchor="middle">Apps de terceros</text>
+            <rect class="app" x="294" y="22" width="140" height="42" rx="21"></rect><text class="t-app" x="364" y="48" text-anchor="middle">Sitios externos</text>
+          </g>
+          <rect class="c-erp" x="10" y="150" width="200" height="88" rx="22"></rect>
+          <text class="t-blanco" x="110" y="190" text-anchor="middle" font-size="26" font-weight="800">CDS ERP</text>
+          <text class="t-sub" x="110" y="216" text-anchor="middle" font-size="14">Gestión integral</text>
+          <rect class="c-web" x="230" y="150" width="200" height="88" rx="22"></rect>
+          <text class="t-blanco" x="330" y="190" text-anchor="middle" font-size="26" font-weight="800">CDS Web</text>
+          <text class="t-sub" x="330" y="216" text-anchor="middle" font-size="14">Plataforma de aplicaciones</text>
+          <text class="t-mut" x="102" y="276" text-anchor="end">lee y escribe</text>
+          <text class="t-mut" x="252" y="276" text-anchor="end">solo lectura</text>
+          <path class="db" d="M50 306 v64 a125 16 0 0 0 250 0 v-64"></path>
+          <ellipse class="db-tapa" cx="175" cy="306" rx="125" ry="16"></ellipse>
+          <text class="t-db" x="175" y="346" text-anchor="middle" font-size="16" font-weight="700">Base de datos del negocio</text>
+          <text class="t-db" x="175" y="366" text-anchor="middle" font-size="14">SQL Server de cada empresa</text>
+          <path class="db-web" d="M350 304 v56 a42 10 0 0 0 84 0 v-56"></path>
+          <ellipse class="db-web" cx="392" cy="304" rx="42" ry="10"></ellipse>
+          <text class="t-db" x="392" y="338" text-anchor="middle" font-size="12.5" font-weight="700">Base propia</text>
+          <text class="t-mut" x="392" y="388" text-anchor="middle">usuarios,</text>
+          <text class="t-mut" x="392" y="404" text-anchor="middle">permisos y</text>
+          <text class="t-mut" x="392" y="420" text-anchor="middle">auditoría</text>
+          <text class="t-mut" x="175" y="420" text-anchor="middle">Los datos no se duplican:</text>
+          <text class="t-mut" x="175" y="438" text-anchor="middle">CDS Web los consulta donde están.</text>
+          <g class="pulsos">
+            <circle class="pul-erp" r="5"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#f-erp"></mpath></animateMotion></circle>
+            <circle class="pul-erp" r="5"><animateMotion dur="2.2s" begin="-1.1s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-erp"></mpath></animateMotion></circle>
+            <circle class="pul-web" r="5"><animateMotion dur="1.8s" repeatCount="indefinite"><mpath href="#f-web"></mpath></animateMotion></circle>
+            <circle class="pul-web" r="5"><animateMotion dur="1.8s" begin="-0.9s" repeatCount="indefinite"><mpath href="#f-web"></mpath></animateMotion></circle>
+            <circle class="pul-web" r="4"><animateMotion dur="1.6s" repeatCount="indefinite" keyPoints="1;0" keyTimes="0;1" calcMode="linear"><mpath href="#f-wdb"></mpath></animateMotion></circle>
+            <circle class="pul-web" r="5"><animateMotion dur="2.6s" repeatCount="indefinite"><mpath href="#f-a1"></mpath></animateMotion></circle>
+            <circle class="pul-web" r="5"><animateMotion dur="2.2s" begin="-0.5s" repeatCount="indefinite"><mpath href="#f-a2"></mpath></animateMotion></circle>
+            <circle class="pul-web" r="5"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath href="#f-a3"></mpath></animateMotion></circle>
+          </g>
+        </svg>
       </div>
     </div>
     <div class="grilla" style="--min: 260px; margin-top: 20px">
@@ -96,8 +135,8 @@ const industrias = [
   <section id="soluciones" class="contenedor seccion" style="padding-bottom: 64px">
     <h2 class="titulo-seccion" style="font-size: 44px; margin-bottom: 36px">Soluciones</h2>
     <div class="grilla" style="--min: 260px">
-      <a class="tarjeta" href="/cds-erp"><img src="/img/marca/cds-icono.png" alt="" width="64" height="64" style="border-radius: 16px" /><h3 style="font-size: 26px">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
-      <a class="tarjeta tarjeta-amarilla" href="/cds-web"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--amarillo)">Nuevo</span><h3 style="font-size: 26px">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
+      <a class="tarjeta tarjeta-erp" href="/cds-erp"><img src="/img/marca/cds-icono.png" alt="" width="64" height="64" style="border-radius: 16px" /><h3 style="font-size: 26px">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
+      <a class="tarjeta tarjeta-web" href="/cds-web"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--amarillo)">Nuevo</span><h3 style="font-size: 26px">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
       <a class="tarjeta" href="/nomina-sap-b1"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--azul)">SAP Business One</span><h3 style="font-size: 26px">Nómina para SAP B1</h3><p>Sueldos según la ley argentina, integrados a la contabilidad de SAP B1. Primera liquidación en 2 a 3 semanas.</p><span class="mas">Ver Nómina →</span></a>
       <a class="tarjeta" href="#a-medida"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--azul)">A medida</span><h3 style="font-size: 26px">Desarrollos a medida</h3><p>Módulos por industria e interfaces con bancos y ARCA, integrados a CDS Web.</p><span class="mas">Ver cómo se integran →</span></a>
     </div>
