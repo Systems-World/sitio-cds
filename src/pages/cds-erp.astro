@@ -2,6 +2,7 @@
 // src/pages/cds-erp.astro — página del ERP Clave de Soft (versión SQL)
 import Base from '../layouts/Base.astro';
 import HeroCircuito from '../components/HeroCircuito.astro';
+import MapaModulos from '../components/MapaModulos.astro';
 
 const modulos = [
   ['Contabilidad general', 'Plan de cuentas, asientos automáticos, balances y libros. Automatizá el ajuste por inflación y el cierre y la apertura de los ejercicios contables. Tené toda la información histórica de tu contabilidad en línea.'],
@@ -44,7 +45,8 @@ const porque = [
 
   <section id="modulos" class="contenedor" style="padding: 48px 24px">
     <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Módulos y aplicaciones</h2>
-    <p class="bajada" style="margin-bottom: 28px">Se contratan juntos o por separado, y comparten la misma base de datos.</p>
+    <p class="bajada" style="margin-bottom: 28px">Se contratan juntos o por separado, y comparten la misma base de datos. Cada operación fluye al módulo que sigue y termina en la contabilidad, sin volver a cargar datos.</p>
+    <MapaModulos />
     <div class="grilla" style="--min: 240px">
       {modulos.map(([t, d]) => <div class="tarjeta" style="border-radius: 24px; padding: 24px"><h3 style="font-size: 18px">{t}</h3><p style="font-size: 15px">{d}</p></div>)}
     </div>

@@ -1,0 +1,73 @@
+---
+// src/components/MapaModulos.astro — relación entre los módulos de CDS ERP (SVG animado, sin JS)
+---
+<figure class="mapa" aria-labelledby="mapa-tit">
+  <p class="mapa-ayuda">Deslizá hacia el costado para ver el mapa completo.</p>
+  <div class="mapa-scroll">
+  <svg viewBox="0 44 1000 612" role="img" aria-labelledby="mapa-tit mapa-desc">
+    <title id="mapa-tit">Cómo se relacionan los módulos de CDS ERP</title>
+    <desc id="mapa-desc">Compras ingresa mercadería al stock y genera facturas de proveedores; Facturación egresa stock y genera facturas a clientes. Proveedores se cancelan con pagos y Clientes con cobranzas desde Tesorería, que también paga los haberes de Sueldos. Stock, Proveedores, Clientes, Tesorería, Sueldos y Activo fijo generan asientos automáticos en Contabilidad general. Todo comparte la misma base de datos SQL Server, donde se integran los desarrollos especiales.</desc>
+    <path class="m-halo" d="M265 100 L385 100"/><path id="v-com-stk" class="m-lin m-op" d="M265 100 L385 100"/>
+    <path class="m-halo" d="M735 100 L615 100"/><path id="v-fac-stk" class="m-lin m-op" d="M735 100 L615 100"/>
+    <path class="m-halo" d="M150 140 L150 250"/><path id="v-com-pro" class="m-lin m-op" d="M150 140 L150 250"/>
+    <path class="m-halo" d="M850 140 L850 250"/><path id="v-fac-cli" class="m-lin m-op" d="M850 140 L850 250"/>
+    <path class="m-halo" d="M215 330 C230 420 330 445 385 462"/><path id="v-pro-tes" class="m-lin m-op" d="M215 330 C230 420 330 445 385 462"/>
+    <path class="m-halo" d="M785 330 C770 420 670 445 615 462"/><path id="v-cli-tes" class="m-lin m-op" d="M785 330 C770 420 670 445 615 462"/>
+    <path class="m-halo" d="M265 495 L385 495"/><path id="v-sue-tes" class="m-lin m-op" d="M265 495 L385 495"/>
+    <path class="m-halo" d="M500 140 L500 240"/><path id="v-stk-k" class="m-lin m-as" d="M500 140 L500 240"/>
+    <path class="m-halo" d="M265 280 L370 280"/><path id="v-pro-k" class="m-lin m-as" d="M265 280 L370 280"/>
+    <path class="m-halo" d="M735 280 L630 280"/><path id="v-cli-k" class="m-lin m-as" d="M735 280 L630 280"/>
+    <path class="m-halo" d="M500 440 L500 340"/><path id="v-tes-k" class="m-lin m-as" d="M500 440 L500 340"/>
+    <path class="m-halo" d="M245 440 C290 400 330 360 380 340"/><path id="v-sue-k" class="m-lin m-as" d="M245 440 C290 400 330 360 380 340"/>
+    <path class="m-halo" d="M755 440 C710 400 670 360 620 340"/><path id="v-act-k" class="m-lin m-as" d="M755 440 C710 400 670 360 620 340"/>
+    <path class="m-halo" d="M150 520 L150 578"/><path id="v-db-1" class="m-lin m-db" d="M150 520 L150 578"/>
+    <path class="m-halo" d="M500 520 L500 578"/><path id="v-db-2" class="m-lin m-db" d="M500 520 L500 578"/>
+    <path class="m-halo" d="M850 520 L850 578"/><path id="v-db-3" class="m-lin m-db" d="M850 520 L850 578"/>
+    <g class="m-pulsos" aria-hidden="true">
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-0.00s" repeatCount="indefinite"><mpath href="#v-com-stk"/></animateMotion></circle>
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-0.37s" repeatCount="indefinite"><mpath href="#v-fac-stk"/></animateMotion></circle>
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-0.74s" repeatCount="indefinite"><mpath href="#v-com-pro"/></animateMotion></circle>
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-1.11s" repeatCount="indefinite"><mpath href="#v-fac-cli"/></animateMotion></circle>
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-1.48s" repeatCount="indefinite"><mpath href="#v-pro-tes"/></animateMotion></circle>
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-1.85s" repeatCount="indefinite"><mpath href="#v-cli-tes"/></animateMotion></circle>
+      <circle r="5" class="p-op"><animateMotion dur="2.6s" begin="-2.22s" repeatCount="indefinite"><mpath href="#v-sue-tes"/></animateMotion></circle>
+      <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-0.59s" repeatCount="indefinite"><mpath href="#v-stk-k"/></animateMotion></circle>
+      <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-0.96s" repeatCount="indefinite"><mpath href="#v-pro-k"/></animateMotion></circle>
+      <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-1.33s" repeatCount="indefinite"><mpath href="#v-cli-k"/></animateMotion></circle>
+      <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-1.70s" repeatCount="indefinite"><mpath href="#v-tes-k"/></animateMotion></circle>
+      <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-0.07s" repeatCount="indefinite"><mpath href="#v-sue-k"/></animateMotion></circle>
+      <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-0.44s" repeatCount="indefinite"><mpath href="#v-act-k"/></animateMotion></circle>
+    </g>
+    <text class="m-et" x="325" y="90" text-anchor="middle">Ingresos</text>
+    <text class="m-et" x="675" y="90" text-anchor="middle">Egresos</text>
+    <text class="m-et" x="160" y="200" text-anchor="start">Facturas</text>
+    <text class="m-et" x="840" y="200" text-anchor="end">Facturas</text>
+    <text class="m-et" x="232" y="392" text-anchor="end">Pagos</text>
+    <text class="m-et" x="768" y="392" text-anchor="start">Cobranzas</text>
+    <text class="m-et" x="325" y="515" text-anchor="middle">Haberes</text>
+    <g class="m-nodo"><rect x="35" y="60" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="75" cy="100" r="24"/><g class="ico" transform="translate(62.0 87.0) scale(1.0833)"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></g>
+      <text class="m-tit" x="111" y="96">Compras e</text><text class="m-tit" x="111" y="118">importaciones</text></g>
+    <g class="m-nodo"><rect x="385" y="60" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="425" cy="100" r="24"/><g class="ico" transform="translate(412.0 87.0) scale(1.0833)"><path d="M3 7.5 12 3l9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5 12 12l9-4.5M12 12v9"/></g>
+      <text class="m-tit" x="461" y="96">Stock e</text><text class="m-tit" x="461" y="118">inventario</text></g>
+    <g class="m-nodo"><rect x="735" y="60" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="775" cy="100" r="24"/><g class="ico" transform="translate(762.0 87.0) scale(1.0833)"><path d="M5 2h14v20l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 7h6M9 11h6M9 15h4"/></g>
+      <text class="m-tit" x="811" y="96">Facturación</text><text class="m-tit" x="811" y="118">y POS</text></g>
+    <g class="m-nodo"><rect x="35" y="250" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="75" cy="290" r="24"/><g class="ico" transform="translate(62.0 277.0) scale(1.0833)"><path d="M2 6h12v10H2zM14 9h4l3 3.5V16h-7"/><circle cx="6" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></g>
+      <text class="m-tit" x="111" y="296">Proveedores</text></g>
+    <g class="m-nodo"><rect x="735" y="250" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="775" cy="290" r="24"/><g class="ico" transform="translate(762.0 277.0) scale(1.0833)"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M17 14.5c2.4.2 4 1.7 4.5 4.5"/></g>
+      <text class="m-tit" x="811" y="296">Clientes</text></g>
+    <g class="m-nodo"><rect x="35" y="440" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="75" cy="480" r="24"/><g class="ico" transform="translate(62.0 467.0) scale(1.0833)"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="11" r="2.4"/><path d="M5.5 17c.6-1.8 1.9-2.8 3.5-2.8s2.9 1 3.5 2.8M15 9.5h3.5M15 13h3.5"/></g>
+      <text class="m-tit" x="111" y="476">Sueldos y</text><text class="m-tit" x="111" y="498">jornales</text></g>
+    <g class="m-nodo"><rect x="385" y="440" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="425" cy="480" r="24"/><g class="ico" transform="translate(412.0 467.0) scale(1.0833)"><path d="M3 9.5 12 4l9 5.5zM5 10v8M9.7 10v8M14.3 10v8M19 10v8M3 20.5h18"/></g>
+      <text class="m-tit" x="461" y="476">Tesorería,</text><text class="m-tit" x="461" y="498">caja y bancos</text></g>
+    <g class="m-nodo"><rect x="735" y="440" width="230" height="80" rx="20"/><circle class="m-ico-fondo" cx="775" cy="480" r="24"/><g class="ico" transform="translate(762.0 467.0) scale(1.0833)"><path d="M3 21V10l6 3.5V10l6 3.5V5h6v16zM3 21h18"/><path d="M7 17h2M12 17h2M17 17h1"/></g>
+      <text class="m-tit" x="811" y="486">Activo fijo</text></g>
+    <g class="m-centro"><rect x="370" y="240" width="260" height="100" rx="26"/><circle class="m-ico-fondo-c" cx="418" cy="290" r="28"/><g class="ico-c" transform="translate(403.0 275.0) scale(1.2500)"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v17H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 21.5A2.5 2.5 0 0 1 6.5 19H20v3H6.5M8.5 7h7M8.5 11h7"/></g><text class="m-tit-c" x="458" y="284">Contabilidad</text><text class="m-tit-c" x="458" y="308">general</text></g>
+    <g class="m-base"><rect x="30" y="578" width="940" height="66" rx="22"/><g class="ico" transform="translate(59.0 598.0) scale(1.0833)"><path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></g><text class="m-tit" x="100" y="606">Desarrollos especiales</text><text class="m-sub" x="100" y="628">Soluciones verticales a medida, integradas sobre la misma base de datos SQL Server</text></g>
+  </svg>
+  </div>
+  <figcaption class="mapa-ref">
+    <span><i class="r-op"></i>Circuito operativo</span>
+    <span><i class="r-as"></i>Asiento contable automático</span>
+    <span><i class="r-db"></i>Misma base de datos</span>
+  </figcaption>
+</figure>

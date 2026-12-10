@@ -249,5 +249,39 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
   .hero-visual img { animation: none; }
   .btn, .tarjeta, .wa, .logo-cliente img, .cabecera, .cabecera .barra, .arriba { transition: none; }
 }
+/* Mapa de módulos CDS ERP */
+.mapa { margin: 0 0 40px; background: #fff; border: 1px solid var(--linea); border-radius: var(--r-grande); padding: clamp(16px, 3vw, 32px); }
+.mapa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mapa svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font); }
+.mapa .m-halo { fill: none; stroke: #fff; stroke-width: 9; }
+.mapa .m-lin { fill: none; stroke-width: 2.5; }
+.mapa .m-op { stroke: var(--bordo); stroke-dasharray: 8 7; animation: fluye 1.1s linear infinite; }
+.mapa .m-as { stroke: #9A9393; stroke-dasharray: 3 6; stroke-linecap: round; animation: fluye 1.4s linear infinite; }
+.mapa .m-db { stroke: #C9B9B6; stroke-width: 2; stroke-dasharray: 2 5; stroke-linecap: round; }
+.mapa .p-op { fill: var(--bordo); }
+.mapa .p-as { fill: #FFB800; stroke: #fff; stroke-width: 1.5; }
+.mapa .m-et { fill: var(--gris); font-size: 13px; font-weight: 600; }
+.mapa .m-nodo rect { fill: #fff; stroke: #E2D3D0; stroke-width: 1.5; }
+.mapa .m-ico-fondo { fill: var(--rosa); }
+.mapa .ico, .mapa .ico-c { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.mapa .ico { stroke: var(--bordo); }
+.mapa .m-tit { fill: var(--tinta); font-size: 17px; font-weight: 700; }
+.mapa .m-sub { fill: var(--gris); font-size: 14px; }
+.mapa .m-centro rect { fill: var(--bloque); }
+.mapa .m-ico-fondo-c { fill: rgba(255,255,255,.14); }
+.mapa .ico-c { stroke: #FFD45A; }
+.mapa .m-tit-c { fill: #fff; font-size: 20px; font-weight: 800; }
+.mapa .m-base rect { fill: #FAF7F6; stroke: #C9B9B6; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mapa-ayuda { display: none; margin: 0 0 8px; font-size: 13px; color: var(--gris); }
+@media (max-width: 760px) { .mapa-ayuda { display: block; } }
+.mapa-ref { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 14px; color: var(--gris); }
+.mapa-ref span { display: inline-flex; align-items: center; gap: 8px; }
+.mapa-ref i { display: inline-block; width: 28px; height: 0; border-top: 2.5px dashed var(--bordo); }
+.mapa-ref .r-as { border-top: 2.5px dotted #9A9393; }
+.mapa-ref .r-db { border-top: 2px dotted #C9B9B6; }
+@media (prefers-reduced-motion: reduce) {
+  .mapa .m-op, .mapa .m-as { animation: none; }
+  .mapa .m-pulsos { display: none; }
+}
 .migas-claro, .migas-claro a { color: var(--gris); }
 .ayuda { font-size: 13px; font-weight: 400; color: var(--gris); }
