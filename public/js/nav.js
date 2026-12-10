@@ -1,18 +1,17 @@
-// public/js/nav.js — menú fijo compacto, botón "volver arriba" y sección actual resaltada
+// public/js/nav.js — accesos rápidos a la derecha, "volver arriba" y sección actual resaltada
 (function () {
-  var cabeceras = document.querySelectorAll('.cabecera');
-  var botones = document.querySelectorAll('.arriba');
+  var pilas = document.querySelectorAll('.atajos');
   var reducir = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  // La pila de accesos rápidos aparece cuando el menú principal ya no se ve
   function alDesplazar() {
     var y = window.scrollY || 0;
-    cabeceras.forEach(function (h) { h.classList.toggle('compacta', y > 40); });
-    botones.forEach(function (b) { b.classList.toggle('visible', y > 600); });
+    pilas.forEach(function (p) { p.classList.toggle('visible', y > 500); });
   }
   window.addEventListener('scroll', alDesplazar, { passive: true });
   alDesplazar();
 
-  botones.forEach(function (b) {
+  document.querySelectorAll('.atajo-arriba').forEach(function (b) {
     b.addEventListener('click', function () {
       window.scrollTo({ top: 0, behavior: reducir ? 'auto' : 'smooth' });
     });
@@ -31,7 +30,7 @@
   // debajo del menú fijo. Así nunca quedan dos opciones subrayadas a la vez.
   var enlaces = {};
   var todos = [];
-  document.querySelectorAll('.menu a[href*="#"]').forEach(function (a) {
+  document.querySelectorAll('.menu a[href*="#"], .atajos a[href*="#"]').forEach(function (a) {
     var id = (a.getAttribute('href') || '').split('#')[1];
     if (id) { (enlaces[id] = enlaces[id] || []).push(a); todos.push(a); }
   });
@@ -43,7 +42,7 @@
   var pendiente = false;
   function marcarActiva() {
     pendiente = false;
-    var limite = 140; // alto del menú fijo + margen
+    var limite = 140; // margen desde el borde superior
     var actual = null, mejorTop = -Infinity;
     secciones.forEach(function (el) {
       var r = el.getBoundingClientRect();

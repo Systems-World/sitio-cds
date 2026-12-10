@@ -26,7 +26,7 @@
   --font-titulo: 'Figtree Variable', 'Inter Variable', system-ui, sans-serif;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 112px; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
 body { margin: 0; font-family: var(--font); color: var(--tinta); background: var(--fondo); line-height: 1.55; overflow-x: hidden; }
 img { max-width: 100%; height: auto; }
 a { color: var(--azul); }
@@ -57,16 +57,26 @@ p { margin: 0; }
 .btn-borde-oscuro:hover { color: var(--noche); }
 
 /* Encabezado */
-.cabecera { position: sticky; top: 0; z-index: 20; padding-top: 20px; transition: padding-top .2s ease; }
-.cabecera .barra { transition: padding .2s ease, box-shadow .2s ease; }
-.cabecera.compacta { padding-top: 8px; }
-.cabecera.compacta .barra { padding: 4px 8px 4px 14px; box-shadow: 0 10px 28px -10px rgba(0,0,0,.45); }
-.cabecera.compacta .logo img:first-child { width: 36px; height: 36px; }
-.cabecera.compacta .logo img:last-child { height: 30px; }
+.cabecera { position: relative; z-index: 20; padding-top: 20px; }
+/* Accesos rápidos (pila a la derecha, aparece al bajar) */
+.atajos { position: fixed; right: 20px; bottom: 96px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 6px; opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
+.atajos.visible { opacity: 1; pointer-events: auto; transform: none; }
+.atajo { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; background: rgba(255,255,255,.96); border: 1px solid #E2D3D0; color: var(--tinta); font: 600 14px/1 var(--font); text-decoration: none; cursor: pointer; box-shadow: 0 8px 20px -10px rgba(0,0,0,.35); transition: background .15s, color .15s; }
+.atajo:hover { color: var(--bordo); border-color: var(--bordo); }
+.atajo.activo { background: var(--bordo); border-color: var(--bordo); color: #fff; }
+.atajo-arriba { background: var(--bloque); border-color: var(--bloque); color: #fff; }
+.atajo-arriba:hover { background: var(--bordo); color: #fff; }
+.atajo-web { color: var(--web); }
+.atajo-contacto { background: var(--amarillo); border-color: var(--amarillo); color: var(--tinta); }
+@media (max-width: 760px) {
+  .atajos { right: 16px; bottom: 90px; }
+  .atajos a.atajo { display: none; }
+}
+/* Logo Clave de Soft en la tarjeta CDS ERP y cabecera de la tarjeta CDS Web */
+.logo-erp { display: inline-flex; align-items: center; background: #fff; border-radius: 16px; padding: 8px 14px; height: 64px; box-sizing: border-box; align-self: flex-start; }
+.logo-erp img { height: 46px; width: auto; display: block; }
+.tarjeta-cab { display: flex; align-items: center; gap: 14px; }
 .menu a.activo { color: var(--bordo); box-shadow: inset 0 -2px 0 var(--bordo); }
-.arriba { position: fixed; right: 26px; bottom: 92px; z-index: 20; width: 48px; height: 48px; border-radius: 999px; background: #fff; border: 1px solid var(--linea); color: var(--bordo); display: flex; align-items: center; justify-content: center; cursor: pointer; box-shadow: 0 10px 24px -8px rgba(0,0,0,.35); opacity: 0; pointer-events: none; transform: translateY(8px); transition: opacity .2s ease, transform .2s ease; }
-.arriba.visible { opacity: 1; pointer-events: auto; transform: none; }
-.arriba:hover { color: var(--bordo-osc); }
 .barra { background: rgba(255,255,255,.97); border-radius: 999px; padding: 8px 10px 8px 18px; display: flex; align-items: center; justify-content: space-between; gap: 16px; box-shadow: 0 12px 32px -12px rgba(0,0,0,.35); }
 .logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
 .logo img:first-child { width: 44px; height: 44px; }
@@ -247,7 +257,7 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
   .hub .pulsos { display: none; }
   html { scroll-behavior: auto; }
   .hero-visual img { animation: none; }
-  .btn, .tarjeta, .wa, .logo-cliente img, .cabecera, .cabecera .barra, .arriba { transition: none; }
+  .btn, .tarjeta, .wa, .logo-cliente img, .atajos, .atajo { transition: none; }
 }
 /* Mapa de módulos CDS ERP */
 .mapa { margin: 0 0 40px; background: #fff; border: 1px solid var(--linea); border-radius: var(--r-grande); padding: clamp(16px, 3vw, 32px); }
