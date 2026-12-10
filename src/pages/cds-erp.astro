@@ -4,22 +4,22 @@ import Base from '../layouts/Base.astro';
 import HeroCircuito from '../components/HeroCircuito.astro';
 
 const modulos = [
-  ['Contabilidad general', 'Plan de cuentas, asientos automáticos, balances y libros.'],
-  ['Tesorería, caja y bancos', 'Cash flow, conciliaciones y valores.'],
-  ['Compras e importaciones', 'Órdenes, recepciones y costos de importación.'],
-  ['Proveedores', 'Cuentas a pagar, retenciones y órdenes de pago.'],
-  ['Facturación y POS', 'Pedidos, factura electrónica con CAE y punto de venta.'],
-  ['Clientes', 'Cuentas a cobrar, cobranzas y percepciones.'],
-  ['Stock e inventario', 'Depósitos, valorización y lista de materiales.'],
-  ['Sueldos y jornales', 'Liquidación, SAC, Ganancias, SICOSS y libro de sueldos.'],
-  ['Activo fijo', 'Altas, revalúos y amortizaciones.'],
-  ['Desarrollos especiales', 'Módulos a medida integrados al estándar.'],
+  ['Contabilidad general', 'Plan de cuentas, asientos automáticos, balances y libros. Automatizá el ajuste por inflación y el cierre y la apertura de los ejercicios contables. Tené toda la información histórica de tu contabilidad en línea.'],
+  ['Tesorería, caja y bancos', 'Registro de ingresos y egresos, cash flow, conciliaciones bancarias y valores.'],
+  ['Compras e importaciones', 'Órdenes de compra, presupuestos, cotizaciones, recepciones y costos de importación.'],
+  ['Proveedores', 'Registro de facturas, órdenes de pago, informes de cuentas a pagar, IVA crédito fiscal y retenciones.'],
+  ['Facturación y POS', 'Registro de pedidos, factura electrónica con validación en línea o por lote con ARCA, obtención del CAE y administración por punto de venta.'],
+  ['Clientes', 'Registro de facturas, recibos de cobranza, informes de cuentas a cobrar, IVA débito fiscal, percepciones e Ingresos Brutos.'],
+  ['Stock e inventario', 'Administración de stock e inventario de productos, depósitos, listas de precios y valorización. Materias primas y productos terminados, listas de materiales y órdenes de producción.'],
+  ['Sueldos y jornales', 'Liquidación de haberes y jornales, SAC, vacaciones y liquidaciones finales por egreso. Impuesto a las Ganancias, presentaciones SICORE, libro de sueldos digital (ARCA), informes por centro de costo, totales por concepto y liquidaciones por legajo.'],
+  ['Activo fijo', 'Altas, revalúos y amortizaciones de bienes de uso.'],
+  ['Desarrollos especiales', 'Desarrollamos para mercados verticales lo que cada empresa requiera.'],
 ];
 const porque = [
-  ['Microsoft SQL Server', 'Rendimiento, resguardo y respaldo de la información en una base de datos de nivel empresarial.'],
+  ['Gobernanza y seguridad de datos en SQL Server', 'Rendimiento, resguardo y respaldo de la información en una base de datos de nivel empresarial.'],
   ['Accesos y auditoría', 'Usuarios con permisos por área y jerarquía, y pistas de auditoría de cada operación.'],
-  ['Crece por módulos', 'Empezás con los módulos que necesitás y sumás otros sobre la misma base, sin migraciones.'],
-  ['Integrado y al día', 'ARCA, factura electrónica, bancos, aplicativos provinciales y SAP Business One.'],
+  ['Se dimensiona y crece según los requerimientos de cada negocio', 'Respetamos tu inversión en sistemas: empezás con las aplicaciones que necesitás y escalás tu negocio sumando otras prestaciones sobre la misma base, sin migraciones.'],
+  ['Integrado y al día', 'ARCA, ARBA, factura electrónica, bancos y aplicativos provinciales a medida.'],
 ];
 ---
 <Base titulo="CDS ERP | Sistema de gestión Clave de Soft sobre SQL Server" descripcion="CDS ERP: contabilidad, tesorería, compras, ventas, facturación electrónica, stock, sueldos y activo fijo sobre Microsoft SQL Server, actualizado con la normativa argentina." actual="cds-erp">
@@ -43,7 +43,7 @@ const porque = [
   </section>
 
   <section id="modulos" class="contenedor" style="padding: 48px 24px">
-    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Módulos</h2>
+    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Módulos y aplicaciones</h2>
     <p class="bajada" style="margin-bottom: 28px">Se contratan juntos o por separado, y comparten la misma base de datos.</p>
     <div class="grilla" style="--min: 240px">
       {modulos.map(([t, d]) => <div class="tarjeta" style="border-radius: 24px; padding: 24px"><h3 style="font-size: 18px">{t}</h3><p style="font-size: 15px">{d}</p></div>)}
