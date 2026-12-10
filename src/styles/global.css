@@ -261,17 +261,12 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
 .mapa .p-op { fill: var(--bordo); }
 .mapa .p-as { fill: #FFB800; stroke: #fff; stroke-width: 1.5; }
 .mapa .m-et { fill: var(--gris); font-size: 13px; font-weight: 600; }
-.mapa .m-nodo rect { fill: #fff; stroke: #E2D3D0; stroke-width: 1.5; }
-.mapa .m-ico-fondo { fill: var(--rosa); }
-.mapa .ico, .mapa .ico-c { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.mapa .ico { stroke: var(--bordo); }
+.mapa .m-nodo > rect:first-of-type { fill: #fff; stroke: #E2D3D0; stroke-width: 1.5; }
+.mapa .ico { fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .mapa .m-tit { fill: var(--tinta); font-size: 17px; font-weight: 700; }
-.mapa .m-sub { fill: var(--gris); font-size: 14px; }
-.mapa .m-centro rect { fill: var(--bloque); }
-.mapa .m-ico-fondo-c { fill: rgba(255,255,255,.14); }
-.mapa .ico-c { stroke: #FFD45A; }
-.mapa .m-tit-c { fill: #fff; font-size: 20px; font-weight: 800; }
-.mapa .m-base rect { fill: #FAF7F6; stroke: #C9B9B6; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mapa .m-sub { fill: var(--gris); font-size: 13px; }
+.mapa .m-base { fill: #FAF7F6; stroke: #C9B9B6; stroke-width: 1.5; stroke-dasharray: 6 5; }
+.mapa .m-base-tit { fill: var(--gris); font-size: 13px; font-weight: 700; letter-spacing: .02em; }
 .mapa-ayuda { display: none; margin: 0 0 8px; font-size: 13px; color: var(--gris); }
 @media (max-width: 760px) { .mapa-ayuda { display: block; } }
 .mapa-ref { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; font-size: 14px; color: var(--gris); }
