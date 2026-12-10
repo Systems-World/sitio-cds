@@ -15,6 +15,7 @@ const industrias = [
   ['Construcción y fideicomisos', 'p-rosa'], ['Distribución y bebidas', 'p-azul'], ['Metalúrgica', 'p-amarillo'],
   ['Servicios navieros y practicaje', 'p-rosa'], ['Agro', 'p-azul'], ['Química y petrolera', 'p-amarillo'], ['Comercios', 'p-rosa'],
 ];
+import MapaModulos from '../components/MapaModulos.astro';
 ---
 <Base titulo="Clave de Soft | Gestión para empresas | ERP argentino y CDS Web, en la nube" descripcion="Sistemas de gestión Clave de Soft para empresas y negocios: contabilidad, tesorería, compras, facturación, ventas, stock, RRHH y nómina de sueldos. CDS Web: tus datos y tus desarrollos a medida desde cualquier navegador." actual="inicio">
   <section class="hero">
@@ -142,6 +143,13 @@ const industrias = [
       <a class="tarjeta" href="/nomina-sap-b1"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--azul)">SAP Business One</span><h3 style="font-size: 26px">Nómina para SAP B1</h3><p>Sueldos según la ley argentina, integrados a la contabilidad de SAP B1. Primera liquidación en 2 o 3 semanas.</p><span class="mas">Ver Nómina →</span></a>
       <a class="tarjeta" href="#a-medida"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--azul)">A medida</span><h3 style="font-size: 26px">Desarrollos a medida</h3><p>Módulos por industria e interfaces con bancos y ARCA, integrados a CDS Web.</p><span class="mas">Ver cómo se integran →</span></a>
     </div>
+  </section>
+
+  <section id="mapa-erp" class="contenedor" style="padding-bottom: 72px">
+    <h2 class="titulo-seccion" style="font-size: 44px; margin-bottom: 12px">Así se conecta CDS ERP</h2>
+    <p class="bajada" style="margin-bottom: 28px; max-width: 760px">Cada operación fluye al módulo que sigue y termina en la contabilidad con asientos automáticos, sin volver a cargar datos. Todos los módulos comparten la misma base de datos SQL Server.</p>
+    <MapaModulos pre="inicio" />
+    <a class="btn btn-bordo" href="/cds-erp">Conocer los módulos de CDS ERP</a>
   </section>
 
   <section id="industrias" class="contenedor" style="padding-bottom: 72px">

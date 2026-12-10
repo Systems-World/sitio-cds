@@ -14,6 +14,7 @@ const { titulo, descripcion, actual = '' } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const menu = [
   { href: '/#soluciones', texto: 'Soluciones', id: '' },
+  { href: '/#mapa-erp', texto: 'Módulos', id: '' },
   { href: '/cds-web', texto: 'CDS Web', id: 'cds-web' },
   { href: '/#a-medida', texto: 'A medida', id: '' },
   { href: '/#servicios', texto: 'Servicios', id: '' },
@@ -91,6 +92,7 @@ const orgJsonLd = JSON.stringify({
       <span>Volver arriba</span>
     </button>
     <a class="atajo" href="/#soluciones">Soluciones</a>
+    <a class="atajo" href="/#mapa-erp">Módulos</a>
     <a class="atajo atajo-web" href="/cds-web">CDS Web</a>
     <a class="atajo" href="/#a-medida">A medida</a>
     <a class="atajo atajo-contacto" href="/contacto">Contacto</a>

@@ -37,7 +37,13 @@ const porque = [
     </div>
   </section>
 
-  <section class="contenedor seccion" style="padding-bottom: 48px">
+  <section id="mapa" class="contenedor seccion" style="padding-bottom: 24px">
+    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Así se conecta CDS ERP</h2>
+    <p class="bajada" style="margin-bottom: 28px; max-width: 760px">Cada operación fluye al módulo que sigue y termina en la contabilidad con asientos automáticos, sin volver a cargar datos.</p>
+    <MapaModulos pre="erp" />
+  </section>
+
+  <section class="contenedor" style="padding-bottom: 48px">
     <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 32px">Por qué CDS</h2>
     <div class="grilla" style="--min: 240px">
       {porque.map(([t, d]) => <div class="tarjeta eleva" style="border-radius: var(--r)"><h3 style="font-size: 20px">{t}</h3><p>{d}</p></div>)}
@@ -46,8 +52,7 @@ const porque = [
 
   <section id="modulos" class="contenedor" style="padding: 48px 24px">
     <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Módulos y aplicaciones</h2>
-    <p class="bajada" style="margin-bottom: 28px">Se contratan juntos o por separado, y comparten la misma base de datos. Cada operación fluye al módulo que sigue y termina en la contabilidad, sin volver a cargar datos.</p>
-    <MapaModulos />
+    <p class="bajada" style="margin-bottom: 28px">Se contratan juntos o por separado, y comparten la misma base de datos.</p>
     <div class="grilla" style="--min: 240px">
       {modulos.map(([t, d]) => <div class="tarjeta" style="border-radius: 24px; padding: 24px"><h3 style="font-size: 18px">{t}</h3><p style="font-size: 15px">{d}</p></div>)}
     </div>
