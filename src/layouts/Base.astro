@@ -11,6 +11,9 @@ interface Props {
   actual?: 'inicio' | 'cds-web' | 'cds-erp' | 'nomina' | 'contacto' | '';
 }
 const { titulo, descripcion, actual = '' } = Astro.props;
+// Precarga del campo "Me interesa" del formulario según la página de origen
+const interesPorPagina: Record<string, string> = { 'cds-web': 'cds-web', 'cds-erp': 'cds-erp', 'nomina': 'nomina' };
+const hrefContacto = interesPorPagina[actual] ? `/contacto?interes=${interesPorPagina[actual]}` : '/contacto';
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const menu = [
   { href: '/#soluciones', texto: 'Soluciones', id: '' },
@@ -66,12 +69,12 @@ const orgJsonLd = JSON.stringify({
         <nav class="menu" aria-label="Principal">
           {menu.map((m) => <a href={m.href} aria-current={m.id && m.id === actual ? 'page' : undefined}>{m.texto}</a>)}
         </nav>
-        <a class="btn btn-bordo" href="/contacto">Coordinar una demo</a>
+        <a class="btn btn-bordo" href={hrefContacto}>Coordinar una demo</a>
         <details class="menu-movil">
           <summary aria-label="Abrir menú">Menú</summary>
           <nav aria-label="Principal en celular">
             {menu.map((m) => <a href={m.href}>{m.texto}</a>)}
-            <a href="/contacto">Coordinar una demo</a>
+            <a href={hrefContacto}>Coordinar una demo</a>
           </nav>
         </details>
       </div>
@@ -95,7 +98,7 @@ const orgJsonLd = JSON.stringify({
     <a class="atajo" href="/#mapa-erp">Módulos</a>
     <a class="atajo atajo-web" href="/cds-web">CDS Web</a>
     <a class="atajo" href="/#a-medida">A medida</a>
-    <a class="atajo atajo-contacto" href="/contacto">Contacto</a>
+    <a class="atajo atajo-contacto" href={hrefContacto}>Contacto</a>
   </nav>
   <script is:inline src="/js/nav.js" defer></script>
 
