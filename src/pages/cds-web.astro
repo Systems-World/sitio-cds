@@ -54,7 +54,7 @@ const bloques = [
     <h2 class="titulo-seccion" style="font-size: 44px; margin-bottom: 12px">Tableros gerenciales</h2>
     <p class="bajada" style="max-width: 720px; margin-bottom: 32px">Cinco tableros responden en segundos lo que antes requería pedir un listado, esperarlo y armarlo en Excel. Con períodos listos (mes, año, últimos 12 meses) y exportación a Excel con acentos y coma decimal.</p>
     <div class="grilla" style="--min: 220px">
-      {tableros.map((x) => <div class="tarjeta eleva" style="border-radius: 28px; padding: 28px"><span style="font-family: var(--font-titulo); font-weight: 800; font-size: 14px; color: var(--bordo); letter-spacing: .06em; text-transform: uppercase">{x.t}</span><h3 style="font-size: 21px">{x.q}</h3><p style="font-size: 15px">{x.d}</p></div>)}
+      {tableros.map((x) => <div class="tarjeta eleva" style="border-radius: var(--r); padding: 28px"><span style="font-family: var(--font-titulo); font-weight: 800; font-size: 14px; color: var(--bordo); letter-spacing: .06em; text-transform: uppercase">{x.t}</span><h3 style="font-size: 21px">{x.q}</h3><p style="font-size: 15px">{x.d}</p></div>)}
     </div>
   </section>
 
@@ -66,7 +66,7 @@ const bloques = [
 
   <section class="contenedor" style="padding: 48px 24px 96px">
     <div class="cta-final">
-      <div style="max-width: 680px"><span style="font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--bordo-osc)">VALOR AGREGADO</span><h2 style="margin-top: 8px">Tus desarrollos a medida, en el mismo menú</h2><p>Con el mismo ingreso, los mismos permisos y la misma auditoría. Desarrollamos con IA como herramienta: llegan antes y con más controles de calidad.</p></div>
+      <div style="max-width: 680px"><span style="font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--amarillo)">VALOR AGREGADO</span><h2 style="margin-top: 8px">Tus desarrollos a medida, en el mismo menú</h2><p>Con el mismo ingreso, los mismos permisos y la misma auditoría. Desarrollamos con IA como herramienta: llegan antes y con más controles de calidad.</p></div>
       <a class="btn btn-noche" href="/#a-medida">Ver cómo se integran</a>
     </div>
   </section>

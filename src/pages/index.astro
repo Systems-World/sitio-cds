@@ -49,11 +49,11 @@ const industrias = [
       <h2 class="titulo-seccion" style="max-width: 680px">CDS Web: <span class="acento">tus datos de Clave de Soft</span>, desde cualquier navegador</h2>
       <p class="bajada" style="max-width: 420px">El acceso web seguro y unificado a CDS SQL. Los datos siguen en tus bases de SQL Server y la plataforma los convierte en tableros e informes listos para decidir.</p>
     </div>
-    <div class="grilla" style="--min: 340px">
-      <div class="tarjeta tarjeta-oscura alta">
+    <div class="grilla" style="--min: 260px">
+      <div class="tarjeta tarjeta-oscura completa">
         <span class="etiqueta">Tableros gerenciales</span>
         <h3 style="font-size: 28px">Las preguntas de todos los días, respondidas en segundos.</h3>
-        {tableros.map((x) => <div class="pregunta"><strong>{x.t}</strong><span>{x.q}</span></div>)}
+        <div class="preguntas">{tableros.map((x) => <div class="pregunta"><strong>{x.t}</strong><span>{x.q}</span></div>)}</div>
         <p>Exportación a Excel lista para usar, con acentos y coma decimal.</p>
       </div>
       <div class="tarjeta eleva"><h3>Cuenta corriente con detalle de auditor</h3><p>Saldo de cada cliente o proveedor a la fecha de corte, con cuotas y cancelaciones reales, en PDF o Excel.</p></div>
@@ -87,9 +87,9 @@ const industrias = [
       </div>
     </div>
     <div class="grilla" style="--min: 260px; margin-top: 20px">
-      <div class="tarjeta tarjeta-oscura" style="border-radius: 28px; background: var(--noche)"><span class="etiqueta">Potenciado con IA</span><h3 style="font-size: 20px">Normativa al día, más rápido</h3><p>Los cambios de ARCA, sueldos y facturación llegan antes al sistema.</p></div>
-      <div class="tarjeta tarjeta-oscura" style="border-radius: 28px; background: var(--noche)"><span class="etiqueta">Potenciado con IA</span><h3 style="font-size: 20px">Desarrollos a medida más ágiles</h3><p>Adaptaciones e interfaces para tu empresa en plazos más cortos.</p></div>
-      <div class="tarjeta tarjeta-oscura" style="border-radius: 28px; background: var(--noche)"><span class="etiqueta">Potenciado con IA</span><h3 style="font-size: 20px">Más control de calidad</h3><p>Más pruebas sobre cada versión antes de que llegue a tu empresa.</p></div>
+      <div class="tarjeta tarjeta-oscura" style="border-radius: var(--r); background: var(--bloque)"><span class="etiqueta">Potenciado con IA</span><h3 style="font-size: 20px">Normativa al día, más rápido</h3><p>Los cambios de ARCA, sueldos y facturación llegan antes al sistema.</p></div>
+      <div class="tarjeta tarjeta-oscura" style="border-radius: var(--r); background: var(--bloque)"><span class="etiqueta">Potenciado con IA</span><h3 style="font-size: 20px">Desarrollos a medida más ágiles</h3><p>Adaptaciones e interfaces para tu empresa en plazos más cortos.</p></div>
+      <div class="tarjeta tarjeta-oscura" style="border-radius: var(--r); background: var(--bloque)"><span class="etiqueta">Potenciado con IA</span><h3 style="font-size: 20px">Más control de calidad</h3><p>Más pruebas sobre cada versión antes de que llegue a tu empresa.</p></div>
     </div>
   </section>
 
@@ -97,7 +97,7 @@ const industrias = [
     <h2 class="titulo-seccion" style="font-size: 44px; margin-bottom: 36px">Soluciones</h2>
     <div class="grilla" style="--min: 260px">
       <a class="tarjeta" href="/cds-erp"><img src="/img/marca/cds-icono.png" alt="" width="64" height="64" style="border-radius: 16px" /><h3 style="font-size: 26px">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
-      <a class="tarjeta tarjeta-amarilla" href="/cds-web"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--bordo-osc)">Nuevo</span><h3 style="font-size: 26px">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas" style="color: var(--bordo-osc)">Conocer CDS Web →</span></a>
+      <a class="tarjeta tarjeta-amarilla" href="/cds-web"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--amarillo)">Nuevo</span><h3 style="font-size: 26px">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
       <a class="tarjeta" href="/nomina-sap-b1"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--azul)">SAP Business One</span><h3 style="font-size: 26px">Nómina para SAP B1</h3><p>Sueldos según la ley argentina, integrados a la contabilidad de SAP B1. Primera liquidación en 2 a 3 semanas.</p><span class="mas">Ver Nómina →</span></a>
       <a class="tarjeta" href="#a-medida"><span style="font-family: var(--font-titulo); font-weight: 800; color: var(--azul)">A medida</span><h3 style="font-size: 26px">Desarrollos a medida</h3><p>Módulos por industria e interfaces con bancos y ARCA, integrados a CDS Web.</p><span class="mas">Ver cómo se integran →</span></a>
     </div>

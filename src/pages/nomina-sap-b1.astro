@@ -35,7 +35,7 @@ const funciones = [
   <section class="contenedor seccion">
     <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 32px">Funcionalidades</h2>
     <div class="grilla" style="--min: 300px">
-      {funciones.map(([t, d]) => <div class="tarjeta eleva" style="border-radius: 28px"><h3 style="font-size: 20px">{t}</h3><p>{d}</p></div>)}
+      {funciones.map(([t, d]) => <div class="tarjeta eleva" style="border-radius: var(--r)"><h3 style="font-size: 20px">{t}</h3><p>{d}</p></div>)}
     </div>
     <p class="bajada" style="margin-top: 28px; max-width: 760px">Se suman módulos de RRHH para control de vestimenta, licencias de conducir, cursos habilitantes, fichas médicas y sumarios.</p>
   </section>
