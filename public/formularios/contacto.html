@@ -1,0 +1,35 @@
+<!doctype html>
+<!--
+  public/formularios/contacto.html — declaración del formulario "contacto" para Netlify Forms.
+
+  Esta página no la ve nadie: existe solo para que Netlify registre el formulario y
+  sus campos al publicar. El formulario real está en /contacto y envía a la función
+  /api/contacto (netlify/functions/contacto.mjs), que valida los datos y recién
+  después los entrega a Netlify Forms con estos mismos nombres de campo.
+  Si se agrega un campo al formulario, agregarlo también acá.
+-->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Formulario contacto (registro para Netlify Forms)</title>
+</head>
+<body>
+  <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="subject" />
+    <input name="bot-field" />
+    <input name="nombre" />
+    <input name="empresa" />
+    <input name="cuit" />
+    <input name="email" type="email" />
+    <input name="telefono" />
+    <input name="empleados" />
+    <input name="interes" />
+    <input name="sistema_actual" />
+    <textarea name="mensaje"></textarea>
+    <input name="acepto_privacidad" />
+    <input name="acepto_comunicaciones" />
+    <input name="verificacion" />
+  </form>
+</body>
+</html>

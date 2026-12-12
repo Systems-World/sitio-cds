@@ -291,6 +291,10 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
 .migas-claro, .migas-claro a { color: var(--gris); }
 .ayuda { font-size: 13px; font-weight: 400; color: var(--gris); }
 
+/* Formulario de contacto: errores informados por el servidor (/api/contacto) */
+.form-estado { margin: 0; padding: 14px 16px; border-radius: 14px; background: #FDECEC; border: 1px solid #A3212D; color: #5A1219; font-size: 15px; font-weight: 500; }
+.campo [aria-invalid="true"], .acepto [aria-invalid="true"] { border-color: #A3212D; box-shadow: 0 0 0 2px rgba(163, 33, 45, .25); }
+
 /* ── Utilidades ─────────────────────────────────────────────────────────────
    Reemplazan los estilos que estaban escritos dentro del HTML (atributo style).
    Así la política de seguridad (CSP) puede prohibir estilos en línea.

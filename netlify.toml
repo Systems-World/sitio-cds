@@ -7,6 +7,13 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Funciones del servidor: /api/contacto valida el formulario antes de guardarlo
+# (netlify/functions/contacto.mjs). Consumo: 10 créditos por GB-hora; 1.000 consultas
+# por mes cuestan menos de 3 créditos (cada envío dura alrededor de 1 segundo).
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # ─────────────────────────────────────────────────────────────────────────────
 # INTERRUPTOR DE LANZAMIENTO (indexación en buscadores)
 #   "no" = el sitio de producción NO se indexa (estado BETA).
@@ -34,6 +41,18 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
+
+# Página técnica que declara el formulario para Netlify Forms: nunca indexar
+[[headers]]
+  for = "/formularios/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Respuestas de la función del formulario: nunca guardar en caché
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
 
 # Archivos con hash en el nombre: caché larga
 [[headers]]
