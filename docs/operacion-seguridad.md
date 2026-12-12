@@ -20,8 +20,9 @@ con acceso a las cuentas (GG). Surge de la auditoría externa del 12/12/2026
    authentication > activar con app autenticadora.
 
 ### Textos legales (abogados)
-Decisión de GG (12/12/2026): las casillas del formulario y los datos del responsable
-quedan con menciones genéricas; el texto definitivo lo completan los abogados.
+Decisión de GG (12/12/2026): la casilla del formulario queda con texto genérico y el
+texto definitivo lo completan los abogados. Se publican CUIT y domicilio legal
+(J. Salguero 2731, CABA, Argentina), definidos en `src/data/sitio.ts` (`cuit`, `domicilioLegal`).
 - `/privacidad` → `src/pages/privacidad.astro`
 - `/terminos` → `src/pages/terminos.astro`
 - Casilla del formulario → `src/pages/contacto.astro`

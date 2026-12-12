@@ -15,7 +15,7 @@ const MESES_CONSERVACION = 12;
       <p>Última actualización: 12 de diciembre de 2026.</p>
 
       <h2>Responsable</h2>
-      <p>{SITIO.empresa}, con domicilio en {SITIO.direccion}, {SITIO.localidad}, es responsable de los datos personales que se recaben por este sitio. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+      <p>{SITIO.empresa}{SITIO.cuit && <>, CUIT {SITIO.cuit}</>}, con domicilio en {SITIO.domicilioLegal}, es responsable de los datos personales que se recaben por este sitio. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
 
       <h2>Qué datos recabamos</h2>
       <p>Solo los que nos enviás por el formulario de contacto: nombre, empresa, CUIT de la empresa, email, teléfono, cantidad de empleados, sistema de gestión que usan, interés y mensaje. Para evitar envíos falsos, al recibir la consulta verificamos que el CUIT sea válido y que el dominio del email exista y reciba correo; no guardamos datos adicionales por esa verificación.</p>
