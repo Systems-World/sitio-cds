@@ -18,7 +18,7 @@
 # INTERRUPTOR DE LANZAMIENTO (indexación en buscadores)
 #   "no" = el sitio de producción NO se indexa (estado BETA).
 #   "si" = el sitio de producción SÍ se indexa (lanzamiento).
-# Solo afecta al deploy de producción (cds-web.com.ar). Las vistas previas
+# Solo afecta al deploy de producción (www.clavedesoft.com.ar). Las vistas previas
 # (deploy previews) y las ramas de prueba quedan SIEMPRE sin indexar.
 # Ver src/data/indexacion.mjs.
 # ─────────────────────────────────────────────────────────────────────────────

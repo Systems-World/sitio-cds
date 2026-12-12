@@ -1,4 +1,4 @@
-# Sitio Clave de Soft (cds-web.com.ar)
+# Sitio Clave de Soft (www.clavedesoft.com.ar)
 
 Sitio estático hecho con Astro 7 y publicado en Netlify (plan Free).
 
@@ -48,7 +48,8 @@ comunicaciones, correo del dominio (SPF/DMARC), HSTS preload y revisión legal.
 - `robots.txt` y `sitemap.xml` se generan solos (`src/pages/robots.txt.ts`, `src/pages/sitemap.xml.ts`).
   Una página nueva en `src/pages` entra sola al sitemap; para excluirla, agregarla a `EXCLUIR`
   en `sitemap.xml.ts` y pasar `indexable={false}` a `<Base>`.
-- Dirección única de cada página: `https://cds-web.com.ar/pagina` (sin www, sin `.html`, sin barra final).
+- Dirección única de cada página: `https://www.clavedesoft.com.ar/pagina` (sin `.html`, sin barra final).
+  clavedesoft.com, clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar (con y sin www) redirigen ahí.
   Las variantes redirigen con 301 (reglas generadas en `astro.config.mjs`).
 
 ## Día del lanzamiento

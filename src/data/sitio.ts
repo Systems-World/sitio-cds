@@ -1,7 +1,7 @@
 // src/data/sitio.ts — datos de contacto y empresa usados en todo el sitio
 export const SITIO = {
   empresa: 'Systems World S.A.',
-  cuit: '',   // CUIT de Systems World S.A. (XX-XXXXXXXX-X). Vacío = no se muestra.
+  cuit: '30-66109563-2',   // CUIT de Systems World S.A. (vacío = no se muestra)
   domicilioLegal: 'J. Salguero 2731, CABA, Argentina',
   marca: 'Clave de Soft',
   direccion: 'J. Salguero 2731',

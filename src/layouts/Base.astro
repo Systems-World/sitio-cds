@@ -26,7 +26,7 @@ const { titulo, descripcion, actual = '', indexable = true } = Astro.props;
 // Indexación: solo en producción con el interruptor de lanzamiento activo (ver src/data/indexacion.mjs)
 const permitirIndexar = INDEXAR && indexable;
 const esPagina404 = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/404';
-// Dirección única de cada página: https://cds-web.com.ar/pagina (sin .html, sin barra final, sin www)
+// Dirección única de cada página: https://www.clavedesoft.com.ar/pagina (sin .html, sin barra final)
 const rutaLimpia = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
 const canonical = new URL(rutaLimpia, Astro.site).href;
 // Imagen para compartir en WhatsApp, LinkedIn, X y Facebook (1200 x 630)

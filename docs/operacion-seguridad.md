@@ -43,6 +43,7 @@ bloque inicial entre `---` no se publican.
 
 Decisión de GG (12/12/2026): este sitio reemplaza al de Wix y responde en
 clavedesoft.com, clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar.
+Dirección principal elegida: **https://www.clavedesoft.com.ar**.
 
 **Qué ya hace el código**
 - Todos los dominios (y sus www) redirigen con 301 a la dirección principal,
@@ -56,8 +57,9 @@ clavedesoft.com, clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar.
    todos los registros. En especial **MX, TXT (SPF/DKIM/DMARC) y CNAME de correo**:
    el correo @clavedesoft.com.ar no debe verse afectado.
 2. **Netlify > proyecto > Domain management > Add a domain:** agregar
-   `clavedesoft.com`, `clavedesoft.com.ar` y `systemsworld.com.ar` (con sus www) como
-   *domain aliases*. Marcar como *primary domain* el que se haya elegido como principal.
+   `www.clavedesoft.com.ar` y marcarlo como *primary domain*. Agregar como *domain aliases*
+   `clavedesoft.com.ar`, `clavedesoft.com`, `www.clavedesoft.com`, `systemsworld.com.ar`,
+   `www.systemsworld.com.ar`, `cds-web.com.ar` y `www.cds-web.com.ar`.
 3. **DNS de cada dominio, cambiando SOLO los registros del sitio web** (dejar MX y TXT
    como están):
    - Dominio sin www (raíz): registro `A` → `75.2.60.5` (balanceador de Netlify), o
@@ -71,8 +73,10 @@ clavedesoft.com, clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar.
    los dominios (Netlify lo emite solo; puede tardar hasta 24 h después del DNS).
 5. **Probar:** abrir `http://clavedesoft.com.ar`, `https://www.clavedesoft.com/clientes`
    y `https://systemsworld.com.ar`: los tres deben terminar en la dirección principal.
-6. **Google Search Console:** agregar la propiedad del dominio principal y, si cambia el
-   dominio respecto de www.clavedesoft.com, usar *Settings > Change of address*.
+6. **Google Search Console:** verificar las propiedades de `clavedesoft.com.ar` y de
+   `clavedesoft.com` (verificación por DNS). En la de clavedesoft.com usar
+   *Settings > Change of address* hacia www.clavedesoft.com.ar, porque Google hoy tiene
+   indexado www.clavedesoft.com.
    Enviar el sitemap (`/sitemap.xml`).
 7. **Wix:** dar de baja el plan recién cuando los pasos 1 a 5 funcionen. No cancelar el
    dominio si está registrado a través de Wix: transferirlo antes.
@@ -107,11 +111,13 @@ vista previa de Netlify de ese PR y, si el sitio se ve bien, aprobar el merge.
 ## Al lanzar
 
 ### S6. HSTS preload
-El sitio ya envía la cabecera con `preload`. Cuando el dominio esté estable y **todos**
-los subdominios de cds-web.com.ar funcionen con https:
-1. Entrar a hstspreload.org, escribir `cds-web.com.ar` y verificar que no haya errores.
-2. Enviar el pedido. La inclusión tarda semanas y quitarla también: no hacerlo si se
-   piensa usar algún subdominio sin https.
+El sitio ya envía la cabecera con `preload`, pero eso solo no hace nada: hace falta pedir
+la inclusión. **Atención:** la inclusión de `clavedesoft.com.ar` obligaría a usar https en
+TODOS sus subdominios (correo web, sistemas internos, accesos de clientes, etc.). Antes de
+pedirla, relevar los subdominios existentes con el proveedor de DNS y confirmar que todos
+funcionan con https. Si hay dudas, no pedirla: el sitio ya está protegido sin preload.
+1. Entrar a hstspreload.org, escribir `clavedesoft.com.ar` y revisar los requisitos.
+2. Recién con el relevamiento hecho, enviar el pedido. La inclusión y la baja tardan semanas.
 
 ### S7. Correo del dominio (SPF, DKIM y DMARC)
 Objetivo: que nadie pueda mandar mails falsos "de comercial@clavedesoft.com.ar" a
@@ -137,5 +143,5 @@ Consultar con el contador si Systems World S.A. debe exhibir el formulario Data 
 para agregarlo al pie.
 
 ### Verificación externa (5 minutos)
-- securityheaders.com con `https://cds-web.com.ar` (esperado: A o A+).
-- ssllabs.com/ssltest con `cds-web.com.ar` (esperado: A o A+).
+- securityheaders.com con `https://www.clavedesoft.com.ar` (esperado: A o A+).
+- ssllabs.com/ssltest con `www.clavedesoft.com.ar` (esperado: A o A+).

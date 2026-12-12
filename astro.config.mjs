@@ -47,7 +47,7 @@ function configuracionNetlify() {
 }
 
 export default defineConfig({
-  // Dominio definitivo: sin www, sin barra final
+  // Dominio principal (www.clavedesoft.com.ar), sin barra final: ver src/data/indexacion.mjs
   site: DOMINIO,
   output: 'static',
   trailingSlash: 'never',

@@ -12,12 +12,12 @@
 
 // Dirección principal (canónica) del sitio. Para cambiarla, modificar SOLO esta línea:
 // canonical, sitemap, robots y redirecciones se actualizan solos en la compilación.
-export const DOMINIO = 'https://cds-web.com.ar';
+export const DOMINIO = 'https://www.clavedesoft.com.ar'; // elegido por GG el 12/12/2026
 
 // Todos los dominios que apuntan a este sitio (sin https ni www). Cada uno, y su
 // variante con www, redirige con 301 a DOMINIO, conservando la página pedida.
 // Los dominios tienen que estar agregados en Netlify (Domain management).
-export const DOMINIOS_DEL_SITIO = ['cds-web.com.ar', 'clavedesoft.com', 'clavedesoft.com.ar', 'systemsworld.com.ar'];
+export const DOMINIOS_DEL_SITIO = ['clavedesoft.com.ar', 'clavedesoft.com', 'systemsworld.com.ar', 'cds-web.com.ar'];
 
 const contexto = process.env.CONTEXT ?? 'local';
 const interruptor = (process.env.SITIO_INDEXAR ?? 'no').trim().toLowerCase();
