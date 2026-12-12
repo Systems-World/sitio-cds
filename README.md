@@ -14,7 +14,11 @@ npm run build    # genera la carpeta dist
 ```
 
 ## Dónde cambiar cada cosa
-- Datos de contacto, cifras y logos de clientes: `src/data/sitio.ts`
+- Datos de contacto, cifras y lista de clientes: `src/data/sitio.ts`
+- Logos de clientes: archivos en `src/assets/clientes/` (PNG o JPG; Astro los convierte solo a WebP
+  en el tamaño justo). Para agregar un cliente: copiar el logo ahí y sumarlo a `CLIENTES` en `sitio.ts`.
+- Logos de marca que se muestran en el sitio: `src/assets/marca/`. Los de `public/img/marca/` quedan
+  solo para los datos estructurados de Google (dirección fija).
 - Textos de cada página, título y descripción para buscadores: `src/pages/*.astro` (atributos `titulo` y `descripcion` de `<Base>`)
 - Colores y estilos: `src/styles/global.css`
 - Encabezado, pie, metadatos, canonical, Open Graph y datos estructurados: `src/layouts/Base.astro`

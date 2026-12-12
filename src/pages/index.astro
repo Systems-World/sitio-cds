@@ -16,6 +16,18 @@ const industrias = [
   ['Servicios navieros y practicaje', 'p-rosa'], ['Agro', 'p-azul'], ['Química y petrolera', 'p-amarillo'], ['Comercios', 'p-rosa'],
 ];
 import MapaModulos from '../components/MapaModulos.astro';
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+// Imágenes optimizadas por Astro (WebP, tamaño justo, ancho y alto declarados)
+import logoCds from '../assets/marca/cds-icono.png';
+import logoClaveDeSoftErp from '../assets/marca/clave-de-soft-erp.png';
+// Logos de clientes: cualquier archivo en src/assets/clientes, buscado por el nombre en src/data/sitio.ts
+const logosClientes = import.meta.glob<{ default: ImageMetadata }>('../assets/clientes/*.{png,jpg,jpeg,webp}', { eager: true });
+const logoCliente = (archivo: string) => {
+  const img = logosClientes[`../assets/clientes/${archivo}`];
+  if (!img) throw new Error(`Falta el logo de cliente src/assets/clientes/${archivo} (ver CLIENTES en src/data/sitio.ts)`);
+  return img.default;
+};
 ---
 <Base titulo="Clave de Soft | ERP argentino y CDS Web para tu empresa" descripcion="Sistemas de gestión Clave de Soft: contabilidad, tesorería, compras, ventas, stock y sueldos sobre SQL Server, y CDS Web para consultar todo desde el navegador." actual="inicio">
   <section class="hero">
@@ -31,7 +43,7 @@ import MapaModulos from '../components/MapaModulos.astro';
         </div>
       </div>
       <div class="hero-visual">
-        <img src="/img/marca/cds-icono.png" alt="Ícono de CDS" width="300" height="300" />
+        <Image src={logoCds} alt="Ícono de CDS" width={300} height={300} format="webp" quality={90} loading="eager" />
         <span class="chip chip-1">Solo lectura: tu ERP intacto</span>
         <span class="chip chip-2">Seguridad por roles</span>
         <span class="chip chip-3">Potenciado con IA</span>
@@ -138,8 +150,8 @@ import MapaModulos from '../components/MapaModulos.astro';
   <section id="soluciones" class="contenedor seccion u-pb-64">
     <h2 class="titulo-seccion u-fs-44 u-mb-36">Soluciones</h2>
     <div class="grilla u-min-260">
-      <a class="tarjeta tarjeta-erp" href="/cds-erp"><span class="logo-erp"><img src="/img/marca/clave-de-soft-erp.png" alt="Clave de Soft" width="441" height="108" /></span><h3 class="u-fs-26">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
-      <a class="tarjeta tarjeta-web" href="/cds-web"><span class="tarjeta-cab"><img class="u-br-16" src="/img/marca/cds-icono.png" alt="" width="64" height="64" /><span class="u-font-family-font-titulo u-font-weight-800 u-color-amarillo">Nuevo</span></span><h3 class="u-fs-26">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
+      <a class="tarjeta tarjeta-erp" href="/cds-erp"><span class="logo-erp"><Image src={logoClaveDeSoftErp} alt="Clave de Soft" width={188} height={46} densities={[1, 2]} format="webp" quality={90} /></span><h3 class="u-fs-26">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
+      <a class="tarjeta tarjeta-web" href="/cds-web"><span class="tarjeta-cab"><Image class="u-br-16" src={logoCds} alt="" width={64} height={64} densities={[1, 2]} format="webp" quality={90} /><span class="u-font-family-font-titulo u-font-weight-800 u-color-amarillo">Nuevo</span></span><h3 class="u-fs-26">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
       <a class="tarjeta" href="/nomina-sap-b1"><span class="u-font-family-font-titulo u-font-weight-800 u-color-azul">SAP Business One</span><h3 class="u-fs-26">Nómina para SAP B1</h3><p>Sueldos según la ley argentina, integrados a la contabilidad de SAP B1. Primera liquidación en 2 o 3 semanas.</p><span class="mas">Ver Nómina →</span></a>
       <a class="tarjeta" href="#a-medida"><span class="u-font-family-font-titulo u-font-weight-800 u-color-azul">A medida</span><h3 class="u-fs-26">Desarrollos a medida</h3><p>Módulos por industria e interfaces con bancos y ARCA, integrados a CDS Web.</p><span class="mas">Ver cómo se integran →</span></a>
     </div>
@@ -177,7 +189,7 @@ import MapaModulos from '../components/MapaModulos.astro';
       <p class="bajada u-mw-460">Más de 5.000 usuarios en 300 empresas industriales, de servicios, construcción y fideicomisos.</p>
     </div>
     <div class="logos">
-      {CLIENTES.map((c) => <div class="logo-cliente"><img src={`/img/clientes/${c.archivo}`} alt={c.nombre} loading="lazy" /></div>)}
+      {CLIENTES.map((c) => <div class="logo-cliente"><Image src={logoCliente(c.archivo)} alt={c.nombre} height={64} densities={[1, 2]} format="webp" quality={90} /></div>)}
     </div>
   </section>
 

@@ -3,6 +3,11 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+// Logos optimizados: Astro los convierte a WebP en el tamaño justo (1x y 2x para pantallas de alta densidad)
+import logoCds from '../assets/marca/cds-icono.png';
+import logoClaveDeSoft from '../assets/marca/clave-de-soft.jpg';
+import logoSystemsWorld from '../assets/marca/systems-world.png';
 import { SITIO } from '../data/sitio';
 import { INDEXAR } from '../data/indexacion.mjs';
 
@@ -91,8 +96,8 @@ const orgJsonLd = JSON.stringify({
     <div class="contenedor">
       <div class="barra">
         <a class="logo" href="/" aria-label="Clave de Soft, inicio">
-          <img src="/img/marca/cds-icono.png" alt="" width="44" height="44" />
-          <img src="/img/marca/clave-de-soft.jpg" alt="Clave de Soft" width="137" height="36" />
+          <Image src={logoCds} alt="" width={44} height={44} densities={[1, 2]} format="webp" quality={90} loading="eager" />
+          <Image src={logoClaveDeSoft} alt="Clave de Soft" width={137} height={36} densities={[1, 2]} format="webp" quality={90} loading="eager" />
         </a>
         <nav class="menu" aria-label="Principal">
           {menu.map((m) => <a href={m.href} aria-current={m.id && m.id === actual ? 'page' : undefined}>{m.texto}</a>)}
@@ -134,7 +139,7 @@ const orgJsonLd = JSON.stringify({
     <div class="contenedor">
       <div class="pie-grilla">
         <div>
-          <div class="pie-marca"><img src="/img/marca/systems-world.png" alt="Systems World S.A." width="113" height="48" /></div>
+          <div class="pie-marca"><Image src={logoSystemsWorld} alt="Systems World S.A." width={113} height={48} densities={[1, 2]} format="webp" quality={90} /></div>
           <p>Clave de Soft es un producto de {SITIO.empresa}</p>
         </div>
         <div class="pie-col">
