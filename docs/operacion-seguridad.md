@@ -4,6 +4,37 @@ Guía de las tareas que **no se resuelven con código** y que debe hacer una per
 con acceso a las cuentas (GG). Surge de la auditoría externa del 12/12/2026
 (códigos S = seguridad, L = legal). Ninguna tarea requiere compartir contraseñas.
 
+## Lanzamiento: orden exacto
+
+| Paso | Quién | Qué | Resultado |
+|---|---|---|---|
+| 1 | GG | Probar el formulario en la vista previa del PR 2 (ver "Prueba del formulario"). | Consulta verificada, no Spam. |
+| 2 | GG | Mergear el PR 1 y después el PR 2. | BETA nueva en cds-web.com.ar, oculta para Google. Wix sin cambios. |
+| 3 | GG | Verificación en dos pasos en GitHub y Netlify (S1). | Cuentas protegidas antes de abrir el sitio al público. |
+| 4 | GG | Netlify: agregar los dominios y cambiar su DNS (ver "Reemplazo del sitio Wix", pasos 1 a 4). Esperar el certificado HTTPS. | www.clavedesoft.com.ar ya muestra el sitio nuevo. |
+| 5 | Claude | Con el DNS listo, abrir el PR de lanzamiento: `SITIO_DOMINIO_DEFINITIVO = "si"` y `SITIO_INDEXAR = "si"`. | — |
+| 6 | GG | Mergear el PR de lanzamiento y probar las redirecciones (paso 6 de "Reemplazo del sitio Wix"). | Todos los dominios llevan a www.clavedesoft.com.ar; Google puede indexar. |
+| 7 | GG | Google Search Console (ver abajo). | Google conoce el sitio nuevo y la mudanza. |
+| 8 | GG | Una semana después, dar de baja el plan de Wix (sin cancelar dominios registrados ahí: transferirlos antes). | — |
+
+No hacer el paso 5 antes del 4: si el interruptor de dominio se enciende mientras
+clavedesoft.com.ar sigue en Wix, cds-web.com.ar redirigiría al sitio viejo.
+
+### Google Search Console (paso 7, 20 minutos)
+1. Entrar a search.google.com/search-console con la cuenta de Google de la empresa.
+2. **Agregar propiedad > Dominio:** `clavedesoft.com.ar`. Google muestra un registro TXT
+   (`google-site-verification=...`): cargarlo en el DNS de clavedesoft.com.ar y tocar
+   **Verificar** (puede tardar unos minutos).
+3. Repetir para `clavedesoft.com` (es el dominio que Google tiene indexado hoy).
+4. En la propiedad `clavedesoft.com.ar`: **Sitemaps** > escribir `https://www.clavedesoft.com.ar/sitemap.xml` > Enviar.
+5. En la propiedad `clavedesoft.com`: **Configuración > Cambio de dirección** > elegir
+   `clavedesoft.com.ar` > Validar y actualizar. Google comprueba las redirecciones 301.
+6. **Inspección de URLs:** pegar `https://www.clavedesoft.com.ar/` > **Solicitar indexación**.
+   Repetir con /cds-erp, /cds-web y /contacto.
+7. Opcional: Bing Webmaster Tools > Importar desde Google Search Console.
+8. Revisar la sección **Páginas** a la semana y al mes: las URLs viejas de Wix deben
+   figurar como "Página con redirección" y las nuevas como indexadas.
+
 ## Antes del lanzamiento (bloqueante)
 
 ### S1. Accesos a las cuentas (20 minutos)
