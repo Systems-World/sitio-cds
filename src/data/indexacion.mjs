@@ -10,7 +10,14 @@
 // Día del lanzamiento: cambiar en netlify.toml SITIO_INDEXAR = "no" por "si".
 // Para volver a ocultar el sitio: poner otra vez "no".
 
+// Dirección principal (canónica) del sitio. Para cambiarla, modificar SOLO esta línea:
+// canonical, sitemap, robots y redirecciones se actualizan solos en la compilación.
 export const DOMINIO = 'https://cds-web.com.ar';
+
+// Todos los dominios que apuntan a este sitio (sin https ni www). Cada uno, y su
+// variante con www, redirige con 301 a DOMINIO, conservando la página pedida.
+// Los dominios tienen que estar agregados en Netlify (Domain management).
+export const DOMINIOS_DEL_SITIO = ['cds-web.com.ar', 'clavedesoft.com', 'clavedesoft.com.ar', 'systemsworld.com.ar'];
 
 const contexto = process.env.CONTEXT ?? 'local';
 const interruptor = (process.env.SITIO_INDEXAR ?? 'no').trim().toLowerCase();

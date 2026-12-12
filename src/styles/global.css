@@ -17,6 +17,7 @@
   --r-grande: 34px;
   --peso-titulo: 800;
   --web: #0B7A7A;
+  --web-fuerte: #086868; /* turquesa más oscuro para texto sobre fondo: contraste AA (A1) */
   --web-osc: #0A3D44;
   --web-claro: #E0F2F1;
   --rosa: #FBE9EB;
@@ -33,8 +34,12 @@ a { color: var(--azul); }
 a:hover { color: var(--azul-osc); }
 h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
 p { margin: 0; }
-:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--bordo-oscuro, #5A1219); outline-offset: 2px; box-shadow: 0 0 0 5px var(--amarillo); }
+a:focus-visible { border-radius: 6px; }
+/* Foco doble (A3): anillo interior amarillo + exterior bordó, visible sobre fondos claros y oscuros */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+/* "Saltar al contenido" (A2): invisible hasta que recibe el foco con el teclado */
+a.sr-only:focus, a.sr-only:focus-visible { position: fixed; top: 12px; left: 12px; z-index: 100; width: auto; height: auto; margin: 0; padding: 12px 20px; clip: auto; overflow: visible; background: #fff; color: #5A1219; font-weight: 700; border-radius: 12px; text-decoration: underline; }
 .contenedor { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .seccion { padding-block: 96px; }
 .titulo-seccion { font-size: clamp(32px, 4.5vw, 52px); font-weight: var(--peso-titulo); }
@@ -132,7 +137,7 @@ a.tarjeta:hover, .tarjeta.eleva:hover { transform: translateY(-6px); box-shadow:
 .tarjeta-oscura { background: var(--bloque); color: #fff; border: 0; }
 .tarjeta-oscura p { color: var(--rosa-texto); }
 .tarjeta-web, .tarjeta-erp { border: 0; color: #fff; }
-.tarjeta-web { background: var(--web); }
+.tarjeta-web { background: var(--web-fuerte); }
 .tarjeta-erp { background: var(--bordo); }
 .tarjeta-web p, .tarjeta-erp p { color: rgba(255,255,255,.85); }
 a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
@@ -261,7 +266,7 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
 }
 /* Mapa de módulos CDS ERP */
 .mapa { margin: 0 0 40px; background: #fff; border: 1px solid var(--linea); border-radius: var(--r-grande); padding: clamp(16px, 3vw, 32px); }
-.mapa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mapa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
 .mapa svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font); }
 .mapa .m-halo { fill: none; stroke: #fff; stroke-width: 9; }
 .mapa .m-lin { fill: none; stroke-width: 2.5; }

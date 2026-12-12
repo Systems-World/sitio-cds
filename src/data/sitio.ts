@@ -14,6 +14,7 @@ export const SITIO = {
   email: 'comercial@clavedesoft.com.ar',
   instagram: 'https://www.instagram.com/cds_erp/',
   x: 'https://x.com/cds_erp',
+  // Facebook y YouTube: dejar '' (vacío) para quitarlos del pie y de los datos para Google (SEO3)
   facebook: 'https://www.facebook.com/SystemsWorldSA',
   youtube: 'https://www.youtube.com/channel/UCrl8C9sMZ-X0KpQH7xbGzkg',
 };

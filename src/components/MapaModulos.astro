@@ -5,7 +5,7 @@ const { pre = 'm' } = Astro.props;
 ---
 <figure class="mapa" aria-labelledby={`${pre}-tit`}>
   <p class="mapa-ayuda">Deslizá hacia el costado para ver el mapa completo.</p>
-  <div class="mapa-scroll">
+  <div class="mapa-scroll" tabindex="0" role="region" aria-label="Mapa de módulos (se desplaza hacia el costado con las flechas del teclado)">
   <svg viewBox="0 44 1000 682" role="img" aria-labelledby={`${pre}-tit ${pre}-desc`}>
     <title id={`${pre}-tit`}>Cómo se relacionan los módulos de CDS ERP</title>
     <desc id={`${pre}-desc`}>Compras ingresa mercadería al stock y genera facturas de proveedores; Facturación y POS egresa stock, genera facturas a clientes y registra el cobro de contado en Tesorería. Tesorería paga a proveedores y cobra a clientes. Proveedores, Clientes, Tesorería, Sueldos y Activo fijo generan asientos automáticos en Contabilidad general. GR (datos generales), Desarrollos especiales y CDS Web integran a todos los módulos sobre la misma base de datos SQL Server.</desc>

@@ -60,18 +60,72 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Dirección única: sin www. Si alguien entra por www.cds-web.com.ar, pasa a cds-web.com.ar
-[[redirects]]
-  from = "https://www.cds-web.com.ar/*"
-  to = "https://cds-web.com.ar/:splat"
-  status = 301
-  force = true
-
 # Las redirecciones de ".html" y barra final a la dirección única se generan solas
 # en la compilación (archivo _redirects), una por página.
 
-# Redirecciones desde las páginas del sitio Wix anterior: solo si se decide migrar
-# [[redirects]]
-#   from = "/ruta-vieja"
-#   to = "/ruta-nueva"
-#   status = 301
+# Las redirecciones de dominio (los 4 dominios y sus www hacia la dirección principal)
+# también se generan solas: lista en src/data/indexacion.mjs (DOMINIOS_DEL_SITIO).
+
+# Redirecciones desde las páginas del sitio Wix anterior (SEO1: este sitio reemplaza a Wix).
+# Relevadas del sitemap de www.clavedesoft.com el 12/12/2026. Mantienen el posicionamiento
+# de cada página vieja y evitan errores 404 en enlaces y favoritos de clientes.
+[[redirects]]
+  from = "/inicio"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/gr-funcionalidades-generales-1"
+  to = "/cds-erp"
+  status = 301
+[[redirects]]
+  from = "/cds-visual-clave-de-soft-visual"
+  to = "/cds-erp"
+  status = 301
+[[redirects]]
+  from = "/cds-sql-clave-de-soft-sql"
+  to = "/cds-erp"
+  status = 301
+[[redirects]]
+  from = "/cds-sql-nomina-para-sap-b1"
+  to = "/nomina-sap-b1"
+  status = 301
+[[redirects]]
+  from = "/soporte-tecnico"
+  to = "/contacto"
+  status = 301
+[[redirects]]
+  from = "/desarrollosespeciales"
+  to = "/#a-medida"
+  status = 301
+[[redirects]]
+  from = "/desarrollos-verticales-a-medida"
+  to = "/#a-medida"
+  status = 301
+[[redirects]]
+  from = "/outsourcing"
+  to = "/#a-medida"
+  status = 301
+[[redirects]]
+  from = "/consultoria"
+  to = "/#servicios"
+  status = 301
+[[redirects]]
+  from = "/mantenimiento-post-venta"
+  to = "/#servicios"
+  status = 301
+[[redirects]]
+  from = "/implementacion-de-sistemas"
+  to = "/#servicios"
+  status = 301
+[[redirects]]
+  from = "/clientes"
+  to = "/#clientes"
+  status = 301
+[[redirects]]
+  from = "/casos-de-exito"
+  to = "/#clientes"
+  status = 301
+[[redirects]]
+  from = "/novedadesclavedesoft"
+  to = "/#novedades"
+  status = 301

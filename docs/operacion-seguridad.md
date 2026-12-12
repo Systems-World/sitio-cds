@@ -39,6 +39,44 @@ bloque inicial entre `---` no se publican.
 3. En Netlify > Forms > contacto, revisar que las consultas aparezcan como **verificadas**
    y no en **Spam**. Si caen en Spam, avisar: hay que ajustar el reenvío.
 
+## Reemplazo del sitio Wix (SEO1)
+
+Decisión de GG (12/12/2026): este sitio reemplaza al de Wix y responde en
+clavedesoft.com, clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar.
+
+**Qué ya hace el código**
+- Todos los dominios (y sus www) redirigen con 301 a la dirección principal,
+  conservando la página pedida. Lista en `src/data/indexacion.mjs`
+  (`DOMINIOS_DEL_SITIO`); dirección principal en `DOMINIO` (una sola línea).
+- Las 15 páginas viejas de Wix redirigen a su equivalente nuevo (`netlify.toml`),
+  así no se pierde el posicionamiento ni quedan enlaces rotos.
+
+**Qué hace GG, en este orden, el día del cambio**
+1. **Antes de tocar nada:** en el panel DNS actual de cada dominio, sacar una captura de
+   todos los registros. En especial **MX, TXT (SPF/DKIM/DMARC) y CNAME de correo**:
+   el correo @clavedesoft.com.ar no debe verse afectado.
+2. **Netlify > proyecto > Domain management > Add a domain:** agregar
+   `clavedesoft.com`, `clavedesoft.com.ar` y `systemsworld.com.ar` (con sus www) como
+   *domain aliases*. Marcar como *primary domain* el que se haya elegido como principal.
+3. **DNS de cada dominio, cambiando SOLO los registros del sitio web** (dejar MX y TXT
+   como están):
+   - Dominio sin www (raíz): registro `A` → `75.2.60.5` (balanceador de Netlify), o
+     `ALIAS/ANAME` → `apex-loadbalancer.netlify.com` si el proveedor lo permite.
+   - `www`: registro `CNAME` → `cds-web-beta.netlify.app`.
+   - Borrar los registros `A`/`CNAME` viejos que apuntan a Wix (solo los del sitio web).
+   - Si el dominio usa los servidores de nombres de Wix, primero hay que recrear
+     **todos** los registros (incluido el correo) en el nuevo DNS y recién después
+     cambiar los servidores de nombres en NIC.ar. Ante la duda, consultar antes.
+4. **Netlify > Domain management > HTTPS:** esperar a que el certificado incluya todos
+   los dominios (Netlify lo emite solo; puede tardar hasta 24 h después del DNS).
+5. **Probar:** abrir `http://clavedesoft.com.ar`, `https://www.clavedesoft.com/clientes`
+   y `https://systemsworld.com.ar`: los tres deben terminar en la dirección principal.
+6. **Google Search Console:** agregar la propiedad del dominio principal y, si cambia el
+   dominio respecto de www.clavedesoft.com, usar *Settings > Change of address*.
+   Enviar el sitemap (`/sitemap.xml`).
+7. **Wix:** dar de baja el plan recién cuando los pasos 1 a 5 funcionen. No cancelar el
+   dominio si está registrado a través de Wix: transferirlo antes.
+
 ## Rutina
 
 ### S3 y L4. Conservación y borrado de consultas (trimestral, 10 minutos)
