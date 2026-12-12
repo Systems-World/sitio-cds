@@ -300,6 +300,13 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
 .form-estado { margin: 0; padding: 14px 16px; border-radius: 14px; background: #FDECEC; border: 1px solid #A3212D; color: #5A1219; font-size: 15px; font-weight: 500; }
 .campo [aria-invalid="true"], .acepto [aria-invalid="true"] { border-color: #A3212D; box-shadow: 0 0 0 2px rgba(163, 33, 45, .25); }
 
+/* Sello "Powered by Netlify": Netlify lo inyecta como un marco (iframe) al final de la página.
+   La política de seguridad (CSP) del sitio no permite su código, así que el sello no puede
+   mostrarse (Netlify lo documenta así) y sin los estilos en línea quedaba un recuadro gris vacío
+   sobre el pie. El sitio no usa marcos propios: se oculta cualquier marco. Si algún día se
+   necesita un iframe (video, mapa), limitar esta regla. */
+iframe { display: none !important; }
+
 /* ── Utilidades ─────────────────────────────────────────────────────────────
    Reemplazan los estilos que estaban escritos dentro del HTML (atributo style).
    Así la política de seguridad (CSP) puede prohibir estilos en línea.
