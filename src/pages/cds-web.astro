@@ -31,7 +31,7 @@ const bloques = [
 <Base titulo="CDS Web | Tu ERP Clave de Soft, ahora desde la web" descripcion="CDS Web: acceso web seguro a Clave de Soft SQL. Tableros de ventas, sueldos, tesorería y stock, cuentas corrientes en PDF o Excel y seguridad por roles." actual="cds-web">
   <section class="hero hero-web">
     <HeroCircuito />
-    <div class="contenedor hero-cuerpo" style="padding-bottom: 88px">
+    <div class="contenedor hero-cuerpo u-pb-88">
       <div class="hero-texto">
         <span class="migas"><a href="/">Inicio</a> / CDS Web</span>
         <span class="insignia">Nuevo · para CDS SQL</span>
@@ -50,23 +50,23 @@ const bloques = [
     </div>
   </section>
 
-  <section class="contenedor seccion" style="padding-bottom: 48px">
-    <h2 class="titulo-seccion" style="font-size: 44px; margin-bottom: 12px">Tableros gerenciales</h2>
-    <p class="bajada" style="max-width: 720px; margin-bottom: 32px">Cinco tableros responden en segundos lo que antes requería pedir un listado, esperarlo y armarlo en Excel. Con períodos listos (mes, año, últimos 12 meses) y exportación a Excel con acentos y coma decimal.</p>
-    <div class="grilla" style="--min: 220px">
-      {tableros.map((x) => <div class="tarjeta eleva" style="border-radius: var(--r); padding: 28px"><span style="font-family: var(--font-titulo); font-weight: 800; font-size: 14px; color: var(--web); letter-spacing: .06em; text-transform: uppercase">{x.t}</span><h3 style="font-size: 21px">{x.q}</h3><p style="font-size: 15px">{x.d}</p></div>)}
+  <section class="contenedor seccion u-pb-48">
+    <h2 class="titulo-seccion u-fs-44 u-mb-12">Tableros gerenciales</h2>
+    <p class="bajada u-mw-720 u-mb-32">Cinco tableros responden en segundos lo que antes requería pedir un listado, esperarlo y armarlo en Excel. Con períodos listos (mes, año, últimos 12 meses) y exportación a Excel con acentos y coma decimal.</p>
+    <div class="grilla u-min-220">
+      {tableros.map((x) => <div class="tarjeta eleva u-br-r u-p-28"><span class="u-font-family-font-titulo u-font-weight-800 u-fs-14 u-color-web u-letter-spacing-_06em u-text-transform-uppercase">{x.t}</span><h3 class="u-fs-21">{x.q}</h3><p class="u-fs-15">{x.d}</p></div>)}
     </div>
   </section>
 
-  <section class="contenedor" style="padding: 48px 24px">
-    <div class="grilla" style="--min: 340px">
-      {bloques.map((b) => <div class="tarjeta"><h3 style="font-size: 24px">{b.t}</h3>{b.items.map(([a, c]) => <p><strong style="color: var(--tinta)">{a}</strong> {c}</p>)}</div>)}
+  <section class="contenedor u-p-48-24">
+    <div class="grilla u-min-340">
+      {bloques.map((b) => <div class="tarjeta"><h3 class="u-fs-24">{b.t}</h3>{b.items.map(([a, c]) => <p><strong class="u-color-tinta">{a}</strong> {c}</p>)}</div>)}
     </div>
   </section>
 
-  <section class="contenedor" style="padding: 48px 24px 96px">
+  <section class="contenedor u-p-48-24-96">
     <div class="cta-final cta-web">
-      <div style="max-width: 680px"><span style="font-size: 13px; font-weight: 800; letter-spacing: .1em; color: var(--amarillo)">VALOR AGREGADO</span><h2 style="margin-top: 8px">Tus desarrollos a medida, en el mismo menú</h2><p>Con el mismo ingreso, los mismos permisos y la misma auditoría. Desarrollamos con IA como herramienta: llegan antes y con más controles de calidad.</p></div>
+      <div class="u-mw-680"><span class="u-fs-13 u-font-weight-800 u-letter-spacing-_1em u-color-amarillo">VALOR AGREGADO</span><h2 class="u-mt-8">Tus desarrollos a medida, en el mismo menú</h2><p>Con el mismo ingreso, los mismos permisos y la misma auditoría. Desarrollamos con IA como herramienta: llegan antes y con más controles de calidad.</p></div>
       <a class="btn btn-noche" href="/#a-medida">Ver cómo se integran</a>
     </div>
   </section>

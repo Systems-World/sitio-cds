@@ -7,13 +7,13 @@ const intereses = ['CDS Web', 'CDS ERP', 'Nómina para SAP B1', 'Desarrollo a me
 const empleados = ['Hasta 10', '11 a 50', '51 a 200', 'Más de 200'];
 ---
 <Base titulo="Contacto y demo de CDS ERP y CDS Web | Clave de Soft" descripcion="Coordiná una demo por videollamada o consultanos por CDS ERP, CDS Web, Nómina para SAP B1 y desarrollos a medida. Respondemos en 48 horas hábiles." actual="contacto">
-  <section class="contenedor seccion" style="padding-top: 140px">
+  <section class="contenedor seccion u-pt-140">
     <span class="migas migas-claro"><a href="/">Inicio</a> / Contacto</span>
-    <h1 class="titulo-seccion" style="font-size: clamp(36px, 5vw, 56px); margin: 12px 0 16px">Hablemos de tu empresa</h1>
-    <p class="bajada" style="max-width: 720px; margin-bottom: 40px">Contanos qué necesitás. Te respondemos dentro de las 48 horas hábiles. Agendamos una demostración por videollamada (Google Meet), adaptada a los procesos de tu empresa. Escribinos y coordinamos día y horario.</p>
+    <h1 class="titulo-seccion u-fs-clamp-36-5vw-56 u-m-12-0-16">Hablemos de tu empresa</h1>
+    <p class="bajada u-mw-720 u-mb-40">Contanos qué necesitás. Te respondemos dentro de las 48 horas hábiles. Agendamos una demostración por videollamada (Google Meet), adaptada a los procesos de tu empresa. Escribinos y coordinamos día y horario.</p>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-      <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field" class="formulario" style="flex: 2 1 520px">
+    <div class="u-d-flex u-fw-wrap u-gap-32 u-ai-flex-start">
+      <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field" class="formulario u-flex-2-1-520">
         <input type="hidden" name="form-name" value="contacto" />
         <input type="hidden" name="subject" value="CONTACTO WEB" />
         <p class="oculto"><label>No completar <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
@@ -61,18 +61,18 @@ const empleados = ['Hasta 10', '11 a 50', '51 a 200', 'Más de 200'];
 
       <aside class="lateral">
         <div class="lateral-oscuro">
-          <h2 style="font-size: 22px">Contacto directo</h2>
+          <h2 class="u-fs-22">Contacto directo</h2>
           <div><div class="rot">Teléfono</div><a href={SITIO.telefonoHref}>{SITIO.telefono}</a></div>
           <div><div class="rot">WhatsApp</div><a href={SITIO.whatsappHref} rel="noopener" target="_blank">{SITIO.whatsapp}</a></div>
           <div><div class="rot">Email</div><a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></div>
           <div><div class="rot">Oficina</div><span>{SITIO.direccion}<br />{SITIO.localidad}<br />{SITIO.pais}</span></div>
         </div>
-        <div class="tarjeta" style="padding: 28px">
-          <h2 style="font-size: 20px">¿Ya sos cliente?</h2>
+        <div class="tarjeta u-p-28">
+          <h2 class="u-fs-20">¿Ya sos cliente?</h2>
           <p>Para soporte, comunicate por teléfono o WhatsApp e indicá tu nombre y el cliente por el que nos contactás.</p>
         </div>
-        <div class="tarjeta" style="padding: 28px">
-          <h2 style="font-size: 20px">Novedades</h2>
+        <div class="tarjeta u-p-28">
+          <h2 class="u-fs-20">Novedades</h2>
           <p>Seguinos en <a href={SITIO.instagram} rel="noopener" target="_blank">Instagram</a> y en <a href={SITIO.x} rel="noopener" target="_blank">X @cds_erp</a>.</p>
         </div>
       </aside>
