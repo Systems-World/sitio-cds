@@ -15,7 +15,7 @@ const funciones = [
 <Base titulo="Nómina para SAP Business One | Sueldos Clave de Soft" descripcion="Liquidación de sueldos y jornales según la ley argentina, integrada a SAP Business One: asientos por centro de costo, Ganancias, SICOSS y libro de sueldos." actual="nomina">
   <section class="hero">
     <HeroCircuito />
-    <div class="contenedor hero-cuerpo" style="padding-bottom: 88px">
+    <div class="contenedor hero-cuerpo u-pb-88">
       <div class="hero-texto">
         <span class="migas"><a href="/">Inicio</a> / Nómina para SAP B1</span>
         <h1>Nómina argentina, <span>integrada a SAP Business One</span></h1>
@@ -25,7 +25,7 @@ const funciones = [
     </div>
   </section>
 
-  <div class="contenedor cifras" style="margin-top: -56px">
+  <div class="contenedor cifras u-mt-56">
     <div class="cifras-caja">
       <div><div class="cifra-valor">2 o 3</div><div class="cifra-texto">semanas hasta la primera liquidación</div></div>
       <div><div class="cifra-valor">2</div><div class="cifra-texto">modalidades: licencia on premise o renta anual</div></div>
@@ -33,16 +33,16 @@ const funciones = [
   </div>
 
   <section class="contenedor seccion">
-    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 32px">Funcionalidades</h2>
-    <div class="grilla" style="--min: 300px">
-      {funciones.map(([t, d]) => <div class="tarjeta eleva" style="border-radius: var(--r)"><h3 style="font-size: 20px">{t}</h3><p>{d}</p></div>)}
+    <h2 class="titulo-seccion u-fs-40 u-mb-32">Funcionalidades</h2>
+    <div class="grilla u-min-300">
+      {funciones.map(([t, d]) => <div class="tarjeta eleva u-br-r"><h3 class="u-fs-20">{t}</h3><p>{d}</p></div>)}
     </div>
-    <p class="bajada" style="margin-top: 28px; max-width: 760px">Se suman módulos de RRHH para control de vestimenta, licencias de conducir, cursos habilitantes, fichas médicas y sumarios.</p>
+    <p class="bajada u-mt-28 u-mw-760">Se suman módulos de RRHH para control de vestimenta, licencias de conducir, cursos habilitantes, fichas médicas y sumarios.</p>
   </section>
 
-  <section class="contenedor" style="padding-bottom: 96px">
+  <section class="contenedor u-pb-96">
     <div class="cta-final">
-      <div style="max-width: 640px"><h2>¿Usás SAP Business One?</h2><p>Contanos cómo liquidás sueldos hoy y te mostramos cómo sería con Nómina para SAP B1.</p></div>
+      <div class="u-mw-640"><h2>¿Usás SAP Business One?</h2><p>Contanos cómo liquidás sueldos hoy y te mostramos cómo sería con Nómina para SAP B1.</p></div>
       <a class="btn btn-noche" href="/contacto?interes=nomina">Consultar</a>
     </div>
   </section>

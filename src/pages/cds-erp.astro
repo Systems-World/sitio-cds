@@ -27,7 +27,7 @@ const porque = [
 <Base titulo="CDS ERP | Sistema de gestión Clave de Soft sobre SQL Server" descripcion="CDS ERP: contabilidad, tesorería, compras, ventas, facturación electrónica ARCA, stock, sueldos y activo fijo sobre SQL Server, al día con la normativa." actual="cds-erp">
   <section class="hero">
     <HeroCircuito />
-    <div class="contenedor hero-cuerpo" style="padding-bottom: 88px">
+    <div class="contenedor hero-cuerpo u-pb-88">
       <div class="hero-texto">
         <span class="migas"><a href="/">Inicio</a> / CDS ERP</span>
         <h1>CDS ERP: un solo sistema para <span>toda la gestión administrativa</span></h1>
@@ -37,30 +37,30 @@ const porque = [
     </div>
   </section>
 
-  <section id="mapa" class="contenedor seccion" style="padding-bottom: 24px">
-    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Así se conecta CDS ERP</h2>
-    <p class="bajada" style="margin-bottom: 28px; max-width: 760px">Cada operación fluye al módulo que sigue y termina en la contabilidad con asientos automáticos, sin volver a cargar datos.</p>
+  <section id="mapa" class="contenedor seccion u-pb-24">
+    <h2 class="titulo-seccion u-fs-40 u-mb-12">Así se conecta CDS ERP</h2>
+    <p class="bajada u-mb-28 u-mw-760">Cada operación fluye al módulo que sigue y termina en la contabilidad con asientos automáticos, sin volver a cargar datos.</p>
     <MapaModulos pre="erp" />
   </section>
 
-  <section class="contenedor" style="padding-bottom: 48px">
-    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 32px">Por qué CDS</h2>
-    <div class="grilla" style="--min: 240px">
-      {porque.map(([t, d]) => <div class="tarjeta eleva" style="border-radius: var(--r)"><h3 style="font-size: 20px">{t}</h3><p>{d}</p></div>)}
+  <section class="contenedor u-pb-48">
+    <h2 class="titulo-seccion u-fs-40 u-mb-32">Por qué CDS</h2>
+    <div class="grilla u-min-240">
+      {porque.map(([t, d]) => <div class="tarjeta eleva u-br-r"><h3 class="u-fs-20">{t}</h3><p>{d}</p></div>)}
     </div>
   </section>
 
-  <section id="modulos" class="contenedor" style="padding: 48px 24px">
-    <h2 class="titulo-seccion" style="font-size: 40px; margin-bottom: 12px">Módulos y aplicaciones</h2>
-    <p class="bajada" style="margin-bottom: 28px">Se contratan juntos o por separado, y comparten la misma base de datos.</p>
-    <div class="grilla" style="--min: 240px">
-      {modulos.map(([t, d]) => <div class="tarjeta" style="border-radius: 24px; padding: 24px"><h3 style="font-size: 18px">{t}</h3><p style="font-size: 15px">{d}</p></div>)}
+  <section id="modulos" class="contenedor u-p-48-24">
+    <h2 class="titulo-seccion u-fs-40 u-mb-12">Módulos y aplicaciones</h2>
+    <p class="bajada u-mb-28">Se contratan juntos o por separado, y comparten la misma base de datos.</p>
+    <div class="grilla u-min-240">
+      {modulos.map(([t, d]) => <div class="tarjeta u-br-24 u-p-24"><h3 class="u-fs-18">{t}</h3><p class="u-fs-15">{d}</p></div>)}
     </div>
   </section>
 
-  <section class="contenedor" style="padding: 48px 24px 96px">
+  <section class="contenedor u-p-48-24-96">
     <div class="cta-final">
-      <div style="max-width: 640px"><h2>¿Qué módulos necesita tu empresa?</h2><p>Con el servicio UpGrade Evolutivo recibís las actualizaciones legales e impositivas y los nuevos releases mientras el servicio esté vigente.</p></div>
+      <div class="u-mw-640"><h2>¿Qué módulos necesita tu empresa?</h2><p>Con el servicio UpGrade Evolutivo recibís las actualizaciones legales e impositivas y los nuevos releases mientras el servicio esté vigente.</p></div>
       <a class="btn btn-noche" href="/contacto?interes=cds-erp">Hablar con un consultor</a>
     </div>
   </section>

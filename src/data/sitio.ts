@@ -1,6 +1,8 @@
 // src/data/sitio.ts — datos de contacto y empresa usados en todo el sitio
 export const SITIO = {
   empresa: 'Systems World S.A.',
+  cuit: '30-66109563-2',   // CUIT de Systems World S.A. (vacío = no se muestra)
+  domicilioLegal: 'J. Salguero 2731, CABA, Argentina',
   marca: 'Clave de Soft',
   direccion: 'J. Salguero 2731',
   localidad: 'C1425DEL, Ciudad de Buenos Aires',
@@ -12,6 +14,7 @@ export const SITIO = {
   email: 'comercial@clavedesoft.com.ar',
   instagram: 'https://www.instagram.com/cds_erp/',
   x: 'https://x.com/cds_erp',
+  // Facebook y YouTube: dejar '' (vacío) para quitarlos del pie y de los datos para Google (SEO3)
   facebook: 'https://www.facebook.com/SystemsWorldSA',
   youtube: 'https://www.youtube.com/channel/UCrl8C9sMZ-X0KpQH7xbGzkg',
 };

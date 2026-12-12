@@ -1,78 +1,80 @@
 ---
-// src/pages/contacto.astro — Formulario de contacto (Netlify Forms) y datos de la empresa
+// src/pages/contacto.astro — Formulario de contacto y datos de la empresa
+//
+// El formulario envía a /api/contacto (netlify/functions/contacto.mjs), que valida
+// los datos en el servidor y los entrega a Netlify Forms. Opciones y largos en
+// src/data/formulario.mjs (compartidos con la validación del servidor).
 import Base from '../layouts/Base.astro';
 import { SITIO } from '../data/sitio';
-
-const intereses = ['CDS Web', 'CDS ERP', 'Nómina para SAP B1', 'Desarrollo a medida o vertical', 'Consultoría', 'Otro'];
-const empleados = ['Hasta 10', '11 a 50', '51 a 200', 'Más de 200'];
+import { INTERESES, EMPLEADOS, LARGOS } from '../data/formulario.mjs';
 ---
 <Base titulo="Contacto y demo de CDS ERP y CDS Web | Clave de Soft" descripcion="Coordiná una demo por videollamada o consultanos por CDS ERP, CDS Web, Nómina para SAP B1 y desarrollos a medida. Respondemos en 48 horas hábiles." actual="contacto">
-  <section class="contenedor seccion" style="padding-top: 140px">
+  <section class="contenedor seccion u-pt-140">
     <span class="migas migas-claro"><a href="/">Inicio</a> / Contacto</span>
-    <h1 class="titulo-seccion" style="font-size: clamp(36px, 5vw, 56px); margin: 12px 0 16px">Hablemos de tu empresa</h1>
-    <p class="bajada" style="max-width: 720px; margin-bottom: 40px">Contanos qué necesitás. Te respondemos dentro de las 48 horas hábiles. Agendamos una demostración por videollamada (Google Meet), adaptada a los procesos de tu empresa. Escribinos y coordinamos día y horario.</p>
+    <h1 class="titulo-seccion u-fs-clamp-36-5vw-56 u-m-12-0-16">Hablemos de tu empresa</h1>
+    <p class="bajada u-mw-720 u-mb-40">Contanos qué necesitás. Te respondemos dentro de las 48 horas hábiles. Agendamos una demostración por videollamada (Google Meet), adaptada a los procesos de tu empresa. Escribinos y coordinamos día y horario.</p>
 
-    <div style="display: flex; flex-wrap: wrap; gap: 32px; align-items: flex-start">
-      <form name="contacto" method="POST" action="/gracias" data-netlify="true" netlify-honeypot="bot-field" class="formulario" style="flex: 2 1 520px">
-        <input type="hidden" name="form-name" value="contacto" />
-        <input type="hidden" name="subject" value="CONTACTO WEB" />
+    <div class="u-d-flex u-fw-wrap u-gap-32 u-ai-flex-start">
+      <form id="form-contacto" name="contacto" method="POST" action="/api/contacto" class="formulario u-flex-2-1-520">
         <p class="oculto"><label>No completar <input name="bot-field" tabindex="-1" autocomplete="off" /></label></p>
 
         <label class="campo">Nombre y apellido *
-          <input name="nombre" type="text" required maxlength="100" autocomplete="name" />
+          <input name="nombre" id="campo-nombre" type="text" required maxlength={LARGOS.nombre} autocomplete="name" />
         </label>
         <label class="campo">Empresa *
-          <input name="empresa" type="text" required maxlength="120" autocomplete="organization" />
+          <input name="empresa" id="campo-empresa" type="text" required maxlength={LARGOS.empresa} autocomplete="organization" />
         </label>
         <label class="campo">CUIT de la empresa *
           <input id="cuit" name="cuit" type="text" required inputmode="numeric" maxlength="13" placeholder="XX-XXXXXXXX-X" pattern="[0-9]{2}-?[0-9]{8}-?[0-9]" aria-describedby="cuit-ayuda" />
           <span id="cuit-ayuda" class="ayuda">Lo pedimos para priorizar las consultas de empresas y preparar la demo.</span>
         </label>
         <label class="campo">Email *
-          <input name="email" type="email" required maxlength="150" autocomplete="email" />
+          <input name="email" id="campo-email" type="email" required maxlength={LARGOS.email} aria-describedby="email-ayuda" autocomplete="email" />
+          <span id="email-ayuda" class="ayuda">Verificamos que el dominio del email exista y reciba correo.</span>
         </label>
         <label class="campo">Teléfono
-          <input name="telefono" type="tel" maxlength="40" autocomplete="tel" />
+          <input name="telefono" id="campo-telefono" type="tel" maxlength={LARGOS.telefono} autocomplete="tel" />
         </label>
         <label class="campo">Cantidad de empleados *
-          <select name="empleados" required>
+          <select name="empleados" id="campo-empleados" required>
             <option value="">Elegí una opción</option>
-            {empleados.map((e) => <option>{e}</option>)}
+            {EMPLEADOS.map((e) => <option>{e}</option>)}
           </select>
         </label>
         <label class="campo">Me interesa *
-          <select name="interes" required>
+          <select name="interes" id="campo-interes" required>
             <option value="">Elegí una opción</option>
-            {intereses.map((i) => <option>{i}</option>)}
+            {INTERESES.map((i) => <option>{i}</option>)}
           </select>
         </label>
         <label class="campo">Sistema de gestión que usan hoy
-          <input name="sistema_actual" type="text" maxlength="100" placeholder="Ej.: Clave de Soft, otro ERP, planillas" />
+          <input name="sistema_actual" id="campo-sistema_actual" type="text" maxlength={LARGOS.sistema_actual} placeholder="Ej.: Clave de Soft, otro ERP, planillas" />
         </label>
         <label class="campo campo-completo">Mensaje
-          <textarea name="mensaje" rows="5" maxlength="2000"></textarea>
+          <textarea name="mensaje" id="campo-mensaje" rows="5" maxlength={LARGOS.mensaje}></textarea>
         </label>
         <label class="acepto">
-          <input type="checkbox" name="acepto_privacidad" value="si" required />
+          <input type="checkbox" name="acepto_privacidad" id="campo-acepto_privacidad" value="si" required />
           <span>Acepto que usen mis datos para responder esta consulta, según la <a href="/privacidad">política de privacidad</a>. *</span>
         </label>
+        <p id="form-estado" class="form-estado campo-completo" role="alert" aria-live="assertive" hidden></p>
         <div class="campo-completo"><button class="btn btn-bordo" type="submit">Enviar consulta</button></div>
       </form>
 
       <aside class="lateral">
         <div class="lateral-oscuro">
-          <h2 style="font-size: 22px">Contacto directo</h2>
+          <h2 class="u-fs-22">Contacto directo</h2>
           <div><div class="rot">Teléfono</div><a href={SITIO.telefonoHref}>{SITIO.telefono}</a></div>
           <div><div class="rot">WhatsApp</div><a href={SITIO.whatsappHref} rel="noopener" target="_blank">{SITIO.whatsapp}</a></div>
           <div><div class="rot">Email</div><a href={`mailto:${SITIO.email}`}>{SITIO.email}</a></div>
           <div><div class="rot">Oficina</div><span>{SITIO.direccion}<br />{SITIO.localidad}<br />{SITIO.pais}</span></div>
         </div>
-        <div class="tarjeta" style="padding: 28px">
-          <h2 style="font-size: 20px">¿Ya sos cliente?</h2>
+        <div class="tarjeta u-p-28">
+          <h2 class="u-fs-20">¿Ya sos cliente?</h2>
           <p>Para soporte, comunicate por teléfono o WhatsApp e indicá tu nombre y el cliente por el que nos contactás.</p>
         </div>
-        <div class="tarjeta" style="padding: 28px">
-          <h2 style="font-size: 20px">Novedades</h2>
+        <div class="tarjeta u-p-28">
+          <h2 class="u-fs-20">Novedades</h2>
           <p>Seguinos en <a href={SITIO.instagram} rel="noopener" target="_blank">Instagram</a> y en <a href={SITIO.x} rel="noopener" target="_blank">X @cds_erp</a>.</p>
         </div>
       </aside>
@@ -80,4 +82,5 @@ const empleados = ['Hasta 10', '11 a 50', '51 a 200', 'Más de 200'];
   </section>
   <script is:inline src="/js/cuit.js" defer></script>
   <script is:inline src="/js/interes.js" defer></script>
+  <script is:inline src="/js/contacto.js" defer></script>
 </Base>

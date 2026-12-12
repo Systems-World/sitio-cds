@@ -17,6 +17,7 @@
   --r-grande: 34px;
   --peso-titulo: 800;
   --web: #0B7A7A;
+  --web-fuerte: #086868; /* turquesa más oscuro para texto sobre fondo: contraste AA (A1) */
   --web-osc: #0A3D44;
   --web-claro: #E0F2F1;
   --rosa: #FBE9EB;
@@ -33,8 +34,12 @@ a { color: var(--azul); }
 a:hover { color: var(--azul-osc); }
 h1, h2, h3 { font-family: var(--font-titulo); letter-spacing: -0.02em; line-height: 1.1; margin: 0; }
 p { margin: 0; }
-:focus-visible { outline: 3px solid var(--amarillo); outline-offset: 3px; border-radius: 6px; }
+:focus-visible { outline: 3px solid var(--bordo-oscuro, #5A1219); outline-offset: 2px; box-shadow: 0 0 0 5px var(--amarillo); }
+a:focus-visible { border-radius: 6px; }
+/* Foco doble (A3): anillo interior amarillo + exterior bordó, visible sobre fondos claros y oscuros */
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+/* "Saltar al contenido" (A2): invisible hasta que recibe el foco con el teclado */
+a.sr-only:focus, a.sr-only:focus-visible { position: fixed; top: 12px; left: 12px; z-index: 100; width: auto; height: auto; margin: 0; padding: 12px 20px; clip: auto; overflow: visible; background: #fff; color: #5A1219; font-weight: 700; border-radius: 12px; text-decoration: underline; }
 .contenedor { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 .seccion { padding-block: 96px; }
 .titulo-seccion { font-size: clamp(32px, 4.5vw, 52px); font-weight: var(--peso-titulo); }
@@ -132,7 +137,7 @@ a.tarjeta:hover, .tarjeta.eleva:hover { transform: translateY(-6px); box-shadow:
 .tarjeta-oscura { background: var(--bloque); color: #fff; border: 0; }
 .tarjeta-oscura p { color: var(--rosa-texto); }
 .tarjeta-web, .tarjeta-erp { border: 0; color: #fff; }
-.tarjeta-web { background: var(--web); }
+.tarjeta-web { background: var(--web-fuerte); }
 .tarjeta-erp { background: var(--bordo); }
 .tarjeta-web p, .tarjeta-erp p { color: rgba(255,255,255,.85); }
 a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
@@ -261,7 +266,7 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
 }
 /* Mapa de módulos CDS ERP */
 .mapa { margin: 0 0 40px; background: #fff; border: 1px solid var(--linea); border-radius: var(--r-grande); padding: clamp(16px, 3vw, 32px); }
-.mapa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.mapa-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-radius: 12px; }
 .mapa svg { display: block; width: 100%; min-width: 720px; height: auto; font-family: var(--font); }
 .mapa .m-halo { fill: none; stroke: #fff; stroke-width: 9; }
 .mapa .m-lin { fill: none; stroke-width: 2.5; }
@@ -290,3 +295,104 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
 }
 .migas-claro, .migas-claro a { color: var(--gris); }
 .ayuda { font-size: 13px; font-weight: 400; color: var(--gris); }
+
+/* Formulario de contacto: errores informados por el servidor (/api/contacto) */
+.form-estado { margin: 0; padding: 14px 16px; border-radius: 14px; background: #FDECEC; border: 1px solid #A3212D; color: #5A1219; font-size: 15px; font-weight: 500; }
+.campo [aria-invalid="true"], .acepto [aria-invalid="true"] { border-color: #A3212D; box-shadow: 0 0 0 2px rgba(163, 33, 45, .25); }
+
+/* Sello "Powered by Netlify": Netlify lo inyecta como un marco (iframe) al final de la página.
+   La política de seguridad (CSP) del sitio no permite su código, así que el sello no puede
+   mostrarse (Netlify lo documenta así) y sin los estilos en línea quedaba un recuadro gris vacío
+   sobre el pie. El sitio no usa marcos propios: se oculta cualquier marco. Si algún día se
+   necesita un iframe (video, mapa), limitar esta regla. */
+iframe { display: none !important; }
+
+/* ── Utilidades ─────────────────────────────────────────────────────────────
+   Reemplazan los estilos que estaban escritos dentro del HTML (atributo style).
+   Así la política de seguridad (CSP) puede prohibir estilos en línea.
+   Llevan !important para conservar la misma prioridad que tenía el estilo en línea. */
+.u-ai-flex-start { align-items: flex-start !important; }
+.u-background-bloque { background: var(--bloque) !important; }
+.u-background-bordo { background: var(--bordo) !important; }
+.u-background-tinta { background: var(--tinta) !important; }
+.u-br-16 { border-radius: 16px !important; }
+.u-br-24 { border-radius: 24px !important; }
+.u-br-r { border-radius: var(--r) !important; }
+.u-color-amarillo { color: var(--amarillo) !important; }
+.u-color-azul { color: var(--azul) !important; }
+.u-color-tinta { color: var(--tinta) !important; }
+.u-color-web { color: var(--web) !important; }
+.u-d-block { display: block !important; }
+.u-d-flex { display: flex !important; }
+.u-fd-column { flex-direction: column !important; }
+.u-flex-1-1-280 { flex: 1 1 280px !important; }
+.u-flex-2-1-520 { flex: 2 1 520px !important; }
+.u-font-family-font-titulo { font-family: var(--font-titulo) !important; }
+.u-font-weight-800 { font-weight: 800 !important; }
+.u-fs-13 { font-size: 13px !important; }
+.u-fs-14 { font-size: 14px !important; }
+.u-fs-15 { font-size: 15px !important; }
+.u-fs-18 { font-size: 18px !important; }
+.u-fs-19 { font-size: 19px !important; }
+.u-fs-20 { font-size: 20px !important; }
+.u-fs-21 { font-size: 21px !important; }
+.u-fs-22 { font-size: 22px !important; }
+.u-fs-24 { font-size: 24px !important; }
+.u-fs-26 { font-size: 26px !important; }
+.u-fs-28 { font-size: 28px !important; }
+.u-fs-40 { font-size: 40px !important; }
+.u-fs-44 { font-size: 44px !important; }
+.u-fs-clamp-30-4vw-46 { font-size: clamp(30px, 4vw, 46px) !important; }
+.u-fs-clamp-34-5vw-48 { font-size: clamp(34px, 5vw, 48px) !important; }
+.u-fs-clamp-36-5vw-52 { font-size: clamp(36px, 5vw, 52px) !important; }
+.u-fs-clamp-36-5vw-56 { font-size: clamp(36px, 5vw, 56px) !important; }
+.u-fw-wrap { flex-wrap: wrap !important; }
+.u-gap-12 { gap: 12px !important; }
+.u-gap-32 { gap: 32px !important; }
+.u-gap-48 { gap: 48px !important; }
+.u-jc-center { justify-content: center !important; }
+.u-letter-spacing-_06em { letter-spacing: .06em !important; }
+.u-letter-spacing-_1em { letter-spacing: .1em !important; }
+.u-m-0-auto-32 { margin: 0 auto 32px !important; }
+.u-m-12-0-16 { margin: 12px 0 16px !important; }
+.u-mb-12 { margin-bottom: 12px !important; }
+.u-mb-16 { margin-bottom: 16px !important; }
+.u-mb-28 { margin-bottom: 28px !important; }
+.u-mb-32 { margin-bottom: 32px !important; }
+.u-mb-36 { margin-bottom: 36px !important; }
+.u-mb-40 { margin-bottom: 40px !important; }
+.u-min-220 { --min: 220px !important; }
+.u-min-240 { --min: 240px !important; }
+.u-min-260 { --min: 260px !important; }
+.u-min-300 { --min: 300px !important; }
+.u-min-340 { --min: 340px !important; }
+.u-mt-20 { margin-top: 20px !important; }
+.u-mt-24 { margin-top: 24px !important; }
+.u-mt-28 { margin-top: 28px !important; }
+.u-mt-56 { margin-top: -56px !important; }
+.u-mt-8 { margin-top: 8px !important; }
+.u-mw-420 { max-width: 420px !important; }
+.u-mw-460 { max-width: 460px !important; }
+.u-mw-600 { max-width: 600px !important; }
+.u-mw-640 { max-width: 640px !important; }
+.u-mw-680 { max-width: 680px !important; }
+.u-mw-720 { max-width: 720px !important; }
+.u-mw-760 { max-width: 760px !important; }
+.u-mw-none { max-width: none !important; }
+.u-p-24 { padding: 24px !important; }
+.u-p-28 { padding: 28px !important; }
+.u-p-48-24 { padding: 48px 24px !important; }
+.u-p-48-24-72 { padding: 48px 24px 72px !important; }
+.u-p-48-24-96 { padding: 48px 24px 96px !important; }
+.u-pb-24 { padding-bottom: 24px !important; }
+.u-pb-40 { padding-bottom: 40px !important; }
+.u-pb-48 { padding-bottom: 48px !important; }
+.u-pb-64 { padding-bottom: 64px !important; }
+.u-pb-72 { padding-bottom: 72px !important; }
+.u-pb-88 { padding-bottom: 88px !important; }
+.u-pb-96 { padding-bottom: 96px !important; }
+.u-pt-140 { padding-top: 140px !important; }
+.u-pt-160 { padding-top: 160px !important; }
+.u-pt-56 { padding-top: 56px !important; }
+.u-ta-center { text-align: center !important; }
+.u-text-transform-uppercase { text-transform: uppercase !important; }

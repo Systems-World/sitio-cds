@@ -1,0 +1,43 @@
+---
+// src/pages/terminos.astro — Términos de uso y aviso legal del sitio (auditoría, punto L5)
+// Texto base preparado el 12/12/2026. Reemplazar por el texto definitivo de los abogados
+// (este comentario no se publica; todo lo que está fuera del bloque --- sí).
+import Base from '../layouts/Base.astro';
+import { SITIO } from '../data/sitio';
+---
+<Base titulo="Términos de uso y aviso legal del sitio | Clave de Soft" descripcion="Condiciones de uso del sitio de Clave de Soft, titular, propiedad intelectual de marcas y logos, enlaces a terceros y legislación aplicable.">
+  <section class="contenedor seccion u-pt-140">
+    <div class="texto-largo">
+      <h1 class="titulo-seccion u-fs-clamp-34-5vw-48">Términos de uso y aviso legal</h1>
+      <p>Última actualización: 12 de diciembre de 2026.</p>
+
+      <h2>Titular del sitio</h2>
+      <p>Este sitio pertenece a {SITIO.empresa}{SITIO.cuit && <>, CUIT {SITIO.cuit}</>}, con domicilio en {SITIO.domicilioLegal}. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+
+      <h2>Uso del sitio</h2>
+      <p>Al navegar este sitio aceptás estos términos. El sitio informa sobre los productos y servicios de Clave de Soft y permite enviar consultas. Te comprometés a usarlo de buena fe, a no enviar información falsa o de terceros sin autorización y a no intentar afectar su funcionamiento o su seguridad.</p>
+
+      <h2>Información publicada</h2>
+      <p>La información del sitio es de carácter general y orientativo. No constituye una oferta comercial vinculante: las condiciones de cada producto o servicio se acuerdan por escrito en la propuesta comercial correspondiente. Las cifras institucionales son aproximadas y se actualizan periódicamente.</p>
+
+      <h2>Propiedad intelectual</h2>
+      <p>Las marcas, nombres comerciales y logos Clave de Soft, CDS, CDS Web, CDS ERP y Systems World, así como los textos, diseños, imágenes y el código de este sitio, pertenecen a {SITIO.empresa} o se usan con autorización. No pueden reproducirse ni utilizarse sin permiso previo y por escrito.</p>
+      <p>Los logos de clientes que se muestran pertenecen a sus respectivos titulares y se publican con su autorización, solo para identificar a empresas que utilizan nuestras soluciones. Su publicación no implica que esas empresas respalden contenidos de este sitio.</p>
+
+      <h2>Enlaces a otros sitios</h2>
+      <p>El sitio incluye enlaces a servicios de terceros, como WhatsApp, Instagram, X, Facebook y YouTube. Al usarlos, se aplican los términos y las políticas de privacidad de cada uno de esos servicios, sobre los que no tenemos control.</p>
+
+      <h2>Datos personales</h2>
+      <p>El tratamiento de los datos que nos envíes se rige por nuestra <a href="/privacidad">política de privacidad</a>.</p>
+
+      <h2>Responsabilidad</h2>
+      <p>Trabajamos para que el sitio esté disponible y la información sea correcta, pero no podemos garantizar que funcione sin interrupciones ni errores. En la medida que lo permita la ley, {SITIO.empresa} no responde por daños derivados del uso del sitio o de la imposibilidad de usarlo.</p>
+
+      <h2>Legislación aplicable</h2>
+      <p>Estos términos se rigen por las leyes de la República Argentina. Ante cualquier controversia serán competentes los tribunales ordinarios de la Ciudad Autónoma de Buenos Aires, sin perjuicio de los derechos que la ley reconozca a los consumidores.</p>
+
+      <h2>Cambios</h2>
+      <p>Podemos actualizar estos términos. La versión vigente es la publicada en esta página, con su fecha de actualización.</p>
+    </div>
+  </section>
+</Base>

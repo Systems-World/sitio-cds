@@ -3,6 +3,15 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
+import { Image } from 'astro:assets';
+// R3: precarga de las dos fuentes principales (alfabeto latino) para que el navegador las
+// pida en paralelo con la hoja de estilos, en vez de descubrirlas después de leerla.
+import fuenteInter from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import fuenteFigtree from '@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2?url';
+// Logos optimizados: Astro los convierte a WebP en el tamaño justo (1x y 2x para pantallas de alta densidad)
+import logoCds from '../assets/marca/cds-icono.png';
+import logoClaveDeSoft from '../assets/marca/clave-de-soft.jpg';
+import logoSystemsWorld from '../assets/marca/systems-world.png';
 import { SITIO } from '../data/sitio';
 import { INDEXAR } from '../data/indexacion.mjs';
 
@@ -17,7 +26,7 @@ const { titulo, descripcion, actual = '', indexable = true } = Astro.props;
 // Indexación: solo en producción con el interruptor de lanzamiento activo (ver src/data/indexacion.mjs)
 const permitirIndexar = INDEXAR && indexable;
 const esPagina404 = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/404';
-// Dirección única de cada página: https://cds-web.com.ar/pagina (sin .html, sin barra final, sin www)
+// Dirección única de cada página: https://www.clavedesoft.com.ar/pagina (sin .html, sin barra final)
 const rutaLimpia = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
 const canonical = new URL(rutaLimpia, Astro.site).href;
 // Imagen para compartir en WhatsApp, LinkedIn, X y Facebook (1200 x 630)
@@ -50,7 +59,8 @@ const orgJsonLd = JSON.stringify({
     { '@type': 'ContactPoint', contactType: 'sales', telephone: SITIO.telefonoHref.replace('tel:', ''), email: SITIO.email, areaServed: 'AR', availableLanguage: 'es' },
     { '@type': 'ContactPoint', contactType: 'customer support', telephone: SITIO.whatsappHref.replace('https://wa.me/', '+'), areaServed: 'AR', availableLanguage: 'es' },
   ],
-  sameAs: [SITIO.instagram, SITIO.x, SITIO.facebook, SITIO.youtube],
+  // Redes vacías en src/data/sitio.ts no se publican (SEO3)
+  sameAs: [SITIO.instagram, SITIO.x, SITIO.facebook, SITIO.youtube].filter(Boolean),
 });
 ---
 <!doctype html>
@@ -62,6 +72,8 @@ const orgJsonLd = JSON.stringify({
   <meta name="description" content={descripcion} />
   {permitirIndexar ? <meta name="robots" content="index, follow, max-image-preview:large" /> : <meta name="robots" content="noindex, nofollow" />}
   {!esPagina404 && <link rel="canonical" href={canonical} />}
+  <link rel="preload" href={fuenteFigtree} as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href={fuenteInter} as="font" type="font/woff2" crossorigin />
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#5A1219" />
@@ -91,8 +103,8 @@ const orgJsonLd = JSON.stringify({
     <div class="contenedor">
       <div class="barra">
         <a class="logo" href="/" aria-label="Clave de Soft, inicio">
-          <img src="/img/marca/cds-icono.png" alt="" width="44" height="44" />
-          <img src="/img/marca/clave-de-soft.jpg" alt="Clave de Soft" width="137" height="36" />
+          <Image src={logoCds} alt="" width={44} height={44} densities={[1, 2]} format="webp" quality={90} loading="eager" />
+          <Image src={logoClaveDeSoft} alt="Clave de Soft" width={137} height={36} densities={[1, 2]} format="webp" quality={90} loading="eager" />
         </a>
         <nav class="menu" aria-label="Principal">
           {menu.map((m) => <a href={m.href} aria-current={m.id && m.id === actual ? 'page' : undefined}>{m.texto}</a>)}
@@ -113,9 +125,11 @@ const orgJsonLd = JSON.stringify({
     <slot />
   </main>
 
+  <aside aria-label="Contacto rápido por WhatsApp">
   <a class="wa" href={SITIO.whatsappHref} aria-label="Escribinos por WhatsApp" rel="noopener" target="_blank">
     <svg aria-hidden="true" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"></path><path d="M9 9.5c.3 2 1.8 3.8 4 4.5l1.2-1.2 1.8.8-.4 1.6c-3.5.2-7-3-7.2-6.4l1.6-.4.8 1.8z"></path></svg>
   </a>
+  </aside>
 
   <nav class="atajos" aria-label="Accesos rápidos">
     <button class="atajo atajo-arriba" type="button" title="Volver al principio de la página">
@@ -134,7 +148,7 @@ const orgJsonLd = JSON.stringify({
     <div class="contenedor">
       <div class="pie-grilla">
         <div>
-          <div class="pie-marca"><img src="/img/marca/systems-world.png" alt="Systems World S.A." width="113" height="48" /></div>
+          <div class="pie-marca"><Image src={logoSystemsWorld} alt="Systems World S.A." width={113} height={48} densities={[1, 2]} format="webp" quality={90} /></div>
           <p>Clave de Soft es un producto de {SITIO.empresa}</p>
         </div>
         <div class="pie-col">
@@ -152,16 +166,17 @@ const orgJsonLd = JSON.stringify({
           <a href="/cds-erp">CDS ERP</a>
           <a href="/nomina-sap-b1">Nómina para SAP B1</a>
           <a href="/privacidad">Política de privacidad</a>
+          <a href="/terminos">Términos de uso</a>
         </div>
         <div class="pie-col">
           <div class="pie-titulo">Seguinos</div>
           <a href={SITIO.instagram} rel="noopener" target="_blank">Instagram @cds_erp</a>
           <a href={SITIO.x} rel="noopener" target="_blank">X @cds_erp</a>
-          <a href={SITIO.facebook} rel="noopener" target="_blank">Facebook</a>
-          <a href={SITIO.youtube} rel="noopener" target="_blank">YouTube</a>
+          {SITIO.facebook && <a href={SITIO.facebook} rel="noopener" target="_blank">Facebook</a>}
+          {SITIO.youtube && <a href={SITIO.youtube} rel="noopener" target="_blank">YouTube</a>}
         </div>
       </div>
-      <p class="pie-legal">© {new Date().getFullYear()} {SITIO.empresa} Todos los derechos reservados.</p>
+      <p class="pie-legal">© {new Date().getFullYear()} {SITIO.empresa}{SITIO.cuit && <> · CUIT {SITIO.cuit}</>} · Todos los derechos reservados. Las marcas y logos de clientes pertenecen a sus titulares.</p>
     </div>
   </footer>
 </body>

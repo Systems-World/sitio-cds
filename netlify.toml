@@ -7,29 +7,59 @@
 [build.environment]
   NODE_VERSION = "22"
 
+# Funciones del servidor: /api/contacto valida el formulario antes de guardarlo
+# (netlify/functions/contacto.mjs). Consumo: 10 créditos por GB-hora; 1.000 consultas
+# por mes cuestan menos de 3 créditos (cada envío dura alrededor de 1 segundo).
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+
 # ─────────────────────────────────────────────────────────────────────────────
 # INTERRUPTOR DE LANZAMIENTO (indexación en buscadores)
 #   "no" = el sitio de producción NO se indexa (estado BETA).
 #   "si" = el sitio de producción SÍ se indexa (lanzamiento).
-# Solo afecta al deploy de producción (cds-web.com.ar). Las vistas previas
-# (deploy previews) y las ramas de prueba quedan SIEMPRE sin indexar.
-# Ver src/data/indexacion.mjs.
+# Solo afecta al deploy de producción. Las vistas previas (deploy previews) y las
+# ramas de prueba quedan SIEMPRE sin indexar. Ver src/data/indexacion.mjs.
+#
+# INTERRUPTOR DE DOMINIO
+#   "no" = BETA en cds-web.com.ar, sin redirigir a otros dominios.
+#   "si" = dirección principal www.clavedesoft.com.ar; clavedesoft.com.ar,
+#          clavedesoft.com, systemsworld.com.ar y cds-web.com.ar redirigen ahí.
+#   ¡Pasarlo a "si" SOLO cuando el DNS de clavedesoft.com.ar ya apunte a Netlify!
+#   (ver docs/operacion-seguridad.md, "Reemplazo del sitio Wix").
 # ─────────────────────────────────────────────────────────────────────────────
 [context.production.environment]
   SITIO_INDEXAR = "no"
+  SITIO_DOMINIO_DEFINITIVO = "no"
 
 # Encabezados de seguridad para todo el sitio.
 # La marca "X-Robots-Tag: noindex" ya no va aquí: la agrega la compilación
 # (archivo _headers generado) solo cuando el deploy no debe indexarse.
+# HSTS (hallazgo S6): obliga a los navegadores a usar siempre https durante 2 años,
+# también en subdominios. "preload" habilita pedir la inclusión en la lista que traen
+# los navegadores (hstspreload.org). El pedido lo hace GG a mano al lanzar; ver
+# docs/operacion-seguridad.md. Mientras no se pida, "preload" no tiene efecto.
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
-    Strict-Transport-Security = "max-age=31536000; includeSubDomains"
+    Content-Security-Policy = "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; form-action 'self'; frame-ancestors 'none'; base-uri 'self'; object-src 'none'; upgrade-insecure-requests"
+    Strict-Transport-Security = "max-age=63072000; includeSubDomains; preload"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
+
+# Página técnica que declara el formulario para Netlify Forms: nunca indexar
+[[headers]]
+  for = "/formularios/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"
+
+# Respuestas de la función del formulario: nunca guardar en caché
+[[headers]]
+  for = "/api/*"
+  [headers.values]
+    Cache-Control = "no-store"
 
 # Archivos con hash en el nombre: caché larga
 [[headers]]
@@ -37,18 +67,72 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Dirección única: sin www. Si alguien entra por www.cds-web.com.ar, pasa a cds-web.com.ar
-[[redirects]]
-  from = "https://www.cds-web.com.ar/*"
-  to = "https://cds-web.com.ar/:splat"
-  status = 301
-  force = true
-
 # Las redirecciones de ".html" y barra final a la dirección única se generan solas
 # en la compilación (archivo _redirects), una por página.
 
-# Redirecciones desde las páginas del sitio Wix anterior: solo si se decide migrar
-# [[redirects]]
-#   from = "/ruta-vieja"
-#   to = "/ruta-nueva"
-#   status = 301
+# Las redirecciones de dominio (los 4 dominios y sus www hacia la dirección principal)
+# también se generan solas: lista en src/data/indexacion.mjs (DOMINIOS_DEL_SITIO).
+
+# Redirecciones desde las páginas del sitio Wix anterior (SEO1: este sitio reemplaza a Wix).
+# Relevadas del sitemap de www.clavedesoft.com el 12/12/2026. Mantienen el posicionamiento
+# de cada página vieja y evitan errores 404 en enlaces y favoritos de clientes.
+[[redirects]]
+  from = "/inicio"
+  to = "/"
+  status = 301
+[[redirects]]
+  from = "/gr-funcionalidades-generales-1"
+  to = "/cds-erp"
+  status = 301
+[[redirects]]
+  from = "/cds-visual-clave-de-soft-visual"
+  to = "/cds-erp"
+  status = 301
+[[redirects]]
+  from = "/cds-sql-clave-de-soft-sql"
+  to = "/cds-erp"
+  status = 301
+[[redirects]]
+  from = "/cds-sql-nomina-para-sap-b1"
+  to = "/nomina-sap-b1"
+  status = 301
+[[redirects]]
+  from = "/soporte-tecnico"
+  to = "/contacto"
+  status = 301
+[[redirects]]
+  from = "/desarrollosespeciales"
+  to = "/#a-medida"
+  status = 301
+[[redirects]]
+  from = "/desarrollos-verticales-a-medida"
+  to = "/#a-medida"
+  status = 301
+[[redirects]]
+  from = "/outsourcing"
+  to = "/#a-medida"
+  status = 301
+[[redirects]]
+  from = "/consultoria"
+  to = "/#servicios"
+  status = 301
+[[redirects]]
+  from = "/mantenimiento-post-venta"
+  to = "/#servicios"
+  status = 301
+[[redirects]]
+  from = "/implementacion-de-sistemas"
+  to = "/#servicios"
+  status = 301
+[[redirects]]
+  from = "/clientes"
+  to = "/#clientes"
+  status = 301
+[[redirects]]
+  from = "/casos-de-exito"
+  to = "/#clientes"
+  status = 301
+[[redirects]]
+  from = "/novedadesclavedesoft"
+  to = "/#novedades"
+  status = 301
