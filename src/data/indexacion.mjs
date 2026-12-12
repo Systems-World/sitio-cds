@@ -10,17 +10,33 @@
 // Día del lanzamiento: cambiar en netlify.toml SITIO_INDEXAR = "no" por "si".
 // Para volver a ocultar el sitio: poner otra vez "no".
 
-// Dirección principal (canónica) del sitio. Para cambiarla, modificar SOLO esta línea:
-// canonical, sitemap, robots y redirecciones se actualizan solos en la compilación.
-export const DOMINIO = 'https://www.clavedesoft.com.ar'; // elegido por GG el 12/12/2026
-
-// Todos los dominios que apuntan a este sitio (sin https ni www). Cada uno, y su
-// variante con www, redirige con 301 a DOMINIO, conservando la página pedida.
-// Los dominios tienen que estar agregados en Netlify (Domain management).
-export const DOMINIOS_DEL_SITIO = ['clavedesoft.com.ar', 'clavedesoft.com', 'systemsworld.com.ar', 'cds-web.com.ar'];
-
 const contexto = process.env.CONTEXT ?? 'local';
-const interruptor = (process.env.SITIO_INDEXAR ?? 'no').trim().toLowerCase();
+const leer = (nombre) => (process.env[nombre] ?? 'no').trim().toLowerCase();
 
+// ── Dominio ────────────────────────────────────────────────────────────────
+// Dirección definitiva, elegida por GG el 12/12/2026, y dirección de la BETA.
+export const DOMINIO_DEFINITIVO = 'https://www.clavedesoft.com.ar';
+export const DOMINIO_BETA = 'https://cds-web.com.ar';
+
+// INTERRUPTOR DE DOMINIO (netlify.toml: SITIO_DOMINIO_DEFINITIVO).
+//   "no" = BETA: el sitio vive en cds-web.com.ar y NO redirige a ningún otro dominio.
+//   "si" = lanzamiento: la dirección principal pasa a ser www.clavedesoft.com.ar y los
+//          demás dominios redirigen ahí con 301.
+// ¡Ponerlo en "si" SOLO después de apuntar el DNS de clavedesoft.com.ar a Netlify!
+// Si se activa mientras clavedesoft.com.ar sigue en Wix, todo el tráfico de
+// cds-web.com.ar se iría al sitio viejo.
+export const DOMINIO_DEFINITIVO_ACTIVO = contexto === 'production' && leer('SITIO_DOMINIO_DEFINITIVO') === 'si';
+
+// Dirección principal (canónica) de este deploy: canonical, sitemap, robots y Open Graph.
+export const DOMINIO = DOMINIO_DEFINITIVO_ACTIVO ? DOMINIO_DEFINITIVO : DOMINIO_BETA;
+
+// Dominios que redirigen con 301 a DOMINIO (cada uno con y sin www), solo con el
+// interruptor de dominio en "si". Tienen que estar agregados en Netlify (Domain management).
+// En BETA solo se redirige www.cds-web.com.ar a cds-web.com.ar.
+export const DOMINIOS_DEL_SITIO = DOMINIO_DEFINITIVO_ACTIVO
+  ? ['clavedesoft.com.ar', 'clavedesoft.com', 'systemsworld.com.ar', 'cds-web.com.ar']
+  : ['cds-web.com.ar'];
+
+// ── Indexación ─────────────────────────────────────────────────────────────
 export const CONTEXTO_NETLIFY = contexto;
-export const INDEXAR = contexto === 'production' && interruptor === 'si';
+export const INDEXAR = contexto === 'production' && leer('SITIO_INDEXAR') === 'si';

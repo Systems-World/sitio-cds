@@ -52,6 +52,10 @@ Dirección principal elegida: **https://www.clavedesoft.com.ar**.
 - Las 15 páginas viejas de Wix redirigen a su equivalente nuevo (`netlify.toml`),
   así no se pierde el posicionamiento ni quedan enlaces rotos.
 
+**Interruptor de dominio** (`netlify.toml`, `SITIO_DOMINIO_DEFINITIVO`): mientras esté en
+`"no"`, el sitio sigue en cds-web.com.ar y no redirige a ningún otro dominio. Así se puede
+publicar la BETA sin riesgo aunque clavedesoft.com.ar todavía muestre el sitio de Wix.
+
 **Qué hace GG, en este orden, el día del cambio**
 1. **Antes de tocar nada:** en el panel DNS actual de cada dominio, sacar una captura de
    todos los registros. En especial **MX, TXT (SPF/DKIM/DMARC) y CNAME de correo**:
@@ -71,14 +75,17 @@ Dirección principal elegida: **https://www.clavedesoft.com.ar**.
      cambiar los servidores de nombres en NIC.ar. Ante la duda, consultar antes.
 4. **Netlify > Domain management > HTTPS:** esperar a que el certificado incluya todos
    los dominios (Netlify lo emite solo; puede tardar hasta 24 h después del DNS).
-5. **Probar:** abrir `http://clavedesoft.com.ar`, `https://www.clavedesoft.com/clientes`
-   y `https://systemsworld.com.ar`: los tres deben terminar en la dirección principal.
-6. **Google Search Console:** verificar las propiedades de `clavedesoft.com.ar` y de
+5. **Activar los interruptores** (solo con los pasos 1 a 4 terminados): en `netlify.toml`
+   poner `SITIO_DOMINIO_DEFINITIVO = "si"` y `SITIO_INDEXAR = "si"`, y publicar (merge a main).
+6. **Probar:** abrir `http://clavedesoft.com.ar`, `https://www.clavedesoft.com/clientes`,
+   `https://cds-web.com.ar` y `https://systemsworld.com.ar`: todos deben terminar en
+   https://www.clavedesoft.com.ar. Si algo falla, volver los dos interruptores a "no".
+7. **Google Search Console:** verificar las propiedades de `clavedesoft.com.ar` y de
    `clavedesoft.com` (verificación por DNS). En la de clavedesoft.com usar
    *Settings > Change of address* hacia www.clavedesoft.com.ar, porque Google hoy tiene
    indexado www.clavedesoft.com.
    Enviar el sitemap (`/sitemap.xml`).
-7. **Wix:** dar de baja el plan recién cuando los pasos 1 a 5 funcionen. No cancelar el
+8. **Wix:** dar de baja el plan recién cuando los pasos 1 a 6 funcionen. No cancelar el
    dominio si está registrado a través de Wix: transferirlo antes.
 
 ## Rutina

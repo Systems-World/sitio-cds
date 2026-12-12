@@ -53,9 +53,11 @@ comunicaciones, correo del dominio (SPF/DMARC), HSTS preload y revisión legal.
   Las variantes redirigen con 301 (reglas generadas en `astro.config.mjs`).
 
 ## Día del lanzamiento
-1. En `netlify.toml` cambiar `SITIO_INDEXAR = "no"` por `SITIO_INDEXAR = "si"`.
-2. Publicar (merge a `main`). Netlify compila y el sitio queda indexable.
-3. Alta en Google Search Console y envío del sitemap.
+Ver el paso a paso en `docs/operacion-seguridad.md` ("Reemplazo del sitio Wix"). Resumen:
+1. Agregar los dominios en Netlify y apuntar su DNS (sin tocar el correo).
+2. Con el DNS ya en Netlify, en `netlify.toml` poner `SITIO_DOMINIO_DEFINITIVO = "si"` y
+   `SITIO_INDEXAR = "si"`, y publicar (merge a `main`).
+3. Alta en Google Search Console, cambio de dirección y envío del sitemap.
 
 ## Pendientes fuera del código
 - Si se decide migrar desde Wix: cargar redirecciones 301 desde las URLs del sitio anterior en `netlify.toml`.

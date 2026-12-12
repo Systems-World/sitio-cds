@@ -18,12 +18,19 @@
 # INTERRUPTOR DE LANZAMIENTO (indexación en buscadores)
 #   "no" = el sitio de producción NO se indexa (estado BETA).
 #   "si" = el sitio de producción SÍ se indexa (lanzamiento).
-# Solo afecta al deploy de producción (www.clavedesoft.com.ar). Las vistas previas
-# (deploy previews) y las ramas de prueba quedan SIEMPRE sin indexar.
-# Ver src/data/indexacion.mjs.
+# Solo afecta al deploy de producción. Las vistas previas (deploy previews) y las
+# ramas de prueba quedan SIEMPRE sin indexar. Ver src/data/indexacion.mjs.
+#
+# INTERRUPTOR DE DOMINIO
+#   "no" = BETA en cds-web.com.ar, sin redirigir a otros dominios.
+#   "si" = dirección principal www.clavedesoft.com.ar; clavedesoft.com.ar,
+#          clavedesoft.com, systemsworld.com.ar y cds-web.com.ar redirigen ahí.
+#   ¡Pasarlo a "si" SOLO cuando el DNS de clavedesoft.com.ar ya apunte a Netlify!
+#   (ver docs/operacion-seguridad.md, "Reemplazo del sitio Wix").
 # ─────────────────────────────────────────────────────────────────────────────
 [context.production.environment]
   SITIO_INDEXAR = "no"
+  SITIO_DOMINIO_DEFINITIVO = "no"
 
 # Encabezados de seguridad para todo el sitio.
 # La marca "X-Robots-Tag: noindex" ya no va aquí: la agrega la compilación

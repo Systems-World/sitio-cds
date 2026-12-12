@@ -40,7 +40,7 @@ function configuracionNetlify() {
           : '# Generado por astro.config.mjs: deploy NO indexable\n/*\n  X-Robots-Tag: noindex, nofollow\n';
         await writeFile(`${salida}_headers`, cabeceras, 'utf8');
 
-        logger.info(`Contexto Netlify: ${CONTEXTO_NETLIFY} | Indexación: ${INDEXAR ? 'HABILITADA' : 'BLOQUEADA'}`);
+        logger.info(`Contexto Netlify: ${CONTEXTO_NETLIFY} | Dominio principal: ${DOMINIO} | Indexación: ${INDEXAR ? 'HABILITADA' : 'BLOQUEADA'}`);
       },
     },
   };
