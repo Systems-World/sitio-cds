@@ -1,0 +1,22 @@
+# .github/dependabot.yml — actualizaciones automáticas de dependencias (hallazgo S5 de la auditoría)
+#
+# Una vez por mes, Dependabot revisa si hay versiones nuevas de Astro y de las
+# fuentes, y abre UN solo pull request que las agrupa. Cada pull request genera
+# una vista previa en Netlify (consume créditos del plan gratuito), por eso se
+# agrupan y se limita a uno abierto por vez.
+#
+# Las alertas de seguridad (vulnerabilidades) se activan aparte, en GitHub:
+# Settings > Advanced Security > Dependabot alerts / security updates.
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+      timezone: "America/Argentina/Buenos_Aires"
+    open-pull-requests-limit: 1
+    groups:
+      dependencias-del-sitio:
+        patterns: ["*"]
+    commit-message:
+      prefix: "Dependencias"
