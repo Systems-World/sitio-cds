@@ -4,17 +4,27 @@ import '@fontsource-variable/inter';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { SITIO } from '../data/sitio';
+import { INDEXAR } from '../data/indexacion.mjs';
 
 interface Props {
   titulo: string;
   descripcion: string;
   actual?: 'inicio' | 'cds-web' | 'cds-erp' | 'nomina' | 'contacto' | '';
+  // false en páginas que nunca deben aparecer en buscadores (404, gracias)
+  indexable?: boolean;
 }
-const { titulo, descripcion, actual = '' } = Astro.props;
+const { titulo, descripcion, actual = '', indexable = true } = Astro.props;
+// Indexación: solo en producción con el interruptor de lanzamiento activo (ver src/data/indexacion.mjs)
+const permitirIndexar = INDEXAR && indexable;
+const esPagina404 = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') === '/404';
+// Dirección única de cada página: https://cds-web.com.ar/pagina (sin .html, sin barra final, sin www)
+const rutaLimpia = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '/').replace(/(.)\/$/, '$1') || '/';
+const canonical = new URL(rutaLimpia, Astro.site).href;
+// Imagen para compartir en WhatsApp, LinkedIn, X y Facebook (1200 x 630)
+const imagenCompartir = new URL('/img/og/compartir.png', Astro.site).href;
 // Precarga del campo "Me interesa" del formulario según la página de origen
 const interesPorPagina: Record<string, string> = { 'cds-web': 'cds-web', 'cds-erp': 'cds-erp', 'nomina': 'nomina' };
 const hrefContacto = interesPorPagina[actual] ? `/contacto?interes=${interesPorPagina[actual]}` : '/contacto';
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const menu = [
   { href: '/#soluciones', texto: 'Soluciones', id: '' },
   { href: '/#mapa-erp', texto: 'Módulos', id: '' },
@@ -27,13 +37,19 @@ const menu = [
 const orgJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'Organization',
+  '@id': `${Astro.site?.origin}/#organizacion`,
   name: SITIO.empresa,
-  brand: SITIO.marca,
-  url: Astro.site?.href,
-  logo: new URL('/img/marca/cds-icono.png', Astro.site).href,
+  legalName: SITIO.empresa,
+  url: `${Astro.site?.origin}/`,
+  logo: new URL('/img/marca/systems-world.png', Astro.site).href,
+  brand: { '@type': 'Brand', name: SITIO.marca, logo: new URL('/img/marca/clave-de-soft-erp.png', Astro.site).href },
   email: SITIO.email,
-  telephone: '+54 11 4804-4747',
+  telephone: SITIO.telefonoHref.replace('tel:', ''),
   address: { '@type': 'PostalAddress', streetAddress: SITIO.direccion, postalCode: 'C1425DEL', addressLocality: 'Ciudad Autónoma de Buenos Aires', addressCountry: 'AR' },
+  contactPoint: [
+    { '@type': 'ContactPoint', contactType: 'sales', telephone: SITIO.telefonoHref.replace('tel:', ''), email: SITIO.email, areaServed: 'AR', availableLanguage: 'es' },
+    { '@type': 'ContactPoint', contactType: 'customer support', telephone: SITIO.whatsappHref.replace('https://wa.me/', '+'), areaServed: 'AR', availableLanguage: 'es' },
+  ],
   sameAs: [SITIO.instagram, SITIO.x, SITIO.facebook, SITIO.youtube],
 });
 ---
@@ -44,7 +60,8 @@ const orgJsonLd = JSON.stringify({
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>{titulo}</title>
   <meta name="description" content={descripcion} />
-  <link rel="canonical" href={canonical} />
+  {permitirIndexar ? <meta name="robots" content="index, follow, max-image-preview:large" /> : <meta name="robots" content="noindex, nofollow" />}
+  {!esPagina404 && <link rel="canonical" href={canonical} />}
   <link rel="icon" type="image/png" href="/favicon.png" />
   <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
   <meta name="theme-color" content="#5A1219" />
@@ -53,8 +70,19 @@ const orgJsonLd = JSON.stringify({
   <meta property="og:site_name" content="Clave de Soft" />
   <meta property="og:title" content={titulo} />
   <meta property="og:description" content={descripcion} />
-  <meta property="og:url" content={canonical} />
-  <meta property="og:image" content={new URL('/img/marca/cds-icono.png', Astro.site).href} />
+  {!esPagina404 && <meta property="og:url" content={canonical} />}
+  <meta property="og:image" content={imagenCompartir} />
+  <meta property="og:image:secure_url" content={imagenCompartir} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Clave de Soft, sistemas de gestión para empresas. Un producto de Systems World S.A." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@cds_erp" />
+  <meta name="twitter:title" content={titulo} />
+  <meta name="twitter:description" content={descripcion} />
+  <meta name="twitter:image" content={imagenCompartir} />
+  <meta name="twitter:image:alt" content="Clave de Soft, sistemas de gestión para empresas. Un producto de Systems World S.A." />
   <script type="application/ld+json" set:html={orgJsonLd} />
 </head>
 <body>

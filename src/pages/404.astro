@@ -2,7 +2,7 @@
 // src/pages/404.astro — Página no encontrada (Netlify la sirve automáticamente)
 import Base from '../layouts/Base.astro';
 ---
-<Base titulo="Página no encontrada | Clave de Soft" descripcion="La página que buscás no existe.">
+<Base indexable={false} titulo="Página no encontrada | Clave de Soft" descripcion="La página que buscás no existe.">
   <section class="contenedor seccion" style="padding-top: 160px; text-align: center">
     <h1 class="titulo-seccion" style="font-size: clamp(36px, 5vw, 52px); margin-bottom: 16px">No encontramos esa página</h1>
     <p class="bajada" style="max-width: 600px; margin: 0 auto 32px">Puede que la dirección haya cambiado con el nuevo sitio.</p>
