@@ -1,8 +1,7 @@
 ---
 // src/pages/privacidad.astro — Política de privacidad (Ley 25.326)
-// Cambios del 12/12/2026 (auditoría, puntos L1 a L4): consentimientos separados,
-// transferencia internacional, baja de comunicaciones y plazo de conservación.
-// Estos cambios requieren la revisión del abogado antes del lanzamiento.
+// Texto base del 12/12/2026 con menciones genéricas. Reemplazar por el texto definitivo
+// de los abogados. Este comentario no se publica; todo lo que está fuera del bloque --- sí.
 import Base from '../layouts/Base.astro';
 import { SITIO } from '../data/sitio';
 
@@ -16,19 +15,16 @@ const MESES_CONSERVACION = 12;
       <p>Última actualización: 12 de diciembre de 2026.</p>
 
       <h2>Responsable</h2>
-      <p>{SITIO.empresa}{SITIO.cuit && <>, CUIT {SITIO.cuit}</>}, con domicilio en {SITIO.direccion}, {SITIO.localidad}, es responsable de los datos personales que se recaben por este sitio. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
-      {SITIO.inscripcionRNBD && <p>La base de datos de contactos está inscripta en el Registro Nacional de Bases de Datos de la Agencia de Acceso a la Información Pública con el número {SITIO.inscripcionRNBD}.</p>}
+      <p>{SITIO.empresa}, con domicilio en {SITIO.direccion}, {SITIO.localidad}, es responsable de los datos personales que se recaben por este sitio. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
 
       <h2>Qué datos recabamos</h2>
       <p>Solo los que nos enviás por el formulario de contacto: nombre, empresa, CUIT de la empresa, email, teléfono, cantidad de empleados, sistema de gestión que usan, interés y mensaje. Para evitar envíos falsos, al recibir la consulta verificamos que el CUIT sea válido y que el dominio del email exista y reciba correo; no guardamos datos adicionales por esa verificación.</p>
 
       <h2>Para qué los usamos</h2>
-      <p>Con tu consentimiento (casilla obligatoria del formulario) usamos los datos para verificar que la consulta proviene de una empresa, responderla y coordinar una demo.</p>
-      <p>Solo si marcás la casilla opcional de comunicaciones, también te enviaremos novedades e información comercial de Clave de Soft por email. No marcarla no afecta la respuesta a tu consulta.</p>
-      <p>No vendemos ni cedemos tus datos a terceros.</p>
+      <p>Para verificar que la consulta proviene de una empresa (con el CUIT), responder tu consulta, coordinar una demo y enviarte información comercial relacionada con lo que pediste. No los vendemos ni los cedemos a terceros con fines comerciales.</p>
 
-      <h2>Dónde se guardan: transferencia internacional</h2>
-      <p>El sitio está alojado en Netlify, Inc., que recibe los envíos del formulario, los guarda en sus servidores en Estados Unidos y nos los reenvía por email. Estados Unidos no figura entre los países con nivel de protección adecuado según la autoridad argentina; por eso esta transferencia se realiza con tu consentimiento expreso, que otorgás al marcar la casilla obligatoria del formulario.</p>
+      <h2>Quién los procesa</h2>
+      <p>El sitio está alojado en Netlify, Inc., que recibe los envíos del formulario y nos los reenvía por email. Esto puede implicar transferencia internacional de datos.</p>
 
       <h2>Cookies y medición</h2>
       <p>Este sitio no usa cookies propias ni de terceros para publicidad o seguimiento. Si medimos visitas, lo hacemos de forma agregada y sin cookies.</p>
@@ -37,7 +33,7 @@ const MESES_CONSERVACION = 12;
       <p>Si la consulta no da lugar a una relación comercial, eliminamos los datos a los {MESES_CONSERVACION} meses del último contacto. Si te convertís en cliente, los conservamos mientras dure la relación comercial y luego durante los plazos que exijan las normas aplicables.</p>
 
       <h2>Darte de baja de las comunicaciones</h2>
-      <p>Podés dejar de recibir información comercial en cualquier momento respondiendo cualquiera de nuestros emails con la palabra BAJA, o escribiendo a <a href={`mailto:${SITIO.email}?subject=BAJA`}>{SITIO.email}</a> con el asunto BAJA. Procesamos la baja dentro de los 5 días hábiles. Cada comunicación comercial que te enviemos incluirá este aviso.</p>
+      <p>Podés dejar de recibir información comercial en cualquier momento respondiendo cualquiera de nuestros emails con la palabra BAJA, o escribiendo a <a href={`mailto:${SITIO.email}?subject=BAJA`}>{SITIO.email}</a> con el asunto BAJA. Cada comunicación comercial que te enviemos incluirá este aviso.</p>
 
       <h2>Tus derechos</h2>
       <p>Podés pedir acceso, rectificación, actualización o supresión de tus datos escribiendo a <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>, conforme a la Ley 25.326 de Protección de Datos Personales. El titular de los datos personales tiene la facultad de ejercer el derecho de acceso a los mismos en forma gratuita a intervalos no inferiores a seis meses, salvo que se acredite un interés legítimo al efecto conforme lo establecido en el artículo 14, inciso 3 de la Ley 25.326.</p>

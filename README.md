@@ -24,7 +24,6 @@ npm run build    # genera la carpeta dist
 - Encabezado, pie, metadatos, canonical, Open Graph y datos estructurados: `src/layouts/Base.astro`
 - Seguridad, redirecciones e interruptor de lanzamiento: `netlify.toml`
 - Imagen que se ve al compartir un enlace: `public/img/og/compartir.png` (1200 x 630)
-- CUIT del responsable e inscripción en el registro de bases de datos: `src/data/sitio.ts`
 - Política de privacidad y términos de uso: `src/pages/privacidad.astro` y `src/pages/terminos.astro`
 
 ## Formulario de contacto

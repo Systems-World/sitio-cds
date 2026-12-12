@@ -1,6 +1,7 @@
 ---
 // src/pages/terminos.astro — Términos de uso y aviso legal del sitio (auditoría, punto L5)
-// Texto base preparado el 12/12/2026: requiere la revisión del abogado antes del lanzamiento.
+// Texto base preparado el 12/12/2026. Reemplazar por el texto definitivo de los abogados
+// (este comentario no se publica; todo lo que está fuera del bloque --- sí).
 import Base from '../layouts/Base.astro';
 import { SITIO } from '../data/sitio';
 ---
@@ -11,7 +12,7 @@ import { SITIO } from '../data/sitio';
       <p>Última actualización: 12 de diciembre de 2026.</p>
 
       <h2>Titular del sitio</h2>
-      <p>Este sitio pertenece a {SITIO.empresa}{SITIO.cuit && <>, CUIT {SITIO.cuit}</>}, con domicilio en {SITIO.direccion}, {SITIO.localidad}, {SITIO.pais}. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
+      <p>Este sitio pertenece a {SITIO.empresa}, con domicilio en {SITIO.direccion}, {SITIO.localidad}, {SITIO.pais}. Contacto: <a href={`mailto:${SITIO.email}`}>{SITIO.email}</a>.</p>
 
       <h2>Uso del sitio</h2>
       <p>Al navegar este sitio aceptás estos términos. El sitio informa sobre los productos y servicios de Clave de Soft y permite enviar consultas. Te comprometés a usarlo de buena fe, a no enviar información falsa o de terceros sin autorización y a no intentar afectar su funcionamiento o su seguridad.</p>

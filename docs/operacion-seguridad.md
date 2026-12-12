@@ -19,22 +19,16 @@ con acceso a las cuentas (GG). Surge de la auditoría externa del 12/12/2026
 5. **Netlify (tecnico@clavedesoft.com.ar):** User settings > Security > Two-factor
    authentication > activar con app autenticadora.
 
-### L1 a L5. Revisión del abogado
-Enviar al abogado los textos nuevos (están en el sitio de vista previa):
-- Casillas del formulario en `/contacto` (obligatoria de privacidad y opcional de comunicaciones).
-- `/privacidad` (actualizada el 12/12/2026).
-- `/terminos` (nueva).
+### Textos legales (abogados)
+Decisión de GG (12/12/2026): las casillas del formulario y los datos del responsable
+quedan con menciones genéricas; el texto definitivo lo completan los abogados.
+- `/privacidad` → `src/pages/privacidad.astro`
+- `/terminos` → `src/pages/terminos.astro`
+- Casilla del formulario → `src/pages/contacto.astro`
 
-Preguntas concretas para el abogado:
-- ¿Corresponde inscribir la base de contactos en el Registro Nacional de Bases de Datos (AAIP)?
-  Si se inscribe, cargar el número en `src/data/sitio.ts` (campo `inscripcionRNBD`).
-- ¿Alcanza el consentimiento expreso de la casilla para la transferencia a Netlify (EE.UU.)
-  o conviene además aceptar el acuerdo de tratamiento de datos (DPA) de Netlify?
-- ¿Está bien el plazo de conservación de 12 meses y la jurisdicción de los tribunales de CABA?
-
-### L2. Datos del responsable
-Cargar el CUIT de Systems World S.A. en `src/data/sitio.ts` (campo `cuit`). Mientras esté
-vacío, no se muestra en la política, en los términos ni en el pie.
+**Todo lo que esté en esas páginas se publica tal cual** (son páginas públicas). Pegar
+el texto definitivo completo, sin marcas del tipo "[COMPLETAR]". Los comentarios del
+bloque inicial entre `---` no se publican.
 
 ### Prueba del formulario en la vista previa (10 minutos)
 1. Enviar una consulta con un email real: debe llevar a `/gracias` y llegar el aviso a
@@ -60,8 +54,6 @@ No se automatizó a propósito: el borrado automático necesita una clave de acc
 el problema que resuelve.
 
 ### L3. Bajas de comunicaciones comerciales
-- Solo enviar información comercial a quien marcó la casilla opcional (campo
-  `acepto_comunicaciones = si` en el aviso).
 - Agregar al pie de cada email comercial:
   > Recibís este correo porque lo autorizaste en nuestro sitio web. Si no querés recibir
   > más información comercial, respondé este mensaje con la palabra BAJA. Conforme al

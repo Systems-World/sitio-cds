@@ -130,7 +130,6 @@ async function validar(datos) {
   if (limpiar(datos.get('acepto_privacidad')) !== 'si') {
     throw new ErrorDeCampo('acepto_privacidad', 'Para enviar la consulta tenés que aceptar la política de privacidad.');
   }
-  const aceptoComunicaciones = limpiar(datos.get('acepto_comunicaciones')) === 'si' ? 'si' : 'no';
 
   const verificacion = [
     'CUIT: dígito verificador correcto',
@@ -142,7 +141,7 @@ async function validar(datos) {
   return {
     nombre, empresa, cuit: formatearCuit(cuit), email, telefono, empleados, interes,
     sistema_actual: sistemaActual, mensaje,
-    acepto_privacidad: 'si', acepto_comunicaciones: aceptoComunicaciones, verificacion,
+    acepto_privacidad: 'si', verificacion,
   };
 }
 
