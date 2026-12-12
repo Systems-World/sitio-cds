@@ -1,4 +1,4 @@
-# netlify.toml — configuración de build y seguridad del sitio Clave de Soft (BETA)
+# netlify.toml — configuración de build, indexación y seguridad del sitio Clave de Soft
 
 [build]
   command = "npm run build"
@@ -7,7 +7,20 @@
 [build.environment]
   NODE_VERSION = "22"
 
-# Encabezados de seguridad para todo el sitio
+# ─────────────────────────────────────────────────────────────────────────────
+# INTERRUPTOR DE LANZAMIENTO (indexación en buscadores)
+#   "no" = el sitio de producción NO se indexa (estado BETA).
+#   "si" = el sitio de producción SÍ se indexa (lanzamiento).
+# Solo afecta al deploy de producción (cds-web.com.ar). Las vistas previas
+# (deploy previews) y las ramas de prueba quedan SIEMPRE sin indexar.
+# Ver src/data/indexacion.mjs.
+# ─────────────────────────────────────────────────────────────────────────────
+[context.production.environment]
+  SITIO_INDEXAR = "no"
+
+# Encabezados de seguridad para todo el sitio.
+# La marca "X-Robots-Tag: noindex" ya no va aquí: la agrega la compilación
+# (archivo _headers generado) solo cuando el deploy no debe indexarse.
 [[headers]]
   for = "/*"
   [headers.values]
@@ -17,8 +30,6 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=(), usb=(), interest-cohort=()"
     Cross-Origin-Opener-Policy = "same-origin"
-    # BETA: quitar esta línea al pasar a producción
-    X-Robots-Tag = "noindex, nofollow"
 
 # Archivos con hash en el nombre: caché larga
 [[headers]]
@@ -26,7 +37,17 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# Redirecciones desde las páginas del sitio Wix anterior: se completan al migrar el dominio
+# Dirección única: sin www. Si alguien entra por www.cds-web.com.ar, pasa a cds-web.com.ar
+[[redirects]]
+  from = "https://www.cds-web.com.ar/*"
+  to = "https://cds-web.com.ar/:splat"
+  status = 301
+  force = true
+
+# Las redirecciones de ".html" y barra final a la dirección única se generan solas
+# en la compilación (archivo _redirects), una por página.
+
+# Redirecciones desde las páginas del sitio Wix anterior: solo si se decide migrar
 # [[redirects]]
 #   from = "/ruta-vieja"
 #   to = "/ruta-nueva"
