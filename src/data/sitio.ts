@@ -1,6 +1,10 @@
 // src/data/sitio.ts — datos de contacto y empresa usados en todo el sitio
 export const SITIO = {
   empresa: 'Systems World S.A.',
+  // Datos legales del responsable (política de privacidad, términos y pie).
+  // Mientras estén vacíos no se muestran. COMPLETAR antes del lanzamiento.
+  cuit: '',                 // CUIT de Systems World S.A., formato XX-XXXXXXXX-X
+  inscripcionRNBD: '',      // N.º de inscripción de la base en el Registro Nacional de Bases de Datos (AAIP), si corresponde
   marca: 'Clave de Soft',
   direccion: 'J. Salguero 2731',
   localidad: 'C1425DEL, Ciudad de Buenos Aires',

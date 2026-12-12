@@ -20,6 +20,22 @@ npm run build    # genera la carpeta dist
 - Encabezado, pie, metadatos, canonical, Open Graph y datos estructurados: `src/layouts/Base.astro`
 - Seguridad, redirecciones e interruptor de lanzamiento: `netlify.toml`
 - Imagen que se ve al compartir un enlace: `public/img/og/compartir.png` (1200 x 630)
+- CUIT del responsable e inscripción en el registro de bases de datos: `src/data/sitio.ts`
+- Política de privacidad y términos de uso: `src/pages/privacidad.astro` y `src/pages/terminos.astro`
+
+## Formulario de contacto
+- El formulario de `/contacto` envía a `/api/contacto` (`netlify/functions/contacto.mjs`),
+  que valida en el servidor (CUIT, email con dominio que recibe correo, listas, largos,
+  campo trampa) y recién entonces entrega la consulta a Netlify Forms.
+- Opciones de las listas y largos máximos: `src/data/formulario.mjs` (los usan el
+  formulario y el servidor). Si se agrega un campo, sumarlo también en
+  `public/formularios/contacto.html` (declaración para Netlify Forms).
+- La compilación local (`npm run dev`) no ejecuta la función: el envío se prueba en la
+  vista previa de Netlify.
+
+## Seguridad y tareas operativas
+Ver `docs/operacion-seguridad.md`: accesos, borrado periódico de consultas, bajas de
+comunicaciones, correo del dominio (SPF/DMARC), HSTS preload y revisión legal.
 
 ## Indexación en buscadores
 - Regla en `src/data/indexacion.mjs`: solo se indexa el deploy de producción
