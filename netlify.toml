@@ -29,8 +29,8 @@
 #   (ver docs/operacion-seguridad.md, "Reemplazo del sitio Wix").
 # ─────────────────────────────────────────────────────────────────────────────
 [context.production.environment]
-  SITIO_INDEXAR = "no"
-  SITIO_DOMINIO_DEFINITIVO = "no"
+  SITIO_INDEXAR = "si"
+  SITIO_DOMINIO_DEFINITIVO = "si"
 
 # Encabezados de seguridad para todo el sitio.
 # La marca "X-Robots-Tag: noindex" ya no va aquí: la agrega la compilación
