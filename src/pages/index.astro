@@ -35,11 +35,11 @@ const logoCliente = (archivo: string) => {
     <div class="contenedor hero-cuerpo">
       <div class="hero-texto">
         <span class="insignia">Nuevo · CDS Web, Plataforma CDS en la web</span>
-        <h1>La gestión de tu negocio, con el sistema de siempre,<br /><span>ahora también en la web.</span></h1>
-        <p class="hero-bajada">Consultá la información de todas tus empresas desde cualquier navegador y sumá tus desarrollos a medida, sin tocar tu instalación de Clave de Soft.</p>
+        <h1>El ERP argentino para administrar toda tu empresa,<br /><span>ahora también en la web.</span></h1>
+        <p class="hero-bajada">Contabilidad, tesorería, compras, ventas, stock y sueldos en un solo sistema, con más de 30 años en el mercado. Con CDS Web consultás tus tableros e informes desde cualquier navegador.</p>
         <div class="acciones">
-          <a class="btn btn-amarillo" href="/contacto?interes=cds-web">Coordinar una demo</a>
-          <a class="btn btn-borde-claro" href="/cds-web">Conocé CDS Web</a>
+          <a class="btn btn-amarillo" href="/contacto" data-medir="demo-portada">Coordinar una demo</a>
+          <a class="btn btn-borde-claro" href="#soluciones">Ver soluciones</a>
         </div>
       </div>
       <div class="hero-visual">
@@ -56,6 +56,16 @@ const logoCliente = (archivo: string) => {
       {CIFRAS.map((c) => <div><div class="cifra-valor">{c.valor}</div><div class="cifra-texto">{c.texto}</div></div>)}
     </div>
   </div>
+
+  <section id="soluciones" class="contenedor seccion u-pb-64">
+    <h2 class="titulo-seccion u-fs-44 u-mb-36">Soluciones</h2>
+    <div class="grilla u-min-260">
+      <a class="tarjeta tarjeta-erp" href="/cds-erp"><span class="logo-erp"><Image src={logoClaveDeSoftErp} alt="Clave de Soft" width={188} height={46} densities={[1, 2]} format="webp" quality={90} /></span><h3 class="u-fs-26">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
+      <a class="tarjeta tarjeta-web" href="/cds-web"><span class="tarjeta-cab"><Image class="u-br-16" src={logoCds} alt="" width={64} height={64} densities={[1, 2]} format="webp" quality={90} /><span class="u-font-family-font-titulo u-font-weight-800 u-color-amarillo">Nuevo</span></span><h3 class="u-fs-26">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
+      <a class="tarjeta" href="/nomina-sap-b1"><span class="u-font-family-font-titulo u-font-weight-800 u-color-azul">SAP Business One</span><h3 class="u-fs-26">Nómina para SAP B1</h3><p>Sueldos según la ley argentina, integrados a la contabilidad de SAP B1. Primera liquidación en 2 o 3 semanas.</p><span class="mas">Ver Nómina →</span></a>
+      <a class="tarjeta" href="#a-medida"><span class="u-font-family-font-titulo u-font-weight-800 u-color-azul">A medida</span><h3 class="u-fs-26">Desarrollos a medida</h3><p>Módulos por industria e interfaces con bancos y ARCA, integrados a CDS Web.</p><span class="mas">Ver cómo se integran →</span></a>
+    </div>
+  </section>
 
   <section id="cds-web" class="contenedor seccion u-pb-40">
     <div class="cabeza-seccion">
@@ -138,22 +148,21 @@ const logoCliente = (archivo: string) => {
             <circle class="pul-web" r="5"><animateMotion dur="2s" begin="-1s" repeatCount="indefinite"><mpath href="#f-a3"></mpath></animateMotion></circle>
           </g>
         </svg>
+        <div class="hub-movil" aria-hidden="true">
+          <div class="hm-apps"><strong>Tus desarrollos</strong>Apps de terceros y sitios externos</div>
+          <span class="hm-nexo">↓ un solo ingreso</span>
+          <div class="hm-web"><strong>CDS Web</strong>Plataforma de aplicaciones, con base propia de usuarios, permisos y auditoría</div>
+          <span class="hm-nexo">↓ solo lectura</span>
+          <div class="hm-db"><strong>Base de datos del negocio</strong>SQL Server de cada empresa. Los datos no se duplican.</div>
+          <span class="hm-nexo">↑ lee y escribe</span>
+          <div class="hm-erp"><strong>CDS ERP</strong>Gestión integral, también vinculada con tus desarrollos</div>
+        </div>
       </div>
     </div>
     <div class="grilla u-min-260 u-mt-20">
       <div class="tarjeta tarjeta-oscura u-br-r u-background-bloque"><span class="etiqueta">Actualización permanente</span><h3 class="u-fs-20">Normativa al día, más rápido</h3><p>Cambios legales e impositivos: ARCA, sueldos y facturación llegan antes al sistema.</p></div>
       <div class="tarjeta tarjeta-oscura u-br-r u-background-bloque"><span class="etiqueta">Ingeniería con IA</span><h3 class="u-fs-20">Desarrollos a medida más ágiles</h3><p>Adaptaciones e interfaces para tu empresa en plazos más cortos.</p></div>
       <div class="tarjeta tarjeta-oscura u-br-r u-background-bloque"><span class="etiqueta">Potenciado con IA</span><h3 class="u-fs-20">Más control de calidad</h3><p>Más pruebas sobre cada versión antes de que llegue a tu empresa.</p></div>
-    </div>
-  </section>
-
-  <section id="soluciones" class="contenedor seccion u-pb-64">
-    <h2 class="titulo-seccion u-fs-44 u-mb-36">Soluciones</h2>
-    <div class="grilla u-min-260">
-      <a class="tarjeta tarjeta-erp" href="/cds-erp"><span class="logo-erp"><Image src={logoClaveDeSoftErp} alt="Clave de Soft" width={188} height={46} densities={[1, 2]} format="webp" quality={90} /></span><h3 class="u-fs-26">CDS ERP</h3><p>Contabilidad, tesorería, compras, ventas, stock y sueldos sobre Microsoft SQL Server.</p><span class="mas">Conocer el ERP →</span></a>
-      <a class="tarjeta tarjeta-web" href="/cds-web"><span class="tarjeta-cab"><Image class="u-br-16" src={logoCds} alt="" width={64} height={64} densities={[1, 2]} format="webp" quality={90} /><span class="u-font-family-font-titulo u-font-weight-800 u-color-amarillo">Nuevo</span></span><h3 class="u-fs-26">CDS Web</h3><p>Tu ERP en la web: tableros, informes de cuenta corriente y tus desarrollos a medida en un solo lugar.</p><span class="mas">Conocer CDS Web →</span></a>
-      <a class="tarjeta" href="/nomina-sap-b1"><span class="u-font-family-font-titulo u-font-weight-800 u-color-azul">SAP Business One</span><h3 class="u-fs-26">Nómina para SAP B1</h3><p>Sueldos según la ley argentina, integrados a la contabilidad de SAP B1. Primera liquidación en 2 o 3 semanas.</p><span class="mas">Ver Nómina →</span></a>
-      <a class="tarjeta" href="#a-medida"><span class="u-font-family-font-titulo u-font-weight-800 u-color-azul">A medida</span><h3 class="u-fs-26">Desarrollos a medida</h3><p>Módulos por industria e interfaces con bancos y ARCA, integrados a CDS Web.</p><span class="mas">Ver cómo se integran →</span></a>
     </div>
   </section>
 
@@ -205,7 +214,7 @@ const logoCliente = (archivo: string) => {
     <div class="cta-final">
       <div class="u-mw-640"><h2>Mirá tu empresa en la web</h2><p>Agendamos una demostración por videollamada (Google Meet), adaptada a los procesos de tu empresa. Escribinos para coordinar día y horario.</p></div>
       <div class="acciones">
-        <a class="btn btn-noche" href="/contacto">Coordinar una demo</a>
+        <a class="btn btn-noche" href="/contacto" data-medir="demo-cierre-inicio">Coordinar una demo</a>
         <a class="btn btn-borde-oscuro" href={SITIO.whatsappHref} rel="noopener" target="_blank">Hablemos por WhatsApp</a>
       </div>
     </div>

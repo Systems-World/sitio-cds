@@ -28,13 +28,21 @@ npm run build    # genera la carpeta dist
 
 ## Formulario de contacto
 - El formulario de `/contacto` envía a `/api/contacto` (`netlify/functions/contacto.mjs`),
-  que valida en el servidor (CUIT, email con dominio que recibe correo, listas, largos,
+  que valida en el servidor (CUIT si se informa, email con dominio que recibe correo, listas, largos,
   campo trampa) y recién entonces entrega la consulta a Netlify Forms.
 - Opciones de las listas y largos máximos: `src/data/formulario.mjs` (los usan el
   formulario y el servidor). Si se agrega un campo, sumarlo también en
   `public/formularios/contacto.html` (declaración para Netlify Forms).
 - La compilación local (`npm run dev`) no ejecuta la función: el envío se prueba en la
   vista previa de Netlify.
+
+## Medición de clics (sin cookies)
+- Cuenta clics en los botones de demo y WhatsApp, y consultas enviadas. Guarda solo totales por día.
+- Lista de acciones: `src/data/medicion.mjs`. Para medir un botón nuevo, sumarlo ahí y poner
+  `data-medir="accion"` en el enlace.
+- Recepción e informe: `netlify/functions/medicion.mjs`. Almacenamiento: Netlify Blobs
+  (`netlify/lib/contador.mjs`); las vistas previas cuentan aparte de producción.
+- Cómo ver el informe: `docs/operacion-seguridad.md`, "Medición de clics".
 
 ## Seguridad y tareas operativas
 Ver `docs/operacion-seguridad.md`: accesos, borrado periódico de consultas, bajas de

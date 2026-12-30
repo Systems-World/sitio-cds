@@ -134,6 +134,17 @@ No se automatizó a propósito: el borrado automático necesita una clave de acc
 (token) de Netlify con permisos sobre toda la cuenta, que sería un riesgo mayor que
 el problema que resuelve.
 
+### Medición de clics (alta única de 5 minutos, después mensual)
+1. Netlify > proyecto clavedesoft > Project configuration > Environment variables > Add a variable.
+   Nombre: `MEDICION_CLAVE`. Valor: una contraseña nueva de 12 caracteres o más, sin acentos.
+   Marcarla como secreta y no reutilizar otra. No compartirla por chat ni email.
+2. Volver a publicar el sitio (Deploys > Trigger deploy) para que la tome.
+3. Abrir https://www.clavedesoft.com.ar/api/medicion. Usuario: cualquiera. Contraseña: la del paso 1.
+4. El informe muestra los últimos 7 y 30 días. Sin la variable, los clics se cuentan igual
+   pero el informe no se puede abrir.
+
+Son conteos orientativos: una persona que hace dos clics suma dos.
+
 ### L3. Bajas de comunicaciones comerciales
 - Agregar al pie de cada email comercial:
   > Recibís este correo porque lo autorizaste en nuestro sitio web. Si no querés recibir
