@@ -6,13 +6,18 @@ con acceso a las cuentas (GG). Surge de la auditoría externa del 12/12/2026
 
 ## Lanzamiento: orden exacto
 
+> **Estado al 30/12/2026:** sitio lanzado el 16/12/2026 en www.clavedesoft.com.ar (pasos 2 y 4 a 6
+> para clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar). En Search Console ya están la
+> propiedad `clavedesoft.com.ar` y el sitemap. Falta pasar `clavedesoft.com`, que sigue en Wix, y
+> hacer después el cambio de dirección en Google. Lo que sigue se conserva como guía.
+
 | Paso | Quién | Qué | Resultado |
 |---|---|---|---|
 | 1 | GG | Probar el formulario en la vista previa del PR 2 (ver "Prueba del formulario"). | Consulta verificada, no Spam. |
 | 2 | GG | Mergear el PR 1 y después el PR 2. | BETA nueva en cds-web.com.ar, oculta para Google. Wix sin cambios. |
 | 3 | GG | Verificación en dos pasos en GitHub y Netlify (S1). | Cuentas protegidas antes de abrir el sitio al público. |
 | 4 | GG | Netlify: agregar los dominios y cambiar su DNS (ver "Reemplazo del sitio Wix", pasos 1 a 4). Esperar el certificado HTTPS. | www.clavedesoft.com.ar ya muestra el sitio nuevo. |
-| 5 | Claude | Con el DNS listo, abrir el PR de lanzamiento: `SITIO_DOMINIO_DEFINITIVO = "si"` y `SITIO_INDEXAR = "si"`. | — |
+| 5 | Desarrollo | Con el DNS listo, abrir el PR de lanzamiento: `SITIO_DOMINIO_DEFINITIVO = "si"` y `SITIO_INDEXAR = "si"`. | — |
 | 6 | GG | Mergear el PR de lanzamiento y probar las redirecciones (paso 6 de "Reemplazo del sitio Wix"). | Todos los dominios llevan a www.clavedesoft.com.ar; Google puede indexar. |
 | 7 | GG | Google Search Console (ver abajo). | Google conoce el sitio nuevo y la mudanza. |
 | 8 | GG | Una semana después, dar de baja el plan de Wix (sin cancelar dominios registrados ahí: transferirlos antes). | — |
@@ -83,9 +88,8 @@ Dirección principal elegida: **https://www.clavedesoft.com.ar**.
 - Las 15 páginas viejas de Wix redirigen a su equivalente nuevo (`netlify.toml`),
   así no se pierde el posicionamiento ni quedan enlaces rotos.
 
-**Interruptor de dominio** (`netlify.toml`, `SITIO_DOMINIO_DEFINITIVO`): mientras esté en
-`"no"`, el sitio sigue en cds-web.com.ar y no redirige a ningún otro dominio. Así se puede
-publicar la BETA sin riesgo aunque clavedesoft.com.ar todavía muestre el sitio de Wix.
+**Interruptor de dominio** (`netlify.toml`, `SITIO_DOMINIO_DEFINITIVO`): está en `"si"` desde el
+16/12/2026. En `"no"`, el sitio vuelve a cds-web.com.ar y no redirige a ningún otro dominio.
 
 **Qué hace GG, en este orden, el día del cambio**
 1. **Antes de tocar nada:** en el panel DNS actual de cada dominio, sacar una captura de
@@ -99,7 +103,7 @@ publicar la BETA sin riesgo aunque clavedesoft.com.ar todavía muestre el sitio 
    como están):
    - Dominio sin www (raíz): registro `A` → `75.2.60.5` (balanceador de Netlify), o
      `ALIAS/ANAME` → `apex-loadbalancer.netlify.com` si el proveedor lo permite.
-   - `www`: registro `CNAME` → `cds-web-beta.netlify.app`.
+   - `www`: registro `CNAME` → `clavedesoft.netlify.app`.
    - Borrar los registros `A`/`CNAME` viejos que apuntan a Wix (solo los del sitio web).
    - Si el dominio usa los servidores de nombres de Wix, primero hay que recrear
      **todos** los registros (incluido el correo) en el nuevo DNS y recién después
@@ -144,7 +148,8 @@ el problema que resuelve.
 
 ### S5. Dependencias (mensual)
 Dependabot abre un pull request por mes con las actualizaciones agrupadas. Revisar la
-vista previa de Netlify de ese PR y, si el sitio se ve bien, aprobar el merge.
+vista previa de Netlify de ese PR y el resultado de las pruebas automáticas (ver README). Si el
+sitio se ve bien y las pruebas pasan, aprobar el merge.
 
 ## Al lanzar
 
