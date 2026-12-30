@@ -21,6 +21,10 @@ npm run build    # genera la carpeta dist
   solo para los datos estructurados de Google (dirección fija).
 - Textos de cada página, título y descripción para buscadores: `src/pages/*.astro` (atributos `titulo` y `descripcion` de `<Base>`)
 - Colores y estilos: `src/styles/global.css`
+- Animaciones e interacción (mapa de módulos, visor de capturas, cifras): `public/js/movimiento.js` y la
+  sección "Movimiento e interacción" de `global.css`
+- Mapa de módulos y sus vínculos: `src/components/MapaModulos.astro`
+- Capturas de CDS Web: `src/assets/capturas/` (solo datos de prueba: el repositorio es público)
 - Encabezado, pie, metadatos, canonical, Open Graph y datos estructurados: `src/layouts/Base.astro`
 - Seguridad, redirecciones e interruptor de lanzamiento: `netlify.toml`
 - Imagen que se ve al compartir un enlace: `public/img/og/compartir.png` (1200 x 630)
@@ -49,6 +53,15 @@ npm run pruebas:informe  # abre el informe
 - Los casos están en `pruebas/*.spec.mjs`. Usan datos ficticios y no envían consultas reales.
   El repositorio es público: nunca poner contraseñas ni datos de clientes en las pruebas.
 
+- Si GitHub Actions no las ejecuta, correrlas en la PC antes del merge.
+
+## Animaciones
+- Código propio, sin bibliotecas. La política de seguridad (CSP) no permite estilos ni scripts
+  dentro del HTML: los estilos van en `global.css` y los scripts en `public/js/`.
+- Sin JavaScript la página se ve completa. Con "reducir movimiento" activado en el equipo no hay
+  animaciones. Los esquemas tienen un botón para pausarlos y se detienen fuera de pantalla.
+- El fundido entre páginas depende del navegador; el que no lo admite cambia de página como siempre.
+
 ## Seguridad y tareas operativas
 Ver `docs/operacion-seguridad.md`: accesos, borrado periódico de consultas, bajas de
 comunicaciones, correo del dominio (SPF/DMARC), HSTS preload y revisión legal.
@@ -65,12 +78,10 @@ comunicaciones, correo del dominio (SPF/DMARC), HSTS preload y revisión legal.
   clavedesoft.com, clavedesoft.com.ar, systemsworld.com.ar y cds-web.com.ar (con y sin www) redirigen ahí.
   Las variantes redirigen con 301 (reglas generadas en `astro.config.mjs`).
 
-## Día del lanzamiento
-Ver el paso a paso en `docs/operacion-seguridad.md` ("Reemplazo del sitio Wix"). Resumen:
-1. Agregar los dominios en Netlify y apuntar su DNS (sin tocar el correo).
-2. Con el DNS ya en Netlify, en `netlify.toml` poner `SITIO_DOMINIO_DEFINITIVO = "si"` y
-   `SITIO_INDEXAR = "si"`, y publicar (merge a `main`).
-3. Alta en Google Search Console, cambio de dirección y envío del sitemap.
-
-## Pendientes fuera del código
-- Si se decide migrar desde Wix: cargar redirecciones 301 desde las URLs del sitio anterior en `netlify.toml`.
+## Estado
+- Sitio lanzado el 16/12/2026 en https://www.clavedesoft.com.ar, con los dos interruptores de
+  `netlify.toml` en "si". Cada merge a `main` se publica solo.
+- 30/12/2026 (PR 4): portada para prospectos, capturas de CDS Web, formulario más corto,
+  animaciones y pruebas automáticas.
+- Pendiente fuera del código: redirigir clavedesoft.com, todavía en Wix. Ver "Reemplazo del
+  sitio Wix" en `docs/operacion-seguridad.md`.
