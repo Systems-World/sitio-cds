@@ -36,6 +36,19 @@ npm run build    # genera la carpeta dist
 - La compilación local (`npm run dev`) no ejecuta la función: el envío se prueba en la
   vista previa de Netlify.
 
+## Pruebas automáticas (solo desarrollo)
+Playwright (Microsoft) abre el sitio en Chromium, Firefox y WebKit (el motor de Safari) y controla
+páginas, enlaces, menú, formulario y animaciones. No forma parte de lo que se publica en `dist`.
+- En cada pull request corren solas en GitHub Actions (`.github/workflows/pruebas.yml`).
+- En tu PC (Windows), la primera vez: `npm install` y `npx playwright install`. Después:
+```
+npm run build
+npm run pruebas          # todas; una sola: npx playwright test --project=firefox
+npm run pruebas:informe  # abre el informe
+```
+- Los casos están en `pruebas/*.spec.mjs`. Usan datos ficticios y no envían consultas reales.
+  El repositorio es público: nunca poner contraseñas ni datos de clientes en las pruebas.
+
 ## Seguridad y tareas operativas
 Ver `docs/operacion-seguridad.md`: accesos, borrado periódico de consultas, bajas de
 comunicaciones, correo del dominio (SPF/DMARC), HSTS preload y revisión legal.
