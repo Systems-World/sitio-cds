@@ -15,7 +15,8 @@
         obs.unobserve(e.target);
         accion(e.target);
       });
-    }, { threshold: 0.12 });
+      // El margen superior incluye lo que quedó arriba: si se baja de golpe, nada queda sin mostrarse
+    }, { threshold: 0.12, rootMargin: '100000px 0px 0px 0px' });
     elementos.forEach(function (el) { obs.observe(el); });
   }
 

@@ -30,7 +30,10 @@ test('la animación del mapa se pausa, se reanuda y se detiene fuera de pantalla
   const svg = page.locator('.mapa svg[data-esquema]');
   const detenida = () => svg.evaluate((s) => s.animationsPaused());
   const boton = page.locator('.mapa .boton-pausa');
+  // Con el mapa quieto y a la vista: si el clic desplazara la página, el mapa saldría de pantalla y se detendría
   await boton.scrollIntoViewIfNeeded();
+  await expect(page.locator('.mapa')).not.toHaveClass(/aparece/);
+  await boton.evaluate((b) => b.scrollIntoView({ block: 'end', behavior: 'instant' }));
   await expect.poll(detenida).toBe(false);
   await boton.click();
   await expect(boton).toHaveText('Reanudar animación');
