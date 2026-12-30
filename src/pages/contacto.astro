@@ -24,19 +24,19 @@ import { INTERESES, EMPLEADOS, LARGOS } from '../data/formulario.mjs';
         <label class="campo">Empresa *
           <input name="empresa" id="campo-empresa" type="text" required maxlength={LARGOS.empresa} autocomplete="organization" />
         </label>
-        <label class="campo">CUIT de la empresa *
-          <input id="cuit" name="cuit" type="text" required inputmode="numeric" maxlength="13" placeholder="XX-XXXXXXXX-X" pattern="[0-9]{2}-?[0-9]{8}-?[0-9]" aria-describedby="cuit-ayuda" />
-          <span id="cuit-ayuda" class="ayuda">Lo pedimos para priorizar las consultas de empresas y preparar la demo.</span>
+        <label class="campo">CUIT de la empresa (opcional)
+          <input id="cuit" name="cuit" type="text" inputmode="numeric" maxlength="13" placeholder="XX-XXXXXXXX-X" pattern="[0-9]{2}-?[0-9]{8}-?[0-9]" aria-describedby="cuit-ayuda" />
+          <span id="cuit-ayuda" class="ayuda">Si lo completás, podemos preparar mejor la demo.</span>
         </label>
         <label class="campo">Email *
           <input name="email" id="campo-email" type="email" required maxlength={LARGOS.email} aria-describedby="email-ayuda" autocomplete="email" />
           <span id="email-ayuda" class="ayuda">Verificamos que el dominio del email exista y reciba correo.</span>
         </label>
-        <label class="campo">Teléfono
+        <label class="campo">Teléfono (opcional)
           <input name="telefono" id="campo-telefono" type="tel" maxlength={LARGOS.telefono} autocomplete="tel" />
         </label>
-        <label class="campo">Cantidad de empleados *
-          <select name="empleados" id="campo-empleados" required>
+        <label class="campo">Cantidad de empleados (opcional)
+          <select name="empleados" id="campo-empleados">
             <option value="">Elegí una opción</option>
             {EMPLEADOS.map((e) => <option>{e}</option>)}
           </select>
@@ -47,10 +47,10 @@ import { INTERESES, EMPLEADOS, LARGOS } from '../data/formulario.mjs';
             {INTERESES.map((i) => <option>{i}</option>)}
           </select>
         </label>
-        <label class="campo">Sistema de gestión que usan hoy
+        <label class="campo">Sistema de gestión que usan hoy (opcional)
           <input name="sistema_actual" id="campo-sistema_actual" type="text" maxlength={LARGOS.sistema_actual} placeholder="Ej.: Clave de Soft, otro ERP, planillas" />
         </label>
-        <label class="campo campo-completo">Mensaje
+        <label class="campo campo-completo">Mensaje (opcional)
           <textarea name="mensaje" id="campo-mensaje" rows="5" maxlength={LARGOS.mensaje}></textarea>
         </label>
         <label class="acepto">

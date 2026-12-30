@@ -97,8 +97,9 @@ async function validar(datos) {
   const empresa = largoMaximo('empresa', obligatorio(datos, 'empresa', 'Empresa'), 'Empresa');
   if (empresa.length < 2) throw new ErrorDeCampo('empresa', 'Escribí el nombre de la empresa.');
 
-  const cuit = obligatorio(datos, 'cuit', 'CUIT');
-  if (!cuitValido(cuit)) throw new ErrorDeCampo('cuit', 'El CUIT no es válido. Revisá los 11 números.');
+  // Opcional desde el 30/12/2026: si viene, tiene que ser válido
+  const cuit = limpiar(datos.get('cuit'));
+  if (cuit && !cuitValido(cuit)) throw new ErrorDeCampo('cuit', 'El CUIT no es válido. Revisá los 11 números.');
 
   const email = obligatorio(datos, 'email', 'Email');
   if (!emailConFormatoValido(email)) {
@@ -118,8 +119,9 @@ async function validar(datos) {
     throw new ErrorDeCampo('telefono', 'El teléfono solo puede tener números, espacios y los signos + - ( ).');
   }
 
-  const empleados = obligatorio(datos, 'empleados', 'Cantidad de empleados');
-  if (!EMPLEADOS.includes(empleados)) throw new ErrorDeCampo('empleados', 'Elegí la cantidad de empleados de la lista.');
+  // Opcional desde el 30/12/2026: si viene, tiene que ser una opción de la lista
+  const empleados = limpiar(datos.get('empleados'));
+  if (empleados && !EMPLEADOS.includes(empleados)) throw new ErrorDeCampo('empleados', 'Elegí la cantidad de empleados de la lista.');
 
   const interes = obligatorio(datos, 'interes', 'Me interesa');
   if (!INTERESES.includes(interes)) throw new ErrorDeCampo('interes', 'Elegí una opción de la lista "Me interesa".');
@@ -132,14 +134,14 @@ async function validar(datos) {
   }
 
   const verificacion = [
-    'CUIT: dígito verificador correcto',
+    cuit ? 'CUIT: dígito verificador correcto' : 'CUIT: no informado',
     recibeCorreo === 'si'
       ? 'Email: el dominio existe y recibe correo'
       : 'Email: formato correcto; el dominio no se pudo verificar (DNS sin respuesta)',
   ].join(' | ');
 
   return {
-    nombre, empresa, cuit: formatearCuit(cuit), email, telefono, empleados, interes,
+    nombre, empresa, cuit: cuit ? formatearCuit(cuit) : '', email, telefono, empleados, interes,
     sistema_actual: sistemaActual, mensaje,
     acepto_privacidad: 'si', verificacion,
   };

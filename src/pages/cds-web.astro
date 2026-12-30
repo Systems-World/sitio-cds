@@ -2,13 +2,23 @@
 // src/pages/cds-web.astro — página de producto de la plataforma web CDS Web
 import Base from '../layouts/Base.astro';
 import HeroCircuito from '../components/HeroCircuito.astro';
+import { Image } from 'astro:assets';
 import { SITIO } from '../data/sitio';
+import capturaVentas from '../assets/capturas/ventas.png';
+import capturaCobranzas from '../assets/capturas/cobranzas.png';
+import capturaCuentas from '../assets/capturas/cuentas-corrientes.png';
+
+const capturas = [
+  { img: capturaVentas, t: 'Ventas', alt: 'Tablero de Ventas: ventas del período, comprobantes, ticket promedio, clientes activos y evolución mensual' },
+  { img: capturaCobranzas, t: 'Cobranzas', alt: 'Tablero de Cobranzas: cobrado en el período, retenciones e impuestos y evolución mensual de lo cobrado' },
+  { img: capturaCuentas, t: 'Cuentas corrientes', alt: 'Tablero de Cuentas corrientes: saldo, deuda vencida, antigüedad y origen de la deuda, y evolución del saldo' },
+];
 
 const tableros = [
   { t: 'Sueldos', q: '¿Cuánto cuesta la nómina y cómo cambió?', d: 'Evolución del costo laboral a 12 meses, composición de la masa salarial, costo por centro de costo, altas y bajas.' },
   { t: 'Ventas y Cobranzas', q: '¿Cuánto vendimos, cuánto cobramos y quién nos debe?', d: 'Ventas contra el año anterior, venta real separada de fletes y anticipos, clientes nuevos y perdidos, días de pago.' },
   { t: 'Proveedores', q: '¿Cuánto debemos, a quién y qué vence?', d: 'Posición de deuda, pagos de los próximos 7 y 30 días, ranking de proveedores.' },
-  { t: 'Tesorería', q: '¿Cuánta plata líquida hay y qué entra o sale?', d: 'Saldo consolidado por cuenta, cheques en cartera, flujo de fondos proyectado a 45 días.' },
+  { t: 'Tesorería', q: '¿Cuánto dinero líquido hay y qué entra o sale?', d: 'Saldo consolidado por cuenta, cheques en cartera, flujo de fondos proyectado a 45 días.' },
   { t: 'Stock', q: '¿Qué hay, dónde y qué se mueve?', d: 'Stock por depósito, quiebres y los productos que explican el 80 % de las salidas.' },
 ];
 const bloques = [
@@ -54,7 +64,14 @@ const bloques = [
     <h2 class="titulo-seccion u-fs-44 u-mb-12">Tableros gerenciales</h2>
     <p class="bajada u-mw-720 u-mb-32">Cinco tableros responden en segundos lo que antes requería pedir un listado, esperarlo y armarlo en Excel. Con períodos listos (mes, año, últimos 12 meses) y exportación a Excel con acentos y coma decimal.</p>
     <div class="grilla u-min-220">
-      {tableros.map((x) => <div class="tarjeta eleva u-br-r u-p-28"><span class="u-font-family-font-titulo u-font-weight-800 u-fs-14 u-color-web u-letter-spacing-_06em u-text-transform-uppercase">{x.t}</span><h3 class="u-fs-21">{x.q}</h3><p class="u-fs-15">{x.d}</p></div>)}
+      {tableros.map((x) => <div class="tarjeta u-br-r u-p-28"><span class="u-font-family-font-titulo u-font-weight-800 u-fs-14 u-color-web u-letter-spacing-_06em u-text-transform-uppercase">{x.t}</span><h3 class="u-fs-21">{x.q}</h3><p class="u-fs-15">{x.d}</p></div>)}
+    </div>
+  </section>
+
+  <section class="contenedor u-p-48-24">
+    <h2 class="titulo-seccion u-fs-44 u-mb-32">Así se ve CDS Web</h2>
+    <div class="grilla u-min-340" data-visor="Tableros de CDS Web">
+      {capturas.map((c) => <div data-panel={c.t}><figure class="captura"><a href={c.img.src} target="_blank" rel="noopener" title="Ver en tamaño completo"><Image src={c.img} alt={c.alt} widths={[640, 960, 1280, 1578]} sizes="(max-width: 1240px) 92vw, 1190px" format="webp" quality={85} /></a><figcaption>{c.t}<span>Abrí la imagen para verla en tamaño completo</span></figcaption></figure></div>)}
     </div>
   </section>
 
@@ -67,7 +84,10 @@ const bloques = [
   <section class="contenedor u-p-48-24-96">
     <div class="cta-final cta-web">
       <div class="u-mw-680"><span class="u-fs-13 u-font-weight-800 u-letter-spacing-_1em u-color-amarillo">VALOR AGREGADO</span><h2 class="u-mt-8">Tus desarrollos a medida, en el mismo menú</h2><p>Con el mismo ingreso, los mismos permisos y la misma auditoría. Desarrollamos con IA como herramienta: llegan antes y con más controles de calidad.</p></div>
-      <a class="btn btn-noche" href="/#a-medida">Ver cómo se integran</a>
+      <div class="acciones">
+        <a class="btn btn-noche" href="/contacto?interes=cds-web">Coordinar una demo</a>
+        <a class="btn btn-borde-oscuro" href="/#a-medida">Ver cómo se integran</a>
+      </div>
     </div>
   </section>
 </Base>

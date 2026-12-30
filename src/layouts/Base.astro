@@ -35,13 +35,12 @@ const imagenCompartir = new URL('/img/og/compartir.png', Astro.site).href;
 const interesPorPagina: Record<string, string> = { 'cds-web': 'cds-web', 'cds-erp': 'cds-erp', 'nomina': 'nomina' };
 const hrefContacto = interesPorPagina[actual] ? `/contacto?interes=${interesPorPagina[actual]}` : '/contacto';
 const menu = [
-  { href: '/#soluciones', texto: 'Soluciones', id: '' },
-  { href: '/#mapa-erp', texto: 'Módulos', id: '' },
+  { href: '/cds-erp', texto: 'CDS ERP', id: 'cds-erp' },
   { href: '/cds-web', texto: 'CDS Web', id: 'cds-web' },
+  { href: '/nomina-sap-b1', texto: 'Nómina SAP B1', id: 'nomina' },
   { href: '/#a-medida', texto: 'A medida', id: '' },
   { href: '/#servicios', texto: 'Servicios', id: '' },
   { href: '/#clientes', texto: 'Clientes', id: '' },
-  { href: '/#novedades', texto: 'Novedades', id: '' },
 ];
 const orgJsonLd = JSON.stringify({
   '@context': 'https://schema.org',
@@ -143,6 +142,7 @@ const orgJsonLd = JSON.stringify({
     <a class="atajo atajo-contacto" href={hrefContacto}>Contacto</a>
   </nav>
   <script is:inline src="/js/nav.js" defer></script>
+  <script is:inline src="/js/movimiento.js" defer></script>
 
   <footer class="pie">
     <div class="contenedor">
