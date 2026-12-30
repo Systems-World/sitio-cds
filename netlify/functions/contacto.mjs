@@ -20,7 +20,6 @@ import {
   INTERESES, EMPLEADOS, LARGOS, DOMINIOS_DESCARTABLES,
   cuitValido, formatearCuit, emailConFormatoValido, dominioDeEmail,
 } from '../../src/data/formulario.mjs';
-import { sumar } from '../lib/contador.mjs';
 
 export const config = { path: '/api/contacto' };
 
@@ -177,7 +176,7 @@ function responderError(req, estado, mensaje, campo = '') {
 
 // ── Función principal ────────────────────────────────────────────────────────
 
-export default async (req, context) => {
+export default async (req) => {
   if (req.method !== 'POST') {
     return new Response('Método no permitido', { status: 405, headers: { Allow: 'POST' } });
   }
@@ -233,9 +232,6 @@ export default async (req, context) => {
     console.error('contacto: no se pudo entregar a Netlify Forms', e);
     return responderError(req, 502, `No pudimos registrar tu consulta. Escribinos a ${EMAIL_CONTACTO} o por WhatsApp.`);
   }
-
-  // Medición: la consulta ya entró; si el conteo falla, no afecta al visitante
-  try { await sumar('consulta-enviada', context?.deploy?.context); } catch (e) { console.error('contacto: no se pudo contar', e); }
 
   return quiereJson(req) ? respuestaJson({ ok: true }, 200) : Response.redirect(new URL('/gracias', origenSitio), 303);
 };
