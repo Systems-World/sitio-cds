@@ -20,6 +20,7 @@ import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 // Imágenes optimizadas por Astro (WebP, tamaño justo, ancho y alto declarados)
 import logoCds from '../assets/marca/cds-icono.png';
+import capturaVentas from '../assets/capturas/ventas.png';
 import logoClaveDeSoftErp from '../assets/marca/clave-de-soft-erp.png';
 // Logos de clientes: cualquier archivo en src/assets/clientes, buscado por el nombre en src/data/sitio.ts
 const logosClientes = import.meta.glob<{ default: ImageMetadata }>('../assets/clientes/*.{png,jpg,jpeg,webp}', { eager: true });
@@ -43,7 +44,7 @@ const logoCliente = (archivo: string) => {
         </div>
       </div>
       <div class="hero-visual">
-        <Image src={logoCds} alt="Ícono de CDS" width={300} height={300} format="webp" quality={90} loading="eager" />
+        <Image class="hero-captura" src={capturaVentas} alt="Tablero de Ventas de CDS Web: ventas del período, comprobantes, ticket promedio y evolución mensual" widths={[560, 840, 1120]} sizes="(max-width: 760px) 90vw, 560px" format="webp" quality={85} loading="eager" />
         <span class="chip chip-1">Solo lectura: tu ERP intacto</span>
         <span class="chip chip-2">Seguridad por roles</span>
         <span class="chip chip-3">Potenciado con IA</span>
