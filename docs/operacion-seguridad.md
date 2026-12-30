@@ -17,7 +17,7 @@ con acceso a las cuentas (GG). Surge de la auditoría externa del 12/12/2026
 | 2 | GG | Mergear el PR 1 y después el PR 2. | BETA nueva en cds-web.com.ar, oculta para Google. Wix sin cambios. |
 | 3 | GG | Verificación en dos pasos en GitHub y Netlify (S1). | Cuentas protegidas antes de abrir el sitio al público. |
 | 4 | GG | Netlify: agregar los dominios y cambiar su DNS (ver "Reemplazo del sitio Wix", pasos 1 a 4). Esperar el certificado HTTPS. | www.clavedesoft.com.ar ya muestra el sitio nuevo. |
-| 5 | Claude | Con el DNS listo, abrir el PR de lanzamiento: `SITIO_DOMINIO_DEFINITIVO = "si"` y `SITIO_INDEXAR = "si"`. | — |
+| 5 | Desarrollo | Con el DNS listo, abrir el PR de lanzamiento: `SITIO_DOMINIO_DEFINITIVO = "si"` y `SITIO_INDEXAR = "si"`. | — |
 | 6 | GG | Mergear el PR de lanzamiento y probar las redirecciones (paso 6 de "Reemplazo del sitio Wix"). | Todos los dominios llevan a www.clavedesoft.com.ar; Google puede indexar. |
 | 7 | GG | Google Search Console (ver abajo). | Google conoce el sitio nuevo y la mudanza. |
 | 8 | GG | Una semana después, dar de baja el plan de Wix (sin cancelar dominios registrados ahí: transferirlos antes). | — |

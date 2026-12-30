@@ -37,6 +37,8 @@ npm run build    # genera la carpeta dist
 - Opciones de las listas y largos máximos: `src/data/formulario.mjs` (los usan el
   formulario y el servidor). Si se agrega un campo, sumarlo también en
   `public/formularios/contacto.html` (declaración para Netlify Forms).
+  Esa página no la ve nadie, pero no hay que borrarla: con ella Netlify registra el formulario y sus
+  campos al publicar. No lleva comentarios porque se publica tal cual.
 - La compilación local (`npm run dev`) no ejecuta la función: el envío se prueba en la
   vista previa de Netlify.
 
