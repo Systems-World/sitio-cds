@@ -1,12 +1,13 @@
 ---
-// src/components/MapaModulos.astro — relación entre los módulos de CDS ERP (SVG animado, sin JS)
+// src/components/MapaModulos.astro — relación entre los módulos de CDS ERP (SVG animado; la interacción está en public/js/movimiento.js)
 // Generado por propuesta-a/gen_mapa.py. "pre" evita ids repetidos si el mapa aparece más de una vez.
 const { pre = 'm' } = Astro.props;
 ---
 <figure class="mapa" aria-labelledby={`${pre}-tit`}>
   <p class="mapa-ayuda">Deslizá hacia el costado para ver el mapa completo.</p>
+  <p class="mapa-consejo" hidden>Elegí un módulo para ver con cuáles se conecta.</p>
   <div class="mapa-scroll" tabindex="0" role="region" aria-label="Mapa de módulos (se desplaza hacia el costado con las flechas del teclado)">
-  <svg viewBox="0 44 1000 682" role="img" aria-labelledby={`${pre}-tit ${pre}-desc`}>
+  <svg data-esquema viewBox="0 44 1000 682" role="img" aria-labelledby={`${pre}-tit ${pre}-desc`}>
     <title id={`${pre}-tit`}>Cómo se relacionan los módulos de CDS ERP</title>
     <desc id={`${pre}-desc`}>Compras ingresa mercadería al stock y genera facturas de proveedores; Facturación y POS egresa stock, genera facturas a clientes y registra el cobro de contado en Tesorería. Tesorería paga a proveedores y cobra a clientes. Proveedores, Clientes, Tesorería, Sueldos y Activo fijo generan asientos automáticos en Contabilidad general. GR (datos generales), Desarrollos especiales y CDS Web integran a todos los módulos sobre la misma base de datos SQL Server.</desc>
     <path class="m-halo" d="M265 100 L385 100"/><path id={`${pre}-v-com-stk`} class="m-lin m-op" d="M265 100 L385 100"/>
@@ -38,13 +39,13 @@ const { pre = 'm' } = Astro.props;
       <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-1.70s" repeatCount="indefinite"><mpath href={`#${pre}-v-sue-con`}/></animateMotion></circle>
       <circle r="5" class="p-as"><animateMotion dur="2.0s" begin="-0.07s" repeatCount="indefinite"><mpath href={`#${pre}-v-act-con`}/></animateMotion></circle>
     </g>
-    <text class="m-et" x="325" y="90" text-anchor="middle">Ingresos</text>
-    <text class="m-et" x="675" y="90" text-anchor="middle">Egresos</text>
-    <text class="m-et" x="160" y="200" text-anchor="start">Facturas</text>
-    <text class="m-et" x="860" y="200" text-anchor="start">Facturas</text>
-    <text class="m-et" x="698" y="215" text-anchor="start">Cobro contado</text>
-    <text class="m-et" x="232" y="392" text-anchor="end">Pagos</text>
-    <text class="m-et" x="768" y="392" text-anchor="start">Cobranzas</text>
+    <text class="m-et" data-v="com-stk" x="325" y="90" text-anchor="middle">Ingresos</text>
+    <text class="m-et" data-v="fac-stk" x="675" y="90" text-anchor="middle">Egresos</text>
+    <text class="m-et" data-v="com-pro" x="160" y="200" text-anchor="start">Facturas</text>
+    <text class="m-et" data-v="fac-cli" x="860" y="200" text-anchor="start">Facturas</text>
+    <text class="m-et" data-v="fac-tes" x="698" y="215" text-anchor="start">Cobro contado</text>
+    <text class="m-et" data-v="pro-tes" x="232" y="392" text-anchor="end">Pagos</text>
+    <text class="m-et" data-v="cli-tes" x="768" y="392" text-anchor="start">Cobranzas</text>
     <g class="m-nodo"><clipPath id={`${pre}-cl-com`}><rect x="35.0" y="60.0" width="230" height="80" rx="20"/></clipPath>
       <rect x="35.0" y="60.0" width="230" height="80" rx="20"/><rect x="35.0" y="60.0" width="8" height="80" fill="#C2410C" clip-path={`url(#${pre}-cl-com)`}/>
       <circle cx="79.0" cy="100.0" r="24" fill="#C2410C" fill-opacity=".12"/><g class="ico" stroke="#C2410C" transform="translate(66.0 87.0) scale(1.0833)"><circle cx="9" cy="20" r="1.6"/><circle cx="18" cy="20" r="1.6"/><path d="M2 3h3l2.6 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/></g>
@@ -112,4 +113,5 @@ const { pre = 'm' } = Astro.props;
     <span><i class="r-as"></i>Asiento contable automático</span>
     <span><i class="r-db"></i>Integración sobre la misma base</span>
   </figcaption>
+  <button class="boton-pausa" type="button" hidden>Pausar animación</button>
 </figure>

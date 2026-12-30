@@ -139,7 +139,7 @@ a.sr-only:focus, a.sr-only:focus-visible { position: fixed; top: 12px; left: 12p
 .cabeza-seccion { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 24px; margin-bottom: 40px; }
 .grilla { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--min, 280px)), 1fr)); }
 .tarjeta { background: #fff; border: 1px solid var(--linea); border-radius: var(--r); padding: 32px; display: flex; flex-direction: column; gap: 12px; color: var(--tinta); text-decoration: none; transition: transform .25s ease, box-shadow .25s ease; }
-a.tarjeta:hover, .tarjeta.eleva:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgba(90,18,25,.35); color: var(--tinta); }
+a.tarjeta:hover { transform: translateY(-6px); box-shadow: 0 24px 48px -20px rgba(90,18,25,.35); color: var(--tinta); }
 .tarjeta h3 { font-size: 22px; }
 .tarjeta p, .tarjeta span.txt { color: var(--gris); }
 .tarjeta .mas { color: var(--bordo); font-weight: 700; margin-top: auto; }
@@ -322,6 +322,69 @@ a.tarjeta-web:hover, a.tarjeta-erp:hover { color: #fff; }
   .mapa .m-op, .mapa .m-as { animation: none; }
   .mapa .m-pulsos { display: none; }
 }
+/* ── Movimiento e interacción (comportamiento en public/js/movimiento.js) ── */
+.btn:active { transform: scale(.97); }
+.tarjeta .mas { transition: transform .2s cubic-bezier(.2,.8,.2,1); }
+a.tarjeta:hover .mas { transform: translateX(6px); }
+.boton-pausa { min-height: 36px; margin-top: 14px; padding: 0 14px; border: 1px solid #E2D3D0; border-radius: 999px; background: #fff; color: var(--tinta); font: 600 14px/1 var(--font); cursor: pointer; }
+.boton-pausa:hover { border-color: var(--bordo); color: var(--bordo); }
+.en-pausa .flujo, .en-pausa .m-lin { animation-play-state: paused; }
+@media (max-width: 760px) { .hub .boton-pausa { display: none; } } /* en celular el esquema no se anima */
+
+/* Mapa de módulos: al elegir uno se atenúa lo que no se conecta con él */
+.mapa-consejo { margin: 0 0 8px; font-size: 14px; color: var(--gris); }
+.mapa .m-nodo[role="button"] { cursor: pointer; outline-offset: 4px; }
+.mapa .m-nodo[aria-pressed="true"] > rect:first-of-type, .mapa .m-nodo:focus-visible > rect:first-of-type { stroke: var(--bordo); stroke-width: 3; }
+.mapa .m-lin, .mapa .m-nodo, .mapa .m-pulsos circle, .mapa .m-et { transition: opacity .2s; }
+.mapa .atenuado { opacity: .13; }
+
+/* Visor de capturas (sin JavaScript se ven las tres, una al lado de la otra) */
+.captura figcaption span { display: block; font-weight: 400; font-size: 14px; color: var(--gris); }
+.visor-solapas { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.visor-solapas button { min-height: 44px; padding: 0 20px; border: 1px solid #C9B9B6; border-radius: 999px; background: #fff; color: var(--tinta); font: 700 16px/1 var(--font); cursor: pointer; }
+.visor-solapas button[aria-selected="true"] { background: var(--web-fuerte); border-color: var(--web-fuerte); color: #fff; }
+.visor { display: grid; }
+.visor > * { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .25s ease-out, visibility 0s .25s; }
+.visor > .activo { opacity: 1; visibility: visible; transition: opacity .25s ease-out; }
+.visor .captura { box-shadow: 0 30px 60px -36px rgba(10,61,68,.6); }
+
+/* Línea que une los cuatro pasos del servicio */
+@media (min-width: 1100px) {
+  .pasos { position: relative; }
+  .pasos::before { content: ""; position: absolute; top: 27px; left: 0; right: calc(25% - 24px); height: 2px; background: var(--amarillo); opacity: .6; transform-origin: left; }
+  .paso-num { position: relative; background: var(--bloque); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* Portada: entra el texto, después la pantalla y por último las etiquetas */
+  .hero-texto > * { animation: entra .6s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero-texto > :nth-child(2) { animation-delay: .06s; }
+  .hero-texto > :nth-child(3) { animation-delay: .12s; }
+  .hero-texto > :nth-child(4) { animation-delay: .18s; }
+  .hero-visual:has(.hero-captura) { perspective: 1200px; }
+  .hero-visual img.hero-captura { transform: rotateY(-10deg) rotateX(4deg); animation: pantalla .9s .15s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero-visual .chip { animation: etiqueta .45s .7s cubic-bezier(.2,.8,.2,1) backwards; }
+  .hero-visual .chip-2 { animation-delay: .8s; }
+  .hero-visual .chip-3 { animation-delay: .9s; }
+  @keyframes entra { from { opacity: .01; transform: translateY(16px); } }
+  @keyframes pantalla { from { opacity: .01; transform: rotateY(-26deg) rotateX(8deg) translateX(40px); } }
+  @keyframes etiqueta { from { opacity: 0; transform: scale(.9); } }
+
+  /* Contenidos que aparecen una vez al bajar */
+  .aparece { opacity: 0; transform: translateY(18px); transition: opacity .5s ease-out, transform .5s cubic-bezier(.2,.8,.2,1); transition-delay: calc(var(--i, 0) * 60ms); }
+  .aparece.visto { opacity: 1; transform: none; }
+  .pasos::before { transition: transform 1.2s cubic-bezier(.4,0,.2,1); }
+  .pasos.sin-linea::before { transform: scaleX(0); }
+
+  /* Fundido breve entre páginas; el navegador que no lo admite cambia de página como siempre */
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .25s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta .mas, .visor > *, .visor > .activo, .mapa .m-lin, .mapa .m-nodo, .mapa .m-pulsos circle, .mapa .m-et { transition: none; }
+}
+@media print { .aparece { opacity: 1; transform: none; } .boton-pausa, .mapa-consejo { display: none; } }
+
 .migas-claro, .migas-claro a { color: var(--gris); }
 .ayuda { font-size: 13px; font-weight: 400; color: var(--gris); }
 

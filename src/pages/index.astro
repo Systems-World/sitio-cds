@@ -80,10 +80,10 @@ const logoCliente = (archivo: string) => {
         <div class="preguntas">{tableros.map((x) => <div class="pregunta"><strong>{x.t}</strong><span>{x.q.split('\n').map((l, i) => i ? <><br />{l}</> : l)}</span></div>)}</div>
         <p>Exportación a Excel lista para usar, con acentos y coma decimal.</p>
       </div>
-      <div class="tarjeta eleva"><h3>Cuenta corriente con detalle de auditor</h3><p>Saldo de cada cliente o proveedor a la fecha de corte, con cuotas y cancelaciones reales, en PDF o Excel.</p></div>
-      <div class="tarjeta eleva"><h3>Una sola puerta para todas tus empresas</h3><p>Un ingreso, varias empresas, y un menú que muestra solo lo que cada perfil tiene habilitado.</p></div>
-      <div class="tarjeta eleva"><h3>Seguridad desde el diseño</h3><p>Cada usuario ve solo lo que le corresponde y cada acceso queda registrado: quién, cuándo y desde dónde.</p></div>
-      <div class="tarjeta eleva"><h3>Cero riesgo para tus datos</h3><p>Las consultas son de solo lectura: nada de lo que se haga en la web modifica el ERP.</p></div>
+      <div class="tarjeta"><h3>Cuenta corriente con detalle de auditor</h3><p>Saldo de cada cliente o proveedor a la fecha de corte, con cuotas y cancelaciones reales, en PDF o Excel.</p></div>
+      <div class="tarjeta"><h3>Una sola puerta para todas tus empresas</h3><p>Un ingreso, varias empresas, y un menú que muestra solo lo que cada perfil tiene habilitado.</p></div>
+      <div class="tarjeta"><h3>Seguridad desde el diseño</h3><p>Cada usuario ve solo lo que le corresponde y cada acceso queda registrado: quién, cuándo y desde dónde.</p></div>
+      <div class="tarjeta"><h3>Cero riesgo para tus datos</h3><p>Las consultas son de solo lectura: nada de lo que se haga en la web modifica el ERP.</p></div>
     </div>
     <p class="u-mt-24"><a class="btn btn-web" href="/cds-web">Ver todo sobre CDS Web</a></p>
   </section>
@@ -101,8 +101,9 @@ const logoCliente = (archivo: string) => {
           <li><strong>Entregas más rápidas</strong><span>Desarrollamos con IA como herramienta de ingeniería.</span></li>
         </ul>
       </div>
-      <div class="hub" role="img" aria-label="Esquema: tus desarrollos a medida se vinculan con CDS ERP y con CDS Web. CDS ERP y CDS Web comparten la base de datos del negocio de cada empresa. El ERP la lee y la escribe; CDS Web la consulta en modo solo lectura, tiene su propia base de usuarios, permisos y auditoría, y reúne tus desarrollos a medida, aplicaciones de terceros y sitios externos con un solo ingreso.">
-        <svg viewBox="0 0 440 470" aria-hidden="true">
+      <div class="hub">
+        <div role="img" aria-label="Esquema: tus desarrollos a medida se vinculan con CDS ERP y con CDS Web. CDS ERP y CDS Web comparten la base de datos del negocio de cada empresa. El ERP la lee y la escribe; CDS Web la consulta en modo solo lectura, tiene su propia base de usuarios, permisos y auditoría, y reúne tus desarrollos a medida, aplicaciones de terceros y sitios externos con un solo ingreso.">
+        <svg data-esquema viewBox="0 0 440 470" aria-hidden="true">
           <g class="lin">
             <path id="f-erp" class="lin l-erp" d="M110 236 C110 272 130 270 130 304"></path>
             <path id="f-web" class="lin l-web flujo" d="M262 306 C262 272 300 272 300 238"></path>
@@ -158,6 +159,8 @@ const logoCliente = (archivo: string) => {
           <span class="hm-nexo">↑ lee y escribe</span>
           <div class="hm-erp"><strong>CDS ERP</strong>Gestión integral, también vinculada con tus desarrollos</div>
         </div>
+        </div>
+        <button class="boton-pausa" type="button" hidden>Pausar animación</button>
       </div>
     </div>
     <div class="grilla u-min-260 u-mt-20">
